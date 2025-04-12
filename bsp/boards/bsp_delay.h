@@ -1,0 +1,50 @@
+//#ifndef BSP_DELAY_H
+//#define BSP_DELAY_H
+//#include "struct_typedef.h"
+
+//extern void delay_init(void);
+//extern void delay_us(uint16_t nus);
+//extern void delay_ms(uint16_t nms);
+//#endif
+
+#ifndef _BSP_DWT_DELAY_H_
+#define _BSP_DWT_DELAY_H_
+ 
+#ifdef __cplusplus
+extern "C" {
+#endif
+ 
+#include "main.h"
+ 
+ //系统时钟频率
+#define SystemCLK  168000000
+
+/**
+ * @brief  Initializes DWT_Cycle_Count for DWT_Delay_us function
+ * @return Error DWT counter
+ *         1: DWT counter Error
+ *         0: DWT counter works
+ */
+uint32_t delay_init(void);
+ 
+/**
+ * @brief  This function provides a delay (in microseconds)
+ * @param  microseconds: delay in microseconds
+ */
+__STATIC_INLINE void delay_us(volatile uint32_t microseconds)
+{
+  uint32_t clk_cycle_start = DWT->CYCCNT;
+ 
+  /* Go to number of cycles for system */
+  //microseconds *= (HAL_RCC_GetHCLKFreq() / 1000000);
+	microseconds *= (SystemCLK / 1000000);
+	
+  /* Delay till end */
+  while ((DWT->CYCCNT - clk_cycle_start) < microseconds);
+}
+ 
+#ifdef __cplusplus
+}
+#endif
+ 
+#endif

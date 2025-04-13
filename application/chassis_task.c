@@ -1025,7 +1025,7 @@ void VMCDataCalc(chassis_move_t *chassis_move_data, fp32 L_PID_Fy, fp32 R_PID_Fy
   */
 void ChassisMotoSend(chassis_move_t *chassis_move)
 {
-//		CAN_cmd_joint(give_ele[0] * JOINT_Torque_K, give_ele[1] * JOINT_Torque_K, give_ele[2] * JOINT_Torque_K, give_ele[3] * JOINT_Torque_K);
+		CAN_cmd_joint(give_ele[0] * JOINT_Torque_K, give_ele[1] * JOINT_Torque_K, give_ele[2] * JOINT_Torque_K, give_ele[3] * JOINT_Torque_K);
     if (chassis_move->chassis_mode == CHASSIS_JOINT_POWER || chassis_move->chassis_mode == CHASSIS_REINIT || chassis_move->chassis_mode == CHASSIS_SAVE)
     {
 //				CAN_cmd_joint(chassis_move->Left_leg.R_torque * JOINT_Torque_K, chassis_move->Left_leg.L_torque * JOINT_Torque_K, chassis_move->Right_leg.L_torque * JOINT_Torque_K, chassis_move->Right_leg.R_torque * JOINT_Torque_K);

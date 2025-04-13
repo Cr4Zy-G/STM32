@@ -38,9 +38,9 @@ chasis_demo/ahrs_middleware.o: ..\components\algorithm\AHRS_middleware.c \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h \
   ..\Drivers\CMSIS\Include\core_cm4.h \
-  E:\wheelleg2025\wheelleg_chassis2025\wheelleg_chassis\Drivers\CMSIS\Include\cmsis_version.h \
-  E:\wheelleg2025\wheelleg_chassis2025\wheelleg_chassis\Drivers\CMSIS\Include\cmsis_compiler.h \
-  E:\wheelleg2025\wheelleg_chassis2025\wheelleg_chassis\Drivers\CMSIS\Include\mpu_armv7.h \
+  E:\wheelleg2025\wheelleg_chassis2025_DM\Drivers\CMSIS\Include\cmsis_version.h \
+  E:\wheelleg2025\wheelleg_chassis2025_DM\Drivers\CMSIS\Include\cmsis_compiler.h \
+  E:\wheelleg2025\wheelleg_chassis2025_DM\Drivers\CMSIS\Include\mpu_armv7.h \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h \
   E:\Keil5\ARM\ARMCLANG\include\stddef.h \

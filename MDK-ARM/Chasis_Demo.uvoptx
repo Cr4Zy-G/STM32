@@ -360,6 +360,11 @@
           <WinNumber>1</WinNumber>
           <ItemText>give_ele</ItemText>
         </Ww>
+        <Ww>
+          <count>42</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>\\Chasis_Demo\../application/chassis_task.c\chassis_move.Left_leg.motor_rx[1],0x0A</ItemText>
+        </Ww>
       </WatchWindow1>
       <Tracepoint>
         <THDelay>0</THDelay>

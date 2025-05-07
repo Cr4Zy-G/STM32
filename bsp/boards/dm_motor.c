@@ -353,7 +353,7 @@ void Speed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t ID, float _vel)
 //Ò»ÍÏËÄ
 void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8])
 {
-	int p_int,v_int,t_int;
+	int16_t p_int,v_int,t_int;
 //	p_int = (rx_data[0] << 8) | rx_data[1];	
 //	v_int = (rx_data[2] << 8) | rx_data[3];
 	t_int = (rx_data[4] << 8) | rx_data[5];
@@ -369,8 +369,9 @@ void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8])
 	motor_r->T       =  t_int / 16384.0f * 41.04477612f * 1.261575f;
 	
 	motor_r->Pos = motor_r->encoder / 8191.0f * 360.0f * ANGLE_TO_RAD;
-	if(motor_r->Pos > PI)	motor_r->Pos -= 2*PI;
-	else if(motor_r->Pos < -PI) motor_r->Pos += 2*PI;
+	float Pos_error=motor_r->Pos - motor_r->last_Pos;
+	if(Pos_error > PI) motor_r->Pos -= 2*PI;
+	else if(Pos_error < -PI) motor_r->Pos += 2*PI;
 	motor_r->W = motor_r->speed / 9.0f * ANGLE_TO_RAD;
 	motor_r->last_Pos = motor_r->Pos;
 }

@@ -184,8 +184,8 @@ I (..\application\INS_task.h)(0x67D67FF0)
 I (..\application\struct_typedef.h)(0x67D67FF0)
 I (..\application\detect_task.h)(0x67D67FF0)
 I (..\application\calibrate_task.h)(0x67D67FF0)
-I (..\application\chassis_task.h)(0x67FA75F1)
-I (..\application\CAN_receive.h)(0x680F9245)
+I (..\application\chassis_task.h)(0x681CC5E5)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\bsp\boards\bsp_laser.h)(0x67D68010)
 I (..\Inc\dma.h)(0x67D67FF0)
 I (..\components\controller\pid.h)(0x67D67FF0)
@@ -719,9 +719,9 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x67D67FF0)
 I (..\Inc\stm32f4xx_it.h)(0x67D67FF0)
-I (..\application\chassis_task.h)(0x67FA75F1)
+I (..\application\chassis_task.h)(0x681CC5E5)
 I (..\application\struct_typedef.h)(0x67D67FF0)
-I (..\application\CAN_receive.h)(0x680F9245)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\bsp\boards\bsp_laser.h)(0x67D68010)
 I (..\Inc\dma.h)(0x67D67FF0)
 I (..\components\controller\pid.h)(0x67D67FF0)
@@ -911,10 +911,10 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x67D67FF0)
-F (..\application\chassis_task.c)(0x67FB6FD8)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../application/protocol -I ../application -I ../bsp/boards -I ../components/controller -I ../components/devices -I ../components/algorithm -I ../Drivers/CMSIS/Include -I ../components/support -I ../components/ui -I ../components/ui_save-I./RTE/_Chasis_Demo-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/Include-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/PrivateInclude-IE:/Keil5/ARM/PACK/ARM/CMSIS/6.1.0/CMSIS/Core/Include-IE:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chasis_demo/chassis_task.o -MD)
-I (..\application\chassis_task.h)(0x67FA75F1)
+F (..\application\chassis_task.c)(0x6820E49D)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../application/protocol -I ../application -I ../bsp/boards -I ../components/controller -I ../components/devices -I ../components/algorithm -I ../Drivers/CMSIS/Include -I ../components/support -I ../components/ui -I ../components/ui_save-I./RTE/_Chasis_Demo-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/Include-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/PrivateInclude-IE:/Keil5/ARM/PACK/ARM/CMSIS/6.1.0/CMSIS/Core/Include-IE:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chasis_demo/chassis_task.o -MD)
+I (..\application\chassis_task.h)(0x681CC5E5)
 I (..\application\struct_typedef.h)(0x67D67FF0)
-I (..\application\CAN_receive.h)(0x680F9245)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\Inc\main.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x67D67FF0)
 I (..\Inc\stm32f4xx_hal_conf.h)(0x67D67FF0)
@@ -1021,6 +1021,7 @@ I (..\application\protocol.h)(0x67D68010)
 I (..\components\support\fifo.h)(0x67D67FF0)
 I (E:\Keil5\ARM\ARMCLANG\include\stdio.h)(0x6569B012)
 I (..\application\SelfCheck_Task.h)(0x67FA70BF)
+I (..\bsp\boards\dm_motor.h)(0x6820E2B9)
 F (..\application\remote_control.c)(0x67D67FF0)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../application/protocol -I ../application -I ../bsp/boards -I ../components/controller -I ../components/devices -I ../components/algorithm -I ../Drivers/CMSIS/Include -I ../components/support -I ../components/ui -I ../components/ui_save-I./RTE/_Chasis_Demo-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/Include-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/PrivateInclude-IE:/Keil5/ARM/PACK/ARM/CMSIS/6.1.0/CMSIS/Core/Include-IE:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chasis_demo/remote_control.o -MD)
 I (..\application\remote_control.h)(0x67D68010)
 I (..\application\struct_typedef.h)(0x67D67FF0)
@@ -1071,8 +1072,8 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x67D67FF0)
 I (..\bsp\boards\bsp_usart.h)(0x67D67FF0)
 I (E:\Keil5\ARM\ARMCLANG\include\string.h)(0x6569B012)
 I (..\application\detect_task.h)(0x67D67FF0)
-F (..\application\CAN_receive.c)(0x67FB7019)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../application/protocol -I ../application -I ../bsp/boards -I ../components/controller -I ../components/devices -I ../components/algorithm -I ../Drivers/CMSIS/Include -I ../components/support -I ../components/ui -I ../components/ui_save-I./RTE/_Chasis_Demo-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/Include-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/PrivateInclude-IE:/Keil5/ARM/PACK/ARM/CMSIS/6.1.0/CMSIS/Core/Include-IE:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chasis_demo/can_receive.o -MD)
-I (..\application\CAN_receive.h)(0x680F9245)
+F (..\application\CAN_receive.c)(0x6820E49E)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../application/protocol -I ../application -I ../bsp/boards -I ../components/controller -I ../components/devices -I ../components/algorithm -I ../Drivers/CMSIS/Include -I ../components/support -I ../components/ui -I ../components/ui_save-I./RTE/_Chasis_Demo-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/Include-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/PrivateInclude-IE:/Keil5/ARM/PACK/ARM/CMSIS/6.1.0/CMSIS/Core/Include-IE:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chasis_demo/can_receive.o -MD)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\Inc\main.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x67D67FF0)
 I (..\Inc\stm32f4xx_hal_conf.h)(0x67D67FF0)
@@ -1119,7 +1120,7 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x67D67FF0)
 I (..\bsp\boards\bsp_laser.h)(0x67D68010)
 I (..\application\struct_typedef.h)(0x67D67FF0)
 I (..\Inc\dma.h)(0x67D67FF0)
-I (..\application\chassis_task.h)(0x67FA75F1)
+I (..\application\chassis_task.h)(0x681CC5E5)
 I (..\components\controller\pid.h)(0x67D67FF0)
 I (..\application\remote_control.h)(0x67D68010)
 I (..\bsp\boards\bsp_rc.h)(0x67D67FF0)
@@ -1178,7 +1179,7 @@ I (..\application\protocol.h)(0x67D68010)
 I (..\components\support\fifo.h)(0x67D67FF0)
 I (E:\Keil5\ARM\ARMCLANG\include\stdio.h)(0x6569B012)
 I (E:\Keil5\ARM\ARMCLANG\include\stdlib.h)(0x6569B012)
-I (..\bsp\boards\dm_motor.h)(0x67FA70BF)
+I (..\bsp\boards\dm_motor.h)(0x6820E2B9)
 F (..\application\Fivelink.c)(0x67DC0F1E)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../application/protocol -I ../application -I ../bsp/boards -I ../components/controller -I ../components/devices -I ../components/algorithm -I ../Drivers/CMSIS/Include -I ../components/support -I ../components/ui -I ../components/ui_save-I./RTE/_Chasis_Demo-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/Include-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/PrivateInclude-IE:/Keil5/ARM/PACK/ARM/CMSIS/6.1.0/CMSIS/Core/Include-IE:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chasis_demo/fivelink.o -MD)
 I (..\application\Fivelink.h)(0x67F68EC2)
 I (E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\arm_math.h)(0x64E2E2DE)
@@ -1253,7 +1254,7 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x67D67FF0)
 I (..\components\algorithm\user_lib.h)(0x67D67FF0)
-I (..\application\CAN_receive.h)(0x680F9245)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\bsp\boards\bsp_laser.h)(0x67D68010)
 I (..\Inc\dma.h)(0x67D67FF0)
 F (..\application\INS_task.c)(0x67DEEFEA)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../application/protocol -I ../application -I ../bsp/boards -I ../components/controller -I ../components/devices -I ../components/algorithm -I ../Drivers/CMSIS/Include -I ../components/support -I ../components/ui -I ../components/ui_save-I./RTE/_Chasis_Demo-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/Include-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/PrivateInclude-IE:/Keil5/ARM/PACK/ARM/CMSIS/6.1.0/CMSIS/Core/Include-IE:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chasis_demo/ins_task.o -MD)
@@ -1445,9 +1446,9 @@ I (..\Inc\usart.h)(0x67D68010)
 I (..\Inc\main.h)(0x67D67FF0)
 I (..\components\support\crcs.h)(0x67D68010)
 I (..\application\referee.h)(0x67D68010)
-I (..\application\Chassis_Task.h)(0x67FA75F1)
+I (..\application\Chassis_Task.h)(0x681CC5E5)
 I (..\application\struct_typedef.h)(0x67D67FF0)
-I (..\application\CAN_receive.h)(0x680F9245)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\bsp\boards\bsp_laser.h)(0x67D68010)
 I (..\Inc\dma.h)(0x67D67FF0)
 I (..\components\controller\pid.h)(0x67D67FF0)
@@ -1578,9 +1579,9 @@ I (..\Inc\usart.h)(0x67D68010)
 I (..\Inc\main.h)(0x67D67FF0)
 I (..\components\support\crcs.h)(0x67D68010)
 I (..\application\referee.h)(0x67D68010)
-I (..\application\Chassis_Task.h)(0x67FA75F1)
+I (..\application\Chassis_Task.h)(0x681CC5E5)
 I (..\application\struct_typedef.h)(0x67D67FF0)
-I (..\application\CAN_receive.h)(0x680F9245)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\bsp\boards\bsp_laser.h)(0x67D68010)
 I (..\Inc\dma.h)(0x67D67FF0)
 I (..\components\controller\pid.h)(0x67D67FF0)
@@ -1723,9 +1724,9 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x67D67FF0)
 I (..\application\gimbal_task.h)(0x67D68010)
-I (..\application\chassis_task.h)(0x67FA75F1)
+I (..\application\chassis_task.h)(0x681CC5E5)
 I (..\application\struct_typedef.h)(0x67D67FF0)
-I (..\application\CAN_receive.h)(0x680F9245)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\bsp\boards\bsp_laser.h)(0x67D68010)
 I (..\Inc\dma.h)(0x67D67FF0)
 I (..\components\controller\pid.h)(0x67D67FF0)
@@ -2433,8 +2434,8 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x67D67FF0)
 I (..\Inc\i2c.h)(0x67D67FF0)
-F (..\bsp\boards\dm_motor.c)(0x680F9319)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../application/protocol -I ../application -I ../bsp/boards -I ../components/controller -I ../components/devices -I ../components/algorithm -I ../Drivers/CMSIS/Include -I ../components/support -I ../components/ui -I ../components/ui_save-I./RTE/_Chasis_Demo-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/Include-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/PrivateInclude-IE:/Keil5/ARM/PACK/ARM/CMSIS/6.1.0/CMSIS/Core/Include-IE:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chasis_demo/dm_motor.o -MD)
-I (..\bsp\boards\dm_motor.h)(0x67FA70BF)
+F (..\bsp\boards\dm_motor.c)(0x6820E49D)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../application/protocol -I ../application -I ../bsp/boards -I ../components/controller -I ../components/devices -I ../components/algorithm -I ../Drivers/CMSIS/Include -I ../components/support -I ../components/ui -I ../components/ui_save-I./RTE/_Chasis_Demo-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/Include-IE:/Keil5/ARM/PACK/ARM/CMSIS-DSP/1.15.0/PrivateInclude-IE:/Keil5/ARM/PACK/ARM/CMSIS/6.1.0/CMSIS/Core/Include-IE:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chasis_demo/dm_motor.o -MD)
+I (..\bsp\boards\dm_motor.h)(0x6820E2B9)
 I (..\Inc\can.h)(0x67D67FF0)
 I (..\Inc\main.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x67D67FF0)
@@ -2479,7 +2480,7 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x67D67FF0)
-I (..\application\CAN_receive.h)(0x680F9245)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\bsp\boards\bsp_laser.h)(0x67D68010)
 I (..\application\struct_typedef.h)(0x67D67FF0)
 I (..\Inc\dma.h)(0x67D67FF0)
@@ -5355,9 +5356,9 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x67D67FF0)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x67D67FF0)
-I (..\application\chassis_Task.h)(0x67FA75F1)
+I (..\application\chassis_Task.h)(0x681CC5E5)
 I (..\application\struct_typedef.h)(0x67D67FF0)
-I (..\application\CAN_receive.h)(0x680F9245)
+I (..\application\CAN_receive.h)(0x68208E31)
 I (..\bsp\boards\bsp_laser.h)(0x67D68010)
 I (..\Inc\dma.h)(0x67D67FF0)
 I (..\components\controller\pid.h)(0x67D67FF0)

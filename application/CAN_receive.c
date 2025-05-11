@@ -282,38 +282,49 @@ void CAN_cmd_chassis(int16_t motor1, int16_t motor2)
 	motor_can_send_data[6] = 0;
 	motor_can_send_data[7] = 0;
 	
-  HAL_CAN_AddTxMessage(&hcan2, &motor_tx_message, motor_can_send_data, &send_mail_box);
+  HAL_CAN_AddTxMessage(&hcan1, &motor_tx_message, motor_can_send_data, &send_mail_box);
 }
 
+//广播模式
+//void CAN_cmd_joint(int16_t send_data1,int16_t send_data2,int16_t send_data3,int16_t send_data4)
+//{
+//		if(send_data1 > MAX_SEND_CURRENT)  send_data1 = MAX_SEND_CURRENT;
+//    if(send_data1 < -MAX_SEND_CURRENT) send_data1 = -MAX_SEND_CURRENT;
+//		if(send_data2 > MAX_SEND_CURRENT)  send_data1 = MAX_SEND_CURRENT;
+//    if(send_data2 < -MAX_SEND_CURRENT) send_data1 = -MAX_SEND_CURRENT;
+//		if(send_data3 > MAX_SEND_CURRENT)  send_data1 = MAX_SEND_CURRENT;
+//    if(send_data3 < -MAX_SEND_CURRENT) send_data1 = -MAX_SEND_CURRENT;
+//		if(send_data4 > MAX_SEND_CURRENT)  send_data1 = MAX_SEND_CURRENT;
+//    if(send_data4 < -MAX_SEND_CURRENT) send_data1 = -MAX_SEND_CURRENT;
+//		
+//		uint32_t send_mail_box;
+//		motor_tx_message.DLC = 0x08;
+//		motor_tx_message.IDE = CAN_ID_STD;
+//		motor_tx_message.RTR = CAN_RTR_DATA;
+//		motor_tx_message.StdId = 0x3FE;	//0x3FE对应id：1-4；0x4FE对应id：5-8
+//		motor_tx_message.ExtId = 0x00;
+//	
+//		motor_can_send_data[0] = send_data1;
+//		motor_can_send_data[1] = send_data1>>8;
+//		motor_can_send_data[2] = send_data2;
+//		motor_can_send_data[3] = send_data2>>8;
+//		motor_can_send_data[4] = send_data3;
+//		motor_can_send_data[5] = send_data3>>8;
+//		motor_can_send_data[6] = send_data4;
+//		motor_can_send_data[7] = send_data4>>8;
+//	
+//		HAL_CAN_AddTxMessage(&hcan2, &motor_tx_message, motor_can_send_data, &send_mail_box);
+//}
 
+//单电机
 void CAN_cmd_joint(int16_t send_data1,int16_t send_data2,int16_t send_data3,int16_t send_data4)
 {
-		if(send_data1 > MAX_SEND_CURRENT)  send_data1 = MAX_SEND_CURRENT;
-    if(send_data1 < -MAX_SEND_CURRENT) send_data1 = -MAX_SEND_CURRENT;
-		if(send_data2 > MAX_SEND_CURRENT)  send_data1 = MAX_SEND_CURRENT;
-    if(send_data2 < -MAX_SEND_CURRENT) send_data1 = -MAX_SEND_CURRENT;
-		if(send_data3 > MAX_SEND_CURRENT)  send_data1 = MAX_SEND_CURRENT;
-    if(send_data3 < -MAX_SEND_CURRENT) send_data1 = -MAX_SEND_CURRENT;
-		if(send_data4 > MAX_SEND_CURRENT)  send_data1 = MAX_SEND_CURRENT;
-    if(send_data4 < -MAX_SEND_CURRENT) send_data1 = -MAX_SEND_CURRENT;
-		
-		uint32_t send_mail_box;
-		motor_tx_message.DLC = 0x08;
-		motor_tx_message.IDE = CAN_ID_STD;
-		motor_tx_message.RTR = CAN_RTR_DATA;
-		motor_tx_message.StdId = 0x3FE;	//0x3FE对应id：1-4；0x4FE对应id：5-8
-		motor_tx_message.ExtId = 0x00;
-	
-		motor_can_send_data[0] = send_data1;
-		motor_can_send_data[1] = send_data1>>8;
-		motor_can_send_data[2] = send_data2;
-		motor_can_send_data[3] = send_data2>>8;
-		motor_can_send_data[4] = send_data3;
-		motor_can_send_data[5] = send_data3>>8;
-		motor_can_send_data[6] = send_data4;
-		motor_can_send_data[7] = send_data4>>8;
-	
-		HAL_CAN_AddTxMessage(&hcan1, &motor_tx_message, motor_can_send_data, &send_mail_box);
+	MIT_CtrlMotor(&hcan2,0x01,0,0,0,0,send_data1);
+	MIT_CtrlMotor(&hcan2,0x02,0,0,0,0,send_data2);
+	vTaskDelay(1);     
+	MIT_CtrlMotor(&hcan2,0x03,0,0,0,0,send_data3);
+	MIT_CtrlMotor(&hcan2,0x04,0,0,0,0,send_data4);
+	vTaskDelay(1);
 }
 
 const motor_measure_chassis_t *get_chassis_motor_measure_point(uint8_t i)

@@ -14,8 +14,8 @@
 #define KP_MAX 500.0	//Kp最大值
 #define KD_MIN 0.0		//Kd最小值
 #define KD_MAX 5.0		//Kd最大值
-#define T_MIN -18			//转矩最大值
-#define T_MAX 18			//转矩最小值
+#define T_MIN -54.0			//转矩最大值
+#define T_MAX 54.0			//转矩最小值
 
 typedef struct
 {
@@ -35,5 +35,6 @@ void Speed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t ID, float _vel);
 void Motor_enable(void);
 void Motor_control(void);
 void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8]);
+uint8_t CANx_SendStdData(CAN_HandleTypeDef* hcan,uint16_t ID,uint8_t *pData,uint16_t Len);
 
 #endif

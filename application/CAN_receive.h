@@ -4,10 +4,14 @@
 #include "bsp_laser.h"
 
 #define CAN_6020_M1_ID 0x208
-#define CAN_8009P_M1_ID 0x301
-#define CAN_8009P_M2_ID 0x302
-#define CAN_8009P_M3_ID 0x303
-#define CAN_8009P_M4_ID 0x304
+//#define CAN_8009P_M1_ID 0x301
+//#define CAN_8009P_M2_ID 0x302
+//#define CAN_8009P_M3_ID 0x303
+//#define CAN_8009P_M4_ID 0x304
+#define CAN_8009P_M1_ID 0x01
+#define CAN_8009P_M2_ID 0x02
+#define CAN_8009P_M3_ID 0x03
+#define CAN_8009P_M4_ID 0x04
 #define CAN_3508_M1_ID 0x201
 #define CAN_3508_M2_ID 0x202
 

@@ -58,7 +58,7 @@
 //轮毂电机转矩常数
 #define Torque_Constant 0.214339f
 //关节电机转矩系数
-#define JOINT_Torque_K  (16384.0f / 41.04477612f * 1.261575f)
+#define JOINT_Torque_K  -(16384.0f / 41.04477612f * 1.261575f)
 //                最大发送电流 / 最大控制电流 * 扭矩系数
 //电流值与CAN数值映射
 #define Current_TO_CAN 0.00805664f

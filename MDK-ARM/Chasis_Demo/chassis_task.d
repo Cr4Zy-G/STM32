@@ -93,4 +93,4 @@ chasis_demo/chassis_task.o: ..\application\chassis_task.c \
   E:\Keil5\ARM\ARMCLANG\include\stdlib.h ..\bsp\boards\bsp_ina226.h \
   ..\Inc\i2c.h ..\application\Referee.h ..\application\protocol.h \
   ..\components\support\fifo.h E:\Keil5\ARM\ARMCLANG\include\stdio.h \
-  ..\application\SelfCheck_Task.h
+  ..\application\SelfCheck_Task.h ..\bsp\boards\dm_motor.h

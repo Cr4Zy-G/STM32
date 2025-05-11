@@ -351,51 +351,58 @@ void Speed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t ID, float _vel)
 //}
 
 //一拖四
-void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8])
-{
-	int16_t p_int,v_int,t_int;
-//	p_int = (rx_data[0] << 8) | rx_data[1];	
-//	v_int = (rx_data[2] << 8) | rx_data[3];
-	t_int = (rx_data[4] << 8) | rx_data[5];
-	motor_r->temperature = rx_data[6];
-	motor_r->err = rx_data[7];
-	
-//	motor_r->encoder =  uint_to_float(p_int, P_MIN, P_MAX, 16);	// (-12.5,12.5)
-//	motor_r->speed   =  uint_to_float(v_int, V_MIN, V_MAX, 12); // (-45.0,45.0)
-//	motor_r->T       =  uint_to_float(t_int, T_MIN, T_MAX, 12); // (-18.0,18.0)
-	
-	motor_r->encoder =  (rx_data[0] << 8) | rx_data[1];
-	motor_r->speed   =  (rx_data[2] << 8) | rx_data[3];
-	motor_r->T       =  t_int / 16384.0f * 41.04477612f * 1.261575f;
-	
-	motor_r->Pos = motor_r->encoder / 8191.0f * 360.0f * ANGLE_TO_RAD;
-	float Pos_error=motor_r->Pos - motor_r->last_Pos;
-	if(Pos_error > PI) motor_r->Pos -= 2*PI;
-	else if(Pos_error < -PI) motor_r->Pos += 2*PI;
-	motor_r->W = motor_r->speed / 9.0f * ANGLE_TO_RAD;
-	motor_r->last_Pos = motor_r->Pos;
-}
-
-//单电机
 //void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8])
 //{
-//	int p_int,v_int,t_int;
-//	motor_r->err = (rx_data[0] >> 4) & 0x0F;
-//	p_int = (rx_data[1] << 8) | rx_data[2];	
-//	v_int = (rx_data[3] << 4) | rx_data[4] >> 4;
-//	t_int = (rx_data[4] & 0xF) << 8 | rx_data[5];
-//	motor_r->tem_mos = rx_data[6];
-//	motor_r->tem_rotor = rx_data[7];
-//	motor_r->encoder =  uint_to_float(p_int, P_MIN, P_MAX, 16);	// (-12.5,12.5)
-//	motor_r->speed   =  uint_to_float(v_int, V_MIN, V_MAX, 12); // (-45.0,45.0)
-//	motor_r->T       =  uint_to_float(t_int, T_MIN, T_MAX, 12); // (-18.0,18.0)
+//	int16_t p_int,v_int,t_int;
+//	t_int = (rx_data[4] << 8) | rx_data[5];
+//	motor_r->temperature = rx_data[6];
+//	motor_r->err = rx_data[7];
 //	
-//	motor_r->Pos = motor_r->encoder / 65535.0f * 360.0f * ANGLE_TO_RAD;
+//	motor_r->encoder =  (rx_data[0] << 8) | rx_data[1];
+//	motor_r->speed   =  (rx_data[2] << 8) | rx_data[3];
+//	motor_r->T       =  t_int / 16384.0f * 41.04477612f * 1.261575f;
+//	
+//	motor_r->encoder = -motor_r->encoder ;
+//	motor_r->speed   = -motor_r->speed   ;
+//	motor_r->T       = -motor_r->T       ;
+//	
+//	
+//	motor_r->Pos = motor_r->encoder / 8191.0f * 360.0f * ANGLE_TO_RAD;
 //	float Pos_error=motor_r->Pos - motor_r->last_Pos;
 //	if(Pos_error > PI) motor_r->Pos -= 2*PI;
 //	else if(Pos_error < -PI) motor_r->Pos += 2*PI;
-//	motor_r->W = motor_r->speed / 6.0f * ANGLE_TO_RAD;
+//	motor_r->W = motor_r->speed / 9.0f * ANGLE_TO_RAD;
 //	motor_r->last_Pos = motor_r->Pos;
 //}
 
+//单电机
+void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8])
+{
+	int p_int,v_int,t_int;
+	motor_r->err = (rx_data[0] >> 4) & 0x0F;
+	p_int = (rx_data[1] << 8) | rx_data[2];	
+	v_int = (rx_data[3] << 4) | rx_data[4] >> 4;
+	t_int = (rx_data[4] & 0xF) << 8 | rx_data[5];
+	
+	motor_r->tem_mos = rx_data[6];
+	motor_r->tem_rotor = rx_data[7];
+	
+	motor_r->encoder =  -uint_to_float(p_int, P_MIN, P_MAX, 16); // (-12.5,12.5)
+	motor_r->speed   =  -uint_to_float(v_int, V_MIN, V_MAX, 12); // (-45.0,45.0)
+	motor_r->T       =  -uint_to_float(t_int, T_MIN, T_MAX, 12); // / 1000.0f * 1.261575f; // (-18.0,18.0)
+	
+	while(motor_r->encoder > PI)
+		motor_r->encoder -= 2*PI;
+	while(motor_r->encoder < -PI)
+		motor_r->encoder += 2*PI;
+	motor_r->Pos = motor_r->encoder;
+	float Pos_error=motor_r->Pos - motor_r->last_Pos;
+	if(Pos_error > PI) motor_r->Pos -= 2*PI;
+	else if(Pos_error < -PI) motor_r->Pos += 2*PI;
+	motor_r->W = motor_r->speed;
+	motor_r->last_Pos = motor_r->Pos;
+}
+//	motor_r->encoder =  uint_to_float(p_int, P_MIN, P_MAX, 16);	// (-12.5,12.5)
+//	motor_r->speed   =  uint_to_float(v_int, V_MIN, V_MAX, 12); // (-45.0,45.0)
+//	motor_r->T       =  uint_to_float(t_int, T_MIN, T_MAX, 12); // (-18.0,18.0)
 

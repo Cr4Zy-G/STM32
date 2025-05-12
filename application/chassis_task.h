@@ -75,7 +75,7 @@
 //驱动轮距离
 #define Wheel_Distance 	0.5058f
 //重力补偿
-#define Gravity_offset	100.0f
+#define Gravity_offset	80.0f
 //驱动轮质量
 #define Wheel_Mass	0.215f
 
@@ -92,9 +92,9 @@
 //#define Y_POS_PID_MAX_OUT 100.0f
 //#define Y_POS_PID_MAX_IOUT 10.0f
 
-#define Y_POS_PID_KP 350.0f
-#define Y_POS_PID_KI 0.8f
-#define Y_POS_PID_KD 90.0f
+#define Y_POS_PID_KP 300.0f
+#define Y_POS_PID_KI 0.2f
+#define Y_POS_PID_KD 15.0f
 #define Y_POS_PID_MAX_OUT 80.0f
 #define Y_POS_PID_MAX_IOUT 10.0f
 
@@ -105,15 +105,15 @@
 #define YAW_SPEED_PID_MAX_OUT 15.0f
 #define YAW_SPEED_PID_MAX_IOUT 1.0f
 
-#define ROLL_PID_KP 700.0f
-#define ROLL_PID_KI 0.7f
-#define ROLL_PID_KD 80.0f
+#define ROLL_PID_KP 250.0f
+#define ROLL_PID_KI 0.0f
+#define ROLL_PID_KD 10.0f
 #define ROLL_PID_MAX_OUT 90.0f
 #define ROLL_PID_MAX_IOUT 5.0f
 
 #define CREEP_PID_KP 4.0f
 #define CREEP_PID_KI 0.0f
-#define CREEP_PID_KD 20.0f
+#define CREEP_PID_KD 5.0f
 #define CREEP_PID_MAX_OUT 40.0f
 #define CREEP_PID_MAX_IOUT 2.0f
 

@@ -365,6 +365,11 @@
           <WinNumber>1</WinNumber>
           <ItemText>\\Chasis_Demo\../application/chassis_task.c\chassis_move.Left_leg.motor_rx[1],0x0A</ItemText>
         </Ww>
+        <Ww>
+          <count>43</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>hcan1</ItemText>
+        </Ww>
       </WatchWindow1>
       <Tracepoint>
         <THDelay>0</THDelay>
@@ -808,7 +813,7 @@
       <GroupNumber>5</GroupNumber>
       <FileNumber>30</FileNumber>
       <FileType>1</FileType>
-      <tvExp>1</tvExp>
+      <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
       <PathWithFileName>..\bsp\boards\bsp_laser.c</PathWithFileName>

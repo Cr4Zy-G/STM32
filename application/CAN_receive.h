@@ -129,9 +129,9 @@ typedef struct
 	int8_t temperature;//温度    1℃/lsb
 	int8_t tem_mos;//mos温度
 	int8_t tem_rotor;//线圈温度
-	int16_t power;//功率
-	int16_t speed;//速度   dps/lsb
-	int32_t encoder;//编码器值
+	float power;//功率
+	float speed;//速度   dps/lsb
+	float encoder;//编码器值
 	float Pos;
 	float T;
 	float W;

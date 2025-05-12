@@ -47,14 +47,12 @@ uint8_t CANx_SendStdData(CAN_HandleTypeDef* hcan,uint16_t ID,uint8_t *pData,uint
 void Motor_enable(void)
 {
 	#if Motar_mode==0
-	CANx_SendStdData(&hcan1,0x01,Data_Enable,8);	
-	HAL_Delay(10);
-	CANx_SendStdData(&hcan1,0x02,Data_Enable,8);	
-	HAL_Delay(10);
-	CANx_SendStdData(&hcan1,0x03,Data_Enable,8);
-	HAL_Delay(10);
-	CANx_SendStdData(&hcan1,0x04,Data_Enable,8);
-	HAL_Delay(10);
+	CANx_SendStdData(&hcan2,0x01,Data_Enable,8);
+	CANx_SendStdData(&hcan2,0x02,Data_Enable,8);	
+	HAL_Delay(1);        
+	CANx_SendStdData(&hcan2,0x03,Data_Enable,8);
+	CANx_SendStdData(&hcan2,0x04,Data_Enable,8);
+	HAL_Delay(1);
 	#elif Motar_mode==1
 	CANx_SendStdData(&hcan1,0x102,Data_Enable,8);	
 	HAL_Delay(10);

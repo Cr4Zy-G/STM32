@@ -562,10 +562,10 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 //				K21=  4.1920f,K22=  5.7990f,K23=  3.7130f,K24=  2.7452f,K25=-14.1840f,K26= -1.7993f,K27=  6.2955f,K28=  0.1697f,K29= 16.0311f,K210=  2.0534f;
 //				K31= -8.6183f,K32=-11.5068f,K33=-15.3992f,K34=-11.4105f,K35=-57.8699f,K36= -4.5688f,K37=-35.8688f,K38= -4.3338f,K39=  3.3817f,K310=  0.2462f;
 //				K41= -8.6183f,K42=-11.5068f,K43= 15.3992f,K44= 11.4105f,K45=-57.8699f,K46= -4.5688f,K47=  3.3817f,K48=  0.2462f,K49=-35.8688f,K410= -4.3338f;
-				K11=  5.7151f,K12=  5.3470f,K13= -2.4746f,K14= -2.1732f,K15=-57.3600f,K16= -5.5513f,K17=-28.2834f,K18= -2.0167f,K19=-18.0727f,K110= -0.4681f;
-				K21=  5.7151f,K22=  5.3470f,K23=  2.4746f,K24=  2.1732f,K25=-57.3600f,K26= -5.5513f,K27=-18.0727f,K28= -0.4681f,K29=-28.2834f,K210= -2.0167f;
-				K31=-12.3031f,K32=-11.2275f,K33=-12.5353f,K34=-11.5898f,K35=-68.7932f,K36= -8.0158f,K37= 22.6258f,K38=  2.4055f,K39=-14.4828f,K310= -0.3888f;
-				K41=-12.3031f,K42=-11.2275f,K43= 12.5353f,K44= 11.5898f,K45=-68.7932f,K46= -8.0158f,K47=-14.4828f,K48= -0.3888f,K49= 22.6258f,K410=  2.4055f;
+				K11=  5.0921f,K12=  8.5898f,K13= -2.7981f,K14= -2.5330f,K15=-38.0586f,K16= -3.3816f,K17=-23.6956f,K18= -2.1955f,K19=-14.4861f,K110= -0.4462f;
+				K21=  5.0921f,K22=  8.5898f,K23=  2.7981f,K24=  2.5330f,K25=-38.0586f,K26= -3.3816f,K27=-14.4861f,K28= -0.4462f,K29=-23.6956f,K210= -2.1955f;
+				K31= -4.5605f,K32= -4.7825f,K33=-12.7247f,K34=-11.6949f,K35=-81.5641f,K36= -8.0925f,K37= 22.4786f,K38=  3.9982f,K39=-15.2462f,K310= -0.6442f;
+				K41= -4.5605f,K42= -4.7825f,K43= 12.7247f,K44= 11.6949f,K45=-81.5641f,K46= -8.0925f,K47=-15.2462f,K48= -0.6442f,K49= 22.4786f,K410=  3.9982f;
 			}
 
     }
@@ -701,16 +701,16 @@ static void ChassisInit(chassis_move_t *chassis_move_init)
 
     chassis_move_init->MaxSpeed = NORMAL_MAX_CHASSIS_SPEED_X;
     chassis_move_init->MaxDv = CHASSIS_ACCEL_X_NUM;
-//		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10)
+////		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10)
 //			CANx_SendStdData(&hcan2,0x01,Data_Enable,8);
 //			vTaskDelay(1);
-//		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10)
+////		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10)
 //			CANx_SendStdData(&hcan2,0x02,Data_Enable,8);
 //			vTaskDelay(1);
-//		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10)
+////		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10)
 //			CANx_SendStdData(&hcan2,0x03,Data_Enable,8);
 //			vTaskDelay(1);
-//		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10)
+////		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10)
 //			CANx_SendStdData(&hcan2,0x04,Data_Enable,8);
 //			vTaskDelay(1);
 }
@@ -988,9 +988,12 @@ void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 //底盘电机丢失进入无力模式，清除位移环
 	if(chassis_move.chassis_mode == CHASSIS_JOINT_POWER && (lost_count[CAN_M3508_CHASSIS_WHEEL_1] >= 10 || lost_count[CAN_M3508_CHASSIS_WHEEL_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10))
 	{
+		success = 1;
 		chassis_move_check->chassis_mode = CHASSIS_ZERO_FORCE;
 		 x_pos = chassis_move.chassis_KF.xhat.pData[0];
 	}
+	else
+		success = 0;
 
 }
 
@@ -1042,18 +1045,38 @@ void VMCDataCalc(chassis_move_t *chassis_move_data, fp32 L_PID_Fy, fp32 R_PID_Fy
 void ChassisMotoSend(chassis_move_t *chassis_move)
 {
 //	CAN_cmd_joint(give_ele[0],give_ele[1],give_ele[2],give_ele[3]);
-    if(lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10)
+//    if(lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10)
+//		{
+//			Motor_enable();
+//		}
+		if(chassis_move->Left_leg.motor_rx[1].err == 0)
 		{
-			Motor_enable();
+			CANx_SendStdData(&hcan2,0x01,Data_Enable,8);
+			vTaskDelay(1);
 		}
-			else if (chassis_move->chassis_mode == CHASSIS_JOINT_POWER || chassis_move->chassis_mode == CHASSIS_REINIT || chassis_move->chassis_mode == CHASSIS_SAVE)
+		else if(chassis_move->Left_leg.motor_rx[0].err == 0)
+		{
+			CANx_SendStdData(&hcan2,0x02,Data_Enable,8);
+			vTaskDelay(1);
+		}
+		else if(chassis_move->Right_leg.motor_rx[1].err == 0)
+		{
+			CANx_SendStdData(&hcan2,0x03,Data_Enable,8);
+			vTaskDelay(1);
+		}
+		else if(chassis_move->Right_leg.motor_rx[0].err == 0)
+		{
+			CANx_SendStdData(&hcan2,0x04,Data_Enable,8);
+			vTaskDelay(1);
+		}
+		else if (chassis_move->chassis_mode == CHASSIS_JOINT_POWER || chassis_move->chassis_mode == CHASSIS_REINIT || chassis_move->chassis_mode == CHASSIS_SAVE)
     {
-				CAN_cmd_joint(chassis_move->Left_leg.R_torque, chassis_move->Left_leg.L_torque, chassis_move->Right_leg.L_torque , chassis_move->Right_leg.R_torque);
+				CAN_cmd_joint( -chassis_move->Left_leg.R_torque, -chassis_move->Left_leg.L_torque, -chassis_move->Right_leg.L_torque , -chassis_move->Right_leg.R_torque);
 //			CAN_cmd_joint(give_ele[0], give_ele[1], give_ele[2], give_ele[3]);
 		}
     else if (chassis_move->chassis_mode == CHASSIS_JOINT_STOP )
     {
-				CAN_cmd_joint(-0.6f*chassis_move->Left_leg.motor_rx[1].speed, -0.6f*chassis_move->Left_leg.motor_rx[0].speed, -0.6f*chassis_move->Right_leg.motor_rx[1].speed, -0.6f*chassis_move->Right_leg.motor_rx[0].speed);		
+				CAN_cmd_joint(2.5f*chassis_move->Left_leg.motor_rx[1].speed, 2.5f*chassis_move->Left_leg.motor_rx[0].speed, 2.5f*chassis_move->Right_leg.motor_rx[1].speed, 2.5f*chassis_move->Right_leg.motor_rx[0].speed);		
 //			CAN_cmd_joint(0, 0, 0, 0);
     }
 		else if(chassis_move->chassis_mode == CHASSIS_ZERO_FORCE)

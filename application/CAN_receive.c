@@ -127,7 +127,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 				chassis_ctrl_data.get_save			=	rx_data[0] & (0x01 << 7) ? 1 : 0;
 				chassis_ctrl_data.mode				=	rx_data[1];
 				
-				chassis_ctrl_data.vx_set = 	u8Arry2int16(&rx_data[2]) * CHASSIS_VX_RC_SEN;
+				chassis_ctrl_data.vx_set = -u8Arry2int16(&rx_data[2]) * CHASSIS_VX_RC_SEN;
 				chassis_ctrl_data.vy_set = -u8Arry2int16(rx_data + 4) * CHASSIS_VY_RC_SEN;
 				//根据功率限制改变小陀螺转速（后续可通过键盘控制吃超电提高转速）
 				if(Robot_Status.chassis_power_limit >= 40.0f && Robot_Status.chassis_power_limit <= 125.0f)
@@ -282,7 +282,7 @@ void CAN_cmd_chassis(int16_t motor1, int16_t motor2)
 	motor_can_send_data[6] = 0;
 	motor_can_send_data[7] = 0;
 	
-  HAL_CAN_AddTxMessage(&hcan1, &motor_tx_message, motor_can_send_data, &send_mail_box);
+  HAL_CAN_AddTxMessage(&hcan2, &motor_tx_message, motor_can_send_data, &send_mail_box);
 }
 
 //广播模式

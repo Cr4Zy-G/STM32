@@ -32,7 +32,8 @@
 #include "model_predict.h"
 
 #define CHASSIS_TASK_INIT_TIME 357
-//#define Diameter  0.073435f              //轮子半径60mm
+//#define Diameter  0.073435f             
+//轮子半径60mm
 #define Diameter  0.06f
 //the channel num of controlling vertial speed
 //前后的遥控器通道号码
@@ -53,8 +54,8 @@
 #define REDUCTION 13.72f
 
 
-//底盘任务控制间隔  1ms
-#define CHASSIS_CONTROL_TIME_MS 1
+//底盘任务控制间隔  3ms
+#define CHASSIS_CONTROL_TIME_MS 3
 //轮毂电机转矩常数
 #define Torque_Constant 0.214339f
 //关节电机转矩系数
@@ -68,12 +69,12 @@
 //电机编码器变化成旋转角度的比例
 #define MOTOR_ECD_TO_ANGLE     0.000023968449810713144214345118585812f
 //五连杆大腿和小腿腿长
-#define L1 0.15f
-#define L2 0.27f
+#define L1 0.14f
+#define L2 0.28f
 //车体质量
 #define  Chassis_Mass 	14.180f
 //驱动轮距离
-#define Wheel_Distance 	0.5058f
+#define Wheel_Distance 	0.45f
 //重力补偿
 #define Gravity_offset	80.0f
 //驱动轮质量
@@ -92,8 +93,8 @@
 //#define Y_POS_PID_MAX_OUT 100.0f
 //#define Y_POS_PID_MAX_IOUT 10.0f
 
-#define Y_POS_PID_KP 300.0f
-#define Y_POS_PID_KI 0.2f
+#define Y_POS_PID_KP 450.0f
+#define Y_POS_PID_KI 1.0f
 #define Y_POS_PID_KD 15.0f
 #define Y_POS_PID_MAX_OUT 80.0f
 #define Y_POS_PID_MAX_IOUT 10.0f
@@ -105,7 +106,7 @@
 #define YAW_SPEED_PID_MAX_OUT 15.0f
 #define YAW_SPEED_PID_MAX_IOUT 1.0f
 
-#define ROLL_PID_KP 250.0f
+#define ROLL_PID_KP 450.0f
 #define ROLL_PID_KI 0.0f
 #define ROLL_PID_KD 10.0f
 #define ROLL_PID_MAX_OUT 90.0f

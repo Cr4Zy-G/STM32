@@ -48,9 +48,11 @@ void Motor_enable(void)
 {
 	#if Motar_mode==0
 	CANx_SendStdData(&hcan2,0x01,Data_Enable,8);
+	HAL_Delay(1);
 	CANx_SendStdData(&hcan2,0x02,Data_Enable,8);	
 	HAL_Delay(1);        
 	CANx_SendStdData(&hcan2,0x03,Data_Enable,8);
+	HAL_Delay(1);
 	CANx_SendStdData(&hcan2,0x04,Data_Enable,8);
 	HAL_Delay(1);
 	#elif Motar_mode==1

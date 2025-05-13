@@ -88,4 +88,5 @@ chasis_demo/freertos.o: ..\Src\freertos.c \
   E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\window_functions.h \
   ..\bsp\boards\bsp_delay.h ..\components\algorithm\user_lib.h \
   ..\components\algorithm\kalman_filter.h ..\bsp\boards\bsp_usart.h \
-  ..\bsp\boards\bsp_buzzer.h ..\application\model_predict.h
+  ..\bsp\boards\bsp_buzzer.h ..\application\model_predict.h \
+  ..\application\chassis_can_task.h

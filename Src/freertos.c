@@ -30,6 +30,7 @@
 #include "detect_task.h"
 #include "calibrate_task.h"
 #include "chassis_task.h"
+#include "chassis_can_task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -64,10 +65,10 @@ osThreadId CPUHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
-   void SelfCheck_Task(void const * argument);
-   void referee_usart_task(void const * argument);
-   void UI_task(void const * argument);
-   void gimbal_task(void const * argument);
+void SelfCheck_Task(void const * argument);
+void referee_usart_task(void const * argument);
+void UI_task(void const * argument);
+void gimbal_task(void const * argument);
 /* USER CODE END FunctionPrototypes */
 
 void test_task(void const * argument);
@@ -168,6 +169,9 @@ void MX_FREERTOS_Init(void) {
 	
 	osThreadDef(ChassisTask, chassis_task, osPriorityAboveNormal, 0, 512);
 	chassisTaskHandle = osThreadCreate(osThread(ChassisTask), NULL);
+	
+	osThreadDef(ChassisCANTask, chassis_can_task, osPriorityAboveNormal, 0, 128);
+	chassisTaskHandle = osThreadCreate(osThread(ChassisCANTask), NULL);
 
 //	osThreadDef(DETECT, detect_task, osPriorityNormal, 0, 256);
 //	detect_handle = osThreadCreate(osThread(DETECT), NULL);

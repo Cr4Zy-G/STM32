@@ -319,10 +319,10 @@ void CAN_cmd_chassis(int16_t motor1, int16_t motor2)
 //µ¥µç»ú
 void CAN_cmd_joint(int16_t send_data1,int16_t send_data2,int16_t send_data3,int16_t send_data4)
 {
-	MIT_CtrlMotor(&hcan2,0x01,0,0,0,0,send_data1);
+	MIT_CtrlMotor(&hcan2,0x01,0,0,0,0,send_data1);//vTaskDelay(1);
 	MIT_CtrlMotor(&hcan2,0x02,0,0,0,0,send_data2);
 	vTaskDelay(1);     
-	MIT_CtrlMotor(&hcan2,0x03,0,0,0,0,send_data3);
+	MIT_CtrlMotor(&hcan2,0x03,0,0,0,0,send_data3);//vTaskDelay(1);
 	MIT_CtrlMotor(&hcan2,0x04,0,0,0,0,send_data4);
 	vTaskDelay(1);
 }

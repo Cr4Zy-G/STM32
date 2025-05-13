@@ -17,6 +17,7 @@
   ****************************(C) COPYRIGHT 2077 CKYF****************************
   */
 #include "chassis_task.h"
+#include "chassis_can_task.h"
 #include "cmsis_os.h"
 #include "arm_math.h"
 #include "INS_task.h"
@@ -416,7 +417,7 @@ void chassis_task(void const *pvParameters)
 					}
 				}
 
-        ChassisMotoSend(&chassis_move);
+        //ChassisMotoSend(&chassis_move);
         vTaskDelay(1);  //Chassis control frequency is 1kHz
     }
 }
@@ -701,18 +702,6 @@ static void ChassisInit(chassis_move_t *chassis_move_init)
 
     chassis_move_init->MaxSpeed = NORMAL_MAX_CHASSIS_SPEED_X;
     chassis_move_init->MaxDv = CHASSIS_ACCEL_X_NUM;
-////		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10)
-//			CANx_SendStdData(&hcan2,0x01,Data_Enable,8);
-//			vTaskDelay(1);
-////		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10)
-//			CANx_SendStdData(&hcan2,0x02,Data_Enable,8);
-//			vTaskDelay(1);
-////		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10)
-//			CANx_SendStdData(&hcan2,0x03,Data_Enable,8);
-//			vTaskDelay(1);
-////		if(lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10)
-//			CANx_SendStdData(&hcan2,0x04,Data_Enable,8);
-//			vTaskDelay(1);
 }
 
 
@@ -1042,7 +1031,7 @@ void VMCDataCalc(chassis_move_t *chassis_move_data, fp32 L_PID_Fy, fp32 R_PID_Fy
 * @param[in]         chassis_move_t:"chassis_move".Chassis control struct
   * @retval         void
   */
-void ChassisMotoSend(chassis_move_t *chassis_move)
+/*void ChassisMotoSend(chassis_move_t *chassis_move)
 {
 //	CAN_cmd_joint(give_ele[0],give_ele[1],give_ele[2],give_ele[3]);
 //    if(lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10)
@@ -1153,7 +1142,7 @@ void ChassisMotoSend(chassis_move_t *chassis_move)
 //		CAN_cmd_chassis(0, 0);								//无力调试时使用
 //		CAN_cmd_chassis(run_ele[0], run_ele[1]);		//跑合轮子时使用
 }
-
+*/
 
 
 

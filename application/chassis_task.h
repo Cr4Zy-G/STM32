@@ -279,7 +279,7 @@ void BodyFrameToEarthFrame(const float *vecBF, float *vecEF, const float *q);
 void EarthFrameToBodyFrame(const float *vecEF, float *vecBF, const float *q);
 void ChassisSupportiveCal(chassis_move_t *chassis_move_data);
 void GroundAngleCal(chassis_move_t* chassis_move_data);
-void ChassisMotoSend(chassis_move_t* chassis_move);
+//void ChassisMotoSend(chassis_move_t* chassis_move);
 void ChassisSafeDetect(chassis_move_t *chassis_move_check);
 static void JumpSetMode(chassis_move_t *chassis_jump_mode);
 void JumpModeCtrl(chassis_move_t *chassis_jump_mode);

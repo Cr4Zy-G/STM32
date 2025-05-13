@@ -89,8 +89,9 @@ chasis_demo/chassis_task.o: ..\application\chassis_task.c \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\event_groups.h \
   ..\bsp\boards\bsp_buzzer.h ..\application\model_predict.h \
-  ..\application\INS_task.h ..\Inc\tim.h ..\Inc\can.h \
-  E:\Keil5\ARM\ARMCLANG\include\stdlib.h ..\bsp\boards\bsp_ina226.h \
-  ..\Inc\i2c.h ..\application\Referee.h ..\application\protocol.h \
-  ..\components\support\fifo.h E:\Keil5\ARM\ARMCLANG\include\stdio.h \
-  ..\application\SelfCheck_Task.h ..\bsp\boards\dm_motor.h
+  ..\application\chassis_can_task.h ..\application\INS_task.h \
+  ..\Inc\tim.h ..\Inc\can.h E:\Keil5\ARM\ARMCLANG\include\stdlib.h \
+  ..\bsp\boards\bsp_ina226.h ..\Inc\i2c.h ..\application\Referee.h \
+  ..\application\protocol.h ..\components\support\fifo.h \
+  E:\Keil5\ARM\ARMCLANG\include\stdio.h ..\application\SelfCheck_Task.h \
+  ..\bsp\boards\dm_motor.h

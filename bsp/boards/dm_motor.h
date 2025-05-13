@@ -25,8 +25,9 @@ typedef struct
 	uint8_t  RxData[8];												//数据接收存储
 	CAN_RxHeaderTypeDef Rx_pHeader;
 }CANx_t;
-extern CANx_t CAN_1,CAN_2;
 
+extern CANx_t CAN_1,CAN_2;
+extern uint8_t Data_Enable[8], Data_Failure[8], Data_Save_zero[8];
 
 void MIT_CtrlMotor(CAN_HandleTypeDef* hcan,uint16_t id, float _pos, float _vel,
 float _KP, float _KD, float _torq);

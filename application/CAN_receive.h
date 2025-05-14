@@ -142,6 +142,8 @@ void CAN_cmd_chassis(int16_t motor1, int16_t motor2);
 void CAN_cmd_Clear(int8_t id);
 void LK_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8]);
 void CAN_cmd_joint(int16_t send_data1,int16_t send_data2,int16_t send_data3,int16_t send_data4);
+//void CAN_cmd_joint_1(int16_t send_data1,int16_t send_data2);
+//void CAN_cmd_joint_2(int16_t send_data3,int16_t send_data4);
 
 //extern part
 extern const motor_measure_chassis_t *get_chassis_motor_measure_point(uint8_t i);

@@ -170,7 +170,7 @@ void MX_FREERTOS_Init(void) {
 	osThreadDef(ChassisTask, chassis_task, osPriorityAboveNormal, 0, 512);
 	chassisTaskHandle = osThreadCreate(osThread(ChassisTask), NULL);
 	
-	osThreadDef(ChassisCANTask, chassis_can_task, osPriorityAboveNormal, 0, 128);
+	osThreadDef(ChassisCANTask, chassis_can_task, osPriorityHigh, 0, 128);
 	chassisTaskHandle = osThreadCreate(osThread(ChassisCANTask), NULL);
 
 //	osThreadDef(DETECT, detect_task, osPriorityNormal, 0, 256);

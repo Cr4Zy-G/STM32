@@ -76,7 +76,7 @@
 //驱动轮距离
 #define Wheel_Distance 	0.435f
 //重力补偿
-#define Gravity_offset	90.0f
+#define Gravity_offset	85.0f
 //驱动轮质量
 #define Wheel_Mass	0.215f
 
@@ -139,7 +139,7 @@
 //探头腿长补偿
 #define TAN_OFFSET 0.14f
 
-#define Start_Current 50.0f
+#define Start_Current 100.0f
 #define YAW_DOT_POS_DEADBAND 0.20f
 
 #define YAW_ECD_ZEROPOINT_FRONT (460 + 32768)

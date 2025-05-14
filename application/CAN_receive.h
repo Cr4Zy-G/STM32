@@ -52,11 +52,11 @@ typedef struct
 
 typedef enum
 {
-	CHASSIS_STOP,				//底盘静止 双零点
+	CHASSIS_STOP,				  //底盘静止 双零点
 	CHASSIS_TURNING,			//底盘准备移动 底盘正在转向
 	CHASSIS_MOVING,				//底盘直线移动中
 	CHASSIS_ROTATING,			//小陀螺
-	CHASSIS_FREE,				//底盘消极跟头
+	CHASSIS_FREE,				  //底盘消极跟头
 } chassis_follow_mode_e;
 
 typedef struct
@@ -75,21 +75,21 @@ typedef struct
 	float v_set;
 	float dire_set,dire_err;
 	float yaw_pos_err;
-	uint8_t mode;							//底盘运行模式
-	uint8_t gimpower_output_state;			//等级
+	uint8_t mode;							    //底盘运行模式
+	uint8_t gimpower_output_state;//等级
 	uint8_t reset_flag;						//底盘软复位标志位
-	uint8_t LeapFlag;						//飞坡标志位
-	uint8_t length;							//腿长
+	uint8_t LeapFlag;					  	//飞坡标志位
+	uint8_t length;							  //腿长
 	uint8_t StandFlag;						//一键起立
 	uint8_t CapLowFlag;						//电容低标志（不准）	
 	uint8_t RotateFlag;						//小陀螺标志
-	uint8_t HpFlag;							//0无血1有血
+	uint8_t HpFlag;							  //0无血1有血
 	uint8_t chassis_side;					//底盘方向
 	uint8_t chassis_side_last;					
-	uint8_t follow_gimbal;					//跟头标志位，0不跟 1跟
+	uint8_t follow_gimbal;				//跟头标志位，0不跟 1跟
 	uint8_t jump_mode;						//跳跃标志位，0无 1准备 2跳跃 （3二级跳）
-	uint8_t get_save;						//从云台获取自救标志位，1为启动
-	uint8_t tan_flag;						//探头标志位,1左 2右
+	uint8_t get_save;						  //从云台获取自救标志位，1为启动
+	uint8_t tan_flag;						  //探头标志位,1左 2右
 	uint8_t dance_flag;						//娱乐跳舞标志位
 
 	chassis_follow_mode_e chassis_follow_mode;
@@ -100,9 +100,9 @@ typedef struct
 {
 	uint16_t power_limit;					//最大功率
 	float chassis_power;					//当前功率
-	uint16_t buffer_energy;					//缓冲能量
-	fp32 outputpower;						//输出功率
-	fp32 capacitance;						//电容容量
+	uint16_t buffer_energy;				//缓冲能量
+	fp32 outputpower;						  //输出功率
+	fp32 capacitance;					  	//电容容量
 }supercap_recv_t;
 
 typedef struct
@@ -132,9 +132,9 @@ typedef struct
 	float power;//功率
 	float speed;//速度   dps/lsb
 	float encoder;//编码器值
-	float Pos;
-	float T;
-	float W;
+	float Pos;//关节电机角度
+	float T;//关节电机反馈力矩
+	float W;//关节电机转动角速度
 	float last_Pos;
 }joint_motor_recv;
 
@@ -143,12 +143,11 @@ void CAN_cmd_Clear(int8_t id);
 void LK_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8]);
 void CAN_cmd_joint(int16_t send_data1,int16_t send_data2,int16_t send_data3,int16_t send_data4);
 
+//extern part
 extern const motor_measure_chassis_t *get_chassis_motor_measure_point(uint8_t i);
 float u8Arry2float(uint8_t *data);
 void float2u8Arry(uint8_t *u8Arry, float *floatdata);
 extern void uint16tou8Array(uint8_t *u8Arry, uint16_t *uint16data);
-
-//extern part
 extern motor_measure_gimbal_t motor_measure_gimbal[2];
 extern chassis_ctrl_t chassis_ctrl_data;
 extern supercap_recv_t cap;

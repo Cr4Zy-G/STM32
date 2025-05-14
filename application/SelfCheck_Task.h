@@ -55,5 +55,6 @@ device_state Device_State_Read(device_id id);
 void Device_State_Update(void);
 void LED_State_Update(void);
 void Low_Voltage_Warning(void);
+void High_Temperture_Warning(void);
 
 #endif

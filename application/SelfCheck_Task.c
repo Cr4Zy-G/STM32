@@ -3,6 +3,7 @@
 #include "task.h"
 #include "bsp_buzzer.h"
 #include "bsp_adc.h"
+#include "chassis_task.h"
 
 //device_state_flag为16位整型，其中的各个二进制位均表示对应外设的状态，1表示通信正常，0表示通信异常
 uint16_t device_state_flag = 0x0000;
@@ -20,6 +21,7 @@ void SelfCheck_Task(void const* argument)
 		
 		while(1)
 		{
+				High_Temperture_Warning();
 //				Low_Voltage_Warning();
 				Device_State_Update();
 				LED_State_Update();
@@ -86,13 +88,39 @@ void Low_Voltage_Warning(void)
 }
 
 /**
+  * @brief			  关节电机过热预警
+	* @param				none
+  * @retval				none
+  */
+void High_Temperture_Warning(void)
+{
+	if(chassis_move.Left_leg.motor_rx[0].temperature > 80.0f || chassis_move.Left_leg.motor_rx[1].temperature > 80.0f || chassis_move.Right_leg.motor_rx[0].temperature > 80.0f || chassis_move.Right_leg.motor_rx[1].temperature > 80.0f)
+	{
+		warning_cnt++;
+		if(warning_cnt > 5)
+		{
+			SetBuzzerFrequence(1046);
+			if(warning_cnt > 10)
+				warning_cnt = 0;
+		}
+		else
+			buzzer_off();
+	}
+	else
+	{
+		buzzer_off();
+		warning_cnt = 0;
+	}
+}
+
+/**
   * @brief				三色LED状态更新
 	* @param				none
   * @retval				none
   */
 void LED_State_Update(void)
 {
-		static uint8_t t = 0;
+		static uint8_t time = 0;
 		uint8_t red_state = 0, green_state = 0, blue_state = 0;		//0：熄灭，1~4：闪烁:1~4次，5：常亮
 
 		//红灯状态设置
@@ -124,15 +152,15 @@ void LED_State_Update(void)
 			blue_state = 5;
 	
 		//LED状态更新
-		switch(t)
+		switch(time)
 		{
 				case 0:
 				case 2:
 				case 4:
 				case 6:
-						__LED_R_SET(red_state > t/2);
-						__LED_G_SET(green_state > t/2);
-						__LED_B_SET(blue_state > t/2);
+						__LED_R_SET(red_state > time/2);
+						__LED_G_SET(green_state > time/2);
+						__LED_B_SET(blue_state > time/2);
 				break;
 				
 				case 1:
@@ -150,6 +178,6 @@ void LED_State_Update(void)
 				break;
 		}
 	
-		if(++t > 9)
-				t = 0;
+		if(++time > 9)
+				time = 0;
 }

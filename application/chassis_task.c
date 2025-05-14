@@ -76,24 +76,25 @@ extern uint8_t Data_Enable[8];
 fp32 L_wheel_thetal_torque=0, L_joint_thetal_torque=0;
 fp32 R_wheel_thetal_torque=0, R_joint_thetal_torque=0;
 fp32 L_wheel_psi_torque=0, L_joint_psi_torque=0, R_wheel_psi_torque=0, R_joint_psi_torque=0;
+fp32 L_wheel_x_torque = 0,R_wheel_x_torque = 0,L_wheel_yaw_torque = 0,R_wheel_yaw_torque = 0;//轮无关平衡力矩
 
 uint8_t stop_flag, safe_flag, buffer_flag;
-uint16_t safe_cnt,wait_cnt,wait_time;
-fp32 vx_set_channel, last_vx_channel;  //remote_control
-int8_t brake_flag = 0;
 uint8_t up_flag;
+int8_t brake_flag = 0;
+uint8_t success = 0;
+uint16_t safe_cnt,wait_cnt,wait_time;
 
-fp32 x_pos = 0.0f, v_set = 0.0f; 
-fp32 y_pos = 0.25f; 									//the expection of length
+fp32 vx_set_channel, last_vx_channel;  //remote_control
+fp32 x_pos = 0.0f, v_set = 0.0f; 			
+fp32 y_pos = 0.25f; 									//腿长期望值
 fp32 yaw_pos = 0.0f, yaw_dot_pos = 0.0f;
 fp32 L_thetal_pos = 0.0f, R_thetal_pos = 0.0f,psi_pos = 0.0f;
+fp32 L_ypos = 20.0f, R_ypos = 20.0f;
+fp32 vset = 0;					//底盘速度期望值
+fp32 give_ele[4] = {0};
 fp32 x_dot_last;
 
-fp32 L_ypos = 20.0f, R_ypos = 20.0f;
-fp32 vset = 0;
-fp32 give_ele[4] = {0};
 
-uint8_t success = 0;
 
 //娱乐参数
 //fp32 dance_cnt = 0.0f;
@@ -101,6 +102,7 @@ uint8_t success = 0;
 //fp32 dance_pos = 0.0f;
 
 uint8_t save_flag = 0;		//自救标志位
+uint16_t save_cnt = 0;		//自救收腿时间
 int trans_joint_cnt = 0;	//转变到轮腿模式过渡计数值
 
 uint8_t ClearFlag = 2;
@@ -114,10 +116,11 @@ fp32 c11 = 0.0f,c21 = 0.0f;
 fp32 I0,I1,w0,w1,T0,T1;
 fp32 a0,a1,b0,b1,c0,c1,Icmd0,Icmd1;
 
-fp32 L_wheel_x_torque = 0,R_wheel_x_torque = 0,L_wheel_yaw_torque = 0,R_wheel_yaw_torque = 0;//轮无关平衡力矩
+
+
 
 fp32 run_ele[2] = {0.0f,0.0f};
-uint16_t save_cnt = 0;
+
 
 
 /**
@@ -141,10 +144,6 @@ void chassis_task(void const *pvParameters)
 				chassis_ctrl_data.mode = 0;
 				chassis_ctrl_data.jump_mode = 0;
 			}
-//			if(lost_count[CAN_M3508_CHASSIS_WHEEL_1] >= 10 || lost_count[CAN_M3508_CHASSIS_WHEEL_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10)
-//			{
-//				 x_pos = chassis_move.chassis_KF.xhat.pData[0];
-//			}
         ChassisModeSet(&chassis_move); // 
         ChassisCtrlSet(&chassis_move, &chassis_ctrl_data); //set the expection of state
         FivelinkDataUpdate(&chassis_move.Left_leg, &chassis_move.Right_leg);  //Fivelink data update
@@ -168,7 +167,7 @@ void chassis_task(void const *pvParameters)
             chassis_move.lqr_mode = LQR_NORMAL;
 					if(chassis_move.chassis_safe != SAFE_WAIT)
 						chassis_move.chassis_safe = SAFE_NULL;
-//                ClearFlag = 0;
+//        ClearFlag = 0;
 
             Fivelink_VMC_Control(&chassis_move.Left_leg, 0, 0);
             Fivelink_VMC_Control(&chassis_move.Right_leg, 0, 0);        //The expected foot force Fx Fy in vehicle body coordinate system is calculated by VMC data coordinate transformation
@@ -180,13 +179,14 @@ void chassis_task(void const *pvParameters)
 
 //            PID_calc(&Creep_speed_pid, v_set * 0.5f, chassis_move.xb_dot);
 //						Speed_Feedback_PID_Calc(&Creep_yaw_pid, chassis_ctrl_data.dire_err*ANGLE_TO_RAD, 0, chassis_move.yaw_dot);
-//						
 //            chassis_move.Twl = -Creep_speed_pid.out - Creep_yaw_pid.out;
 //            chassis_move.Twr = -Creep_speed_pid.out + Creep_yaw_pid.out;
 						chassis_move.Twl = 0.0f;
 						chassis_move.Twr = 0.0f;
 						
             //if(v_set == 0 && fabs(chassis_move.xb_dot) < 0.05f) {chassis_move.Twl = 0;chassis_move.Twr = 0;}
+						
+				    //翻倒自救
 //						if(chassis_ctrl_data.get_save == 1 && fabs(chassis_move.psi) > 1.30f)
 //						{
 //							save_flag = 1;
@@ -361,20 +361,11 @@ void chassis_task(void const *pvParameters)
 					else if( fabs(chassis_move.psi) < 0.45f)
 					{
 						save_flag = 0;
-//						chassis_move.chassis_mode = CHASSIS_JOINT_POWER;
-//						chassis_move.lqr_mode = LQR_NORMAL;
-//						speed_feedback_PID_clear(&L_y_pos_speed_pid);
-//            speed_feedback_PID_clear(&R_y_pos_speed_pid);
 					}
 					ChassisSupportiveCal(&chassis_move); 
 					Speed_Feedback_PID_Calc(&L_y_pos_speed_pid, chassis_move.Left_leg.length,y_pos , chassis_move.Left_leg.length_dot);//(y_pos + chassis_move.L_length_offset)
           Speed_Feedback_PID_Calc(&R_y_pos_speed_pid, chassis_move.Right_leg.length,y_pos , chassis_move.Right_leg.length_dot);//(y_pos + chassis_move.R_length_offset)
 
-//					if(y_pos > 0.75f)
-//					{
-//					  L_y_pos_speed_pid.out = Gravity_offset;
-//            R_y_pos_speed_pid.out = Gravity_offset;
-//					}
 					if(fabs(chassis_move.psi) < 1.1f)
 					{
 					  L_y_pos_speed_pid.out -= Gravity_offset;
@@ -563,10 +554,10 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 //				K21=  4.1920f,K22=  5.7990f,K23=  3.7130f,K24=  2.7452f,K25=-14.1840f,K26= -1.7993f,K27=  6.2955f,K28=  0.1697f,K29= 16.0311f,K210=  2.0534f;
 //				K31= -8.6183f,K32=-11.5068f,K33=-15.3992f,K34=-11.4105f,K35=-57.8699f,K36= -4.5688f,K37=-35.8688f,K38= -4.3338f,K39=  3.3817f,K310=  0.2462f;
 //				K41= -8.6183f,K42=-11.5068f,K43= 15.3992f,K44= 11.4105f,K45=-57.8699f,K46= -4.5688f,K47=  3.3817f,K48=  0.2462f,K49=-35.8688f,K410= -4.3338f;
-				K11=  5.0921f,K12=  8.5898f,K13= -2.7981f,K14= -2.5330f,K15=-38.0586f,K16= -3.3816f,K17=-23.6956f,K18= -2.1955f,K19=-14.4861f,K110= -0.4462f;
-				K21=  5.0921f,K22=  8.5898f,K23=  2.7981f,K24=  2.5330f,K25=-38.0586f,K26= -3.3816f,K27=-14.4861f,K28= -0.4462f,K29=-23.6956f,K210= -2.1955f;
-				K31= -4.5605f,K32= -4.7825f,K33=-12.7247f,K34=-11.6949f,K35=-81.5641f,K36= -8.0925f,K37= 22.4786f,K38=  3.9982f,K39=-15.2462f,K310= -0.6442f;
-				K41= -4.5605f,K42= -4.7825f,K43= 12.7247f,K44= 11.6949f,K45=-81.5641f,K46= -8.0925f,K47=-15.2462f,K48= -0.6442f,K49= 22.4786f,K410=  3.9982f;
+K11=  5.7260f,K12=  6.7608f,K13= -2.9328f,K14= -2.4907f,K15=-37.4493f,K16= -3.3504f,K17=-23.1573f,K18= -2.3344f,K19=-16.4534f,K110= -0.5142f;
+K21=  5.7260f,K22=  6.7608f,K23=  2.9328f,K24=  2.4907f,K25=-37.4493f,K26= -3.3504f,K27=-16.4534f,K28= -0.5142f,K29=-23.1573f,K210= -2.3344f;
+K31= -4.1324f,K32= -4.8473f,K33=-12.5761f,K34=-11.3566f,K35=-76.3755f,K36= -7.8350f,K37=  9.5897f,K38=  2.2234f,K39=-17.1928f,K310= -0.7432f;
+K41= -4.1324f,K42= -4.8473f,K43= 12.5761f,K44= 11.3566f,K45=-76.3755f,K46= -7.8350f,K47=-17.1928f,K48= -0.7432f,K49=  9.5897f,K410=  2.2234f;
 			}
 
     }
@@ -584,6 +575,20 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 			K31=  0.0f,K32= 0.0f,K33= 0.0f,K34= 0.0f,K35= -39.5354f,K36= -5.2762f,K37= -30.8636f,K38= -3.1749f,K39=   3.3831f,K310=  0.2004f;
 			K41=  0.0f,K42= 0.0f,K43= 0.0f,K44= 0.0f,K45= -39.5354f,K46= -5.2762f,K47=   3.3831f,K48=  0.2004f,K49= -30.8636f,K410= -3.1749f;
 	 }
+	 else if(chassis_move_LQR->chassis_mode == LQR_LEFT_LIFTOFF)
+	{
+		K11=  0.4204f,K12=  0.0800f,K13= -3.9141f,K14= -1.1843f,K15=-19.3580f,K16= -1.0984f,K17= 11.6242f,K18=  0.1344f,K19=  6.9824f,K110=  0.2762f;
+		K21=  0.4204f,K22=  0.0800f,K23=  3.9141f,K24=  1.1843f,K25=-19.3580f,K26= -1.0984f,K27=  6.9824f,K28=  0.2762f,K29= 11.6242f,K210=  0.1344f;
+		K31= 15.7169f,K32= 13.9124f,K33=-17.0407f,K34= -5.1054f,K35= 71.1218f,K36=  5.8101f,K37= 43.7246f,K38=  5.4313f,K39=  1.2821f,K310= -0.3881f;
+		K41= 15.7169f,K42= 13.9124f,K43= 17.0407f,K44=  5.1054f,K45= 71.1218f,K46=  5.8101f,K47=  1.2821f,K48= -0.3881f,K49= 43.7246f,K410=  5.4313f;
+	}
+	else if(chassis_move_LQR->chassis_mode == LQR_RIGHT_LIFTOFF)
+	{
+		K11=  0.4204f,K12=  0.0800f,K13= -3.9141f,K14= -1.1843f,K15=-19.3580f,K16= -1.0984f,K17= 11.6242f,K18=  0.1344f,K19=  6.9824f,K110=  0.2762f;
+		K21=  0.4204f,K22=  0.0800f,K23=  3.9141f,K24=  1.1843f,K25=-19.3580f,K26= -1.0984f,K27=  6.9824f,K28=  0.2762f,K29= 11.6242f,K210=  0.1344f;
+		K31= 15.7169f,K32= 13.9124f,K33=-17.0407f,K34= -5.1054f,K35= 71.1218f,K36=  5.8101f,K37= 43.7246f,K38=  5.4313f,K39=  1.2821f,K310= -0.3881f;
+		K41= 15.7169f,K42= 13.9124f,K43= 17.0407f,K44=  5.1054f,K45= 71.1218f,K46=  5.8101f,K47=  1.2821f,K48= -0.3881f,K49= 43.7246f,K410=  5.4313f;
+	}
 
 }
 
@@ -732,7 +737,7 @@ static void FivelinkInit(chassis_move_t *chassis_move_init, fp32 l1, fp32 l2)
 
     for (int i = 0; i < 1000; i++)
     {
-        ChassisMotoSend(chassis_move_init);
+//        ChassisMotoSend(chassis_move_init);
 			//关节电机偏置
 				chassis_move_init->Left_leg.phi1_bias	 = -0.956981f;
         chassis_move_init->Right_leg.phi1_bias =  0.593619f;
@@ -741,14 +746,6 @@ static void FivelinkInit(chassis_move_t *chassis_move_init, fp32 l1, fp32 l2)
         vTaskDelay(1);
     }
 }
-
-/**
- * @brief         Fivelink Reinitialization
- * @param[1]       chassis move data
- * @param[2]        Thigh length
- * @param[3]       Calf length
- */
-
 
 /**
   * @brief        Chassis control data update
@@ -785,6 +782,7 @@ static void ChassisFeedbackUpdate(chassis_move_t *chassis_move_update)
     chassis_move_update->psi = -(*(chassis_move_update->chassis_INS_angle + INS_PITCH_ADDRESS_OFFSET));
 
     //Angle between lrg and vertical direction and angular_velocity
+		//腿摆角依靠机体姿态及phi0计算，正负需根据实车状况改变
     chassis_move_update->L_theta_dot = -Phi0DotCal(&chassis_move_update->Left_leg) - chassis_move_update->psi_dot;
     chassis_move_update->R_theta_dot = Phi0DotCal(&chassis_move_update->Right_leg) - chassis_move_update->psi_dot;
 //    chassis_move_update->L_theta_dot = -chassis_move_update->Left_leg.phi0_dot  - chassis_move_update->psi_dot;
@@ -813,7 +811,7 @@ static void ChassisFeedbackUpdate(chassis_move_t *chassis_move_update)
     chassis_move_update->xb_dot = chassis_move_update->x_dot + 0.5f * (chassis_move_update->Left_leg.length*cosLtheta*chassis_move_update->L_theta_dot + chassis_move_update->Right_leg.length*cosRtheta*chassis_move_update->R_theta_dot) + \
                                   0.5f * (chassis_move_update->Left_leg.length_dot*sinLtheta + chassis_move_update->Right_leg.length_dot*sinRtheta);
 		chassis_move_update->yaw_dot = *(chassis_move_update->chassis_INS_gyro + INS_GYRO_Z_ADDRESS_OFFSET);
-		chassis_move_update->cen_accel = chassis_move_update->yaw_dot * chassis_move_update->yaw_dot * 0.163f;
+		chassis_move_update->cen_accel = chassis_move_update->yaw_dot * chassis_move_update->yaw_dot * 0.208f;
 		
     chassis_move_update->chassis_KF.MeasuredVector[0] = chassis_move_update->xb_dot;
     chassis_move_update->chassis_KF.MeasuredVector[1] = chassis_move_update->MotionAccel_b[0] - chassis_move_update->cen_accel;
@@ -981,8 +979,6 @@ void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 		chassis_move_check->chassis_mode = CHASSIS_ZERO_FORCE;
 		 x_pos = chassis_move.chassis_KF.xhat.pData[0];
 	}
-	else
-		success = 0;
 
 }
 
@@ -1031,13 +1027,10 @@ void VMCDataCalc(chassis_move_t *chassis_move_data, fp32 L_PID_Fy, fp32 R_PID_Fy
 * @param[in]         chassis_move_t:"chassis_move".Chassis control struct
   * @retval         void
   */
+//底盘电机信号发送函数，由于单电机控制降频将其移植至单独任务内，后续改为一拖四程序可继续放至主循环
 /*void ChassisMotoSend(chassis_move_t *chassis_move)
 {
 //	CAN_cmd_joint(give_ele[0],give_ele[1],give_ele[2],give_ele[3]);
-//    if(lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10)
-//		{
-//			Motor_enable();
-//		}
 		if(chassis_move->Left_leg.motor_rx[1].err == 0)
 		{
 			CANx_SendStdData(&hcan2,0x01,Data_Enable,8);
@@ -1256,8 +1249,8 @@ void GroundAngleCal(chassis_move_t *chassis_move_data)
         chassis_move.L_length_offset = 0;
     }
 		
-		chassis_move.R_length_offset = 0;
-    chassis_move.L_length_offset = 0;
+//		chassis_move.R_length_offset = 0;
+//    chassis_move.L_length_offset = 0;
 }
 
 
@@ -1485,9 +1478,9 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 {
 		fp32 L_joint_x_torque=0,R_joint_x_torque=0;
-		
-//		fp32 L_wheel_psi_torque=0, L_joint_psi_torque=0, R_wheel_psi_torque=0, R_joint_psi_torque=0;
-		fp32  L_joint_yaw_torque = 0,  R_joint_yaw_torque = 0;
+//		fp32 L_wheel_x_torque = 0,R_wheel_x_torque = 0,L_wheel_yaw_torque = 0,R_wheel_yaw_torque = 0;//轮无关平衡力矩
+		L_wheel_psi_torque=0, L_joint_psi_torque=0, R_wheel_psi_torque=0, R_joint_psi_torque=0;
+		fp32 L_joint_yaw_torque = 0,  R_joint_yaw_torque = 0;
 		fp32 yaw_speed_limit;
 		
 		L_wheel_x_torque = 0;
@@ -1506,7 +1499,7 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		float yaw_dot_pos_error = chassis_move_LQR->yaw_dot - yaw_dot_pos;
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
 	
-		abs_limit(&speed_error, 1.0f);	//阶跃程度
+		abs_limit(&speed_error, 1.2f);	//阶跃程度
 		
 		abs_limit(&yaw_dot_pos_error, 0.80f);
 
@@ -1552,8 +1545,8 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		
 		if(chassis_ctrl_LQR->chassis_follow_mode != CHASSIS_ROTATING)
 		{
-			abs_limit(&L_joint_yaw_torque, 2.5f);
-			abs_limit(&R_joint_yaw_torque, 2.5f);
+//			abs_limit(&L_joint_yaw_torque, 2.5f);
+//			abs_limit(&R_joint_yaw_torque, 2.5f);
 		}
 		
 		chassis_move_LQR->Twl =  L_wheel_x_torque + L_wheel_yaw_torque + L_wheel_thetal_torque + L_wheel_psi_torque;

@@ -17,7 +17,7 @@ extern fp32 L_wheel_x_torque, R_wheel_x_torque, L_wheel_yaw_torque, R_wheel_yaw_
 void chassis_can_task(void const *pvParameters)
 {
     vTaskDelay(CHASSIS_TASK_INIT_TIME);
-		vTaskDelay(4500);
+		vTaskDelay(100);
 		while(1)
 		{
         ChassisMotoSend(&chassis_move);
@@ -33,6 +33,7 @@ void chassis_can_task(void const *pvParameters)
 void ChassisMotoSend(chassis_move_t *chassis_move)
 {
 //	CAN_cmd_joint(give_ele[0],give_ele[1],give_ele[2],give_ele[3]);
+		//电机反馈失能信号时发送使能指令，同时避免系统尝试发送底盘控制信号导致can2丢包
 		if(chassis_move->Left_leg.motor_rx[1].err == 0)
 		{
 			CANx_SendStdData(&hcan2,0x01,Data_Enable,8);

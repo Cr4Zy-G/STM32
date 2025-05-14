@@ -402,7 +402,4 @@ void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8])
 	motor_r->W = motor_r->speed;
 	motor_r->last_Pos = motor_r->Pos;
 }
-//	motor_r->encoder =  uint_to_float(p_int, P_MIN, P_MAX, 16);	// (-12.5,12.5)
-//	motor_r->speed   =  uint_to_float(v_int, V_MIN, V_MAX, 12); // (-45.0,45.0)
-//	motor_r->T       =  uint_to_float(t_int, T_MIN, T_MAX, 12); // (-18.0,18.0)
 

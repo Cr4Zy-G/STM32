@@ -4,7 +4,7 @@ phi_ddot = (-thetawl_ddot*Rw + thetawr_ddot*Rw -ll*(-sin(thetal) * thetal_dot^2 
 
 % x_dot=[sb_dot;sb_ddot;phi_dot;phi_ddot;psi_dot;psi_ddot;thetal_dot;thetal_ddot;thetar_dot;thetar_ddot];
 x_dot=[sb_dot;sb_ddot;phi_dot;phi_ddot;psi_dot;psi_ddot;thetal_dot;thetal_ddot;thetar_dot;thetar_ddot];
-para={22.221,0.584,1.346,0.84930876,0.0557440169,0.478023181,0.2529,0.060,0.2,0.2,0.0926,0.0926,0.1074,0.1074,0.183,9.8,0.003259/2};
+para={16.768,0.215,1.59,0.6441414,0.0645659,0.325872468,0.2175,0.060,0.2,0.2,0.079,0.079,0.121,0.121,0.165,9.8,0.003259/2};
 %para={14.286,0.600,1.849,0.3951302,0.122068511,0.330229263,0.25,0.075,0.2,0.2,0.151,0.151,0.199,0.199,0.02,9.8,0.0021408};
 
 x_dot=subs(x_dot,{mb,mw,ml,Jz,Jl,Jb,Rl,Rw,ll,lr,llw,lrw,llb,lrb,lb,g,Jw},para);

@@ -52,4 +52,41 @@ chasis_demo/selfcheck_task.o: ..\application\SelfCheck_Task.c \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\task.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\list.h \
   ..\bsp\boards\bsp_buzzer.h ..\application\struct_typedef.h \
-  ..\bsp\boards\bsp_adc.h
+  ..\bsp\boards\bsp_adc.h ..\application\chassis_task.h \
+  ..\application\CAN_receive.h ..\bsp\boards\bsp_laser.h ..\Inc\dma.h \
+  ..\components\controller\pid.h ..\application\remote_control.h \
+  ..\bsp\boards\bsp_rc.h ..\application\Fivelink.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\arm_math.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\arm_math_types.h \
+  ..\Drivers\CMSIS\Include\cmsis_compiler.h \
+  E:\Keil5\ARM\ARMCLANG\include\string.h \
+  E:\Keil5\ARM\ARMCLANG\include\math.h \
+  E:\Keil5\ARM\ARMCLANG\include\float.h \
+  E:\Keil5\ARM\ARMCLANG\include\limits.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\arm_math_memory.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\none.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\utils.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\basic_math_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\interpolation_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\bayes_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\statistics_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\fast_math_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\matrix_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\complex_math_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\controller_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\support_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\distance_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\svm_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\svm_defines.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\transform_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\filtering_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\quaternion_math_functions.h \
+  E:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\Include\dsp\window_functions.h \
+  ..\bsp\boards\bsp_delay.h ..\components\algorithm\user_lib.h \
+  ..\components\algorithm\kalman_filter.h ..\bsp\boards\bsp_usart.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS\cmsis_os.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\timers.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\event_groups.h \
+  ..\application\model_predict.h

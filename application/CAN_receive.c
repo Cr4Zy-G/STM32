@@ -142,11 +142,13 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 					if(chassis_ctrl_data.RotateFlag)
 						chassis_ctrl_data.wz_set += 0.66f * 12.0f;
 				}
-//				if(cap.capacitance < 0.8f && cap.capacitance > 0.25f)
+				//根据超电容量进行限速
+//				if(cap.capacitance < 0.6f && cap.capacitance > 0.25f)
 //				{
-//					chassis_ctrl_data.vx_set *= cap.capacitance;
-//					chassis_ctrl_data.vy_set *= cap.capacitance;
-//					chassis_ctrl_data.wz_set *= cap.capacitance;
+//					//容量为25%时速度期望值为原定40%
+//					chassis_ctrl_data.vx_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
+//					chassis_ctrl_data.vy_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
+//					chassis_ctrl_data.wz_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
 //				}
 //				else if(cap.capacitance <= 0.25f)
 //				{

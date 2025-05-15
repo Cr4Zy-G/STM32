@@ -9,11 +9,12 @@ CAN_TxHeaderTypeDef  gimbal_tx_message;
 chassis_tx_data_t 	chassis_tx_data;
 uint8_t gimbal_can_send_data[8];
 uint8_t enemy_i;
+extern uint8_t stop_flag;
 void gimbal_task(void const* argument)
 {
 	while(1)
 	{
-		for(uint8_t i = 0; i < 7; i++ )
+		for(uint8_t i = 0; i < 8; i++ )
 		{
 			GimCanTran(0x400 + i);
 			vTaskDelay(1);
@@ -128,6 +129,10 @@ void GimCanUpdate(uint16_t can_id)
 			memcpy(gimbal_can_send_data,	(uint8_t*)&chassis_tx_data.enemy_state[enemy_i].position_y,	sizeof(uint16_t));
 			memcpy(gimbal_can_send_data,	(uint8_t*)&chassis_tx_data.robot_id,										sizeof(uint8_t));
 			enemy_i++;if(enemy_i > 4) enemy_i = 0;
+			break;
+		case 0x407:
+			gimbal_can_send_data[0] = stop_flag;
+			break;
 		default:
 			break;
 	}	

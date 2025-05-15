@@ -76,7 +76,7 @@
 //驱动轮距离
 #define Wheel_Distance 	0.435f
 //重力补偿
-#define Gravity_offset	85.0f
+#define Gravity_offset	90.0f
 //驱动轮质量
 #define Wheel_Mass	0.215f
 
@@ -93,7 +93,7 @@
 //#define Y_POS_PID_MAX_OUT 100.0f
 //#define Y_POS_PID_MAX_IOUT 10.0f
 
-#define Y_POS_PID_KP 350.0f
+#define Y_POS_PID_KP 450.0f
 #define Y_POS_PID_KI 2.5f
 #define Y_POS_PID_KD 30.0f
 #define Y_POS_PID_MAX_OUT 80.0f
@@ -108,7 +108,7 @@
 
 #define ROLL_PID_KP 450.0f
 #define ROLL_PID_KI 0.0f
-#define ROLL_PID_KD 30.0f
+#define ROLL_PID_KD 40.0f
 #define ROLL_PID_MAX_OUT 90.0f
 #define ROLL_PID_MAX_IOUT 5.0f
 
@@ -138,14 +138,15 @@
 #define CHASSIS_ACCEL_X_NUM 3.6f
 //探头腿长补偿
 #define TAN_OFFSET 0.14f
-
+//轮毂电机起转电流
 #define Start_Current 100.0f
+//yaw轴死区
 #define YAW_DOT_POS_DEADBAND 0.20f
 
-#define YAW_ECD_ZEROPOINT_FRONT (460 + 32768)
-#define YAW_ECD_ZEROPOINT_LEFT  (460 + 16384)
-#define YAW_ECD_ZEROPOINT_BACK  (460 )
-#define YAW_ECD_ZEROPOINT_RIGHT (460 + 49152)
+#define YAW_ECD_ZEROPOINT_FRONT (153 + 32768)
+#define YAW_ECD_ZEROPOINT_LEFT  (153 + 16384)
+#define YAW_ECD_ZEROPOINT_BACK  (153 )
+#define YAW_ECD_ZEROPOINT_RIGHT (153 + 49152)
 
 #define t  0.001f
 #define t2 0.000001f

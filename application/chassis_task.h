@@ -76,7 +76,7 @@
 //驱动轮距离
 #define Wheel_Distance 	0.435f
 //重力补偿
-#define Gravity_offset	90.0f
+#define Gravity_offset	95.0f
 //驱动轮质量
 #define Wheel_Mass	0.215f
 
@@ -180,6 +180,9 @@ typedef enum
     JUMP_STRETCH,   //跳跃阻抗，快速伸腿
     JUMP_SHRINK,		//收腿阻抗，空中收腿以提升跳跃高度
 		JUMP_CONSTANT,	//跳跃准备，设定前进速度
+		JUMP_STRETCH_2,	//第二次伸腿
+		JUMP_SHRINK_2,	//第二次收腿
+		JUMP_LANDING_2,	//第二次着陆
 } jump_mode_e;
 
 typedef enum
@@ -199,7 +202,8 @@ typedef enum
     LQR_LEFT_LIFTOFF, 
 		LQR_RIGHT_LIFTOFF,
     LQR_LIFTOFF,
-		LQR_theta_psi,			
+		LQR_theta_psi,
+		LQR_theta,
 } lqr_mode_e;
 
 typedef struct

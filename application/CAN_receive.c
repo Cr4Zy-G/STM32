@@ -7,6 +7,7 @@
 #include "dm_motor.h"
 
 extern uint8_t dance_flag;
+extern uint8_t second_jump;
 
 #define get_motor_measure(ptr, data)                                   	 \
     {                                                                   												\
@@ -170,6 +171,13 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 				memcpy((uint8_t*)&chassis_ctrl_data.length,		rx_data + 1,	sizeof(uint8_t));
 //				chassis_ctrl_data.length = 20.0f;
 				memcpy((uint8_t*)&chassis_ctrl_data.jump_mode,	rx_data + 2,	sizeof(uint8_t));
+//				if(chassis_ctrl_data.jump_mode == 3)
+//				{
+//					chassis_ctrl_data.jump_mode = 1;
+//					second_jump = 1;
+//				}
+//				else
+//					second_jump = 0;
 				memcpy((uint8_t*)&nuc_ui.target_number,			rx_data + 3,	sizeof(uint8_t));
 				memcpy((uint8_t*)&nuc_ui.CHASSIS_V_KEY_SEN,			rx_data + 4,	sizeof(float));
 				

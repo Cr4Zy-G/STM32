@@ -83,6 +83,8 @@ uint8_t up_flag;
 int8_t brake_flag = 0;
 uint8_t success = 0;
 uint16_t safe_cnt,wait_cnt,wait_time;
+uint8_t second_jump = 1;
+uint16_t second_jump_cnt = 0;
 
 fp32 vx_set_channel, last_vx_channel;  //remote_control
 fp32 x_pos = 0.0f, v_set = 0.0f; 			
@@ -308,7 +310,7 @@ void chassis_task(void const *pvParameters)
 							Speed_Feedback_PID_Calc(&R_y_pos_speed_pid, chassis_move.Right_leg.length, (R_ypos + chassis_move.R_length_offset), chassis_move.Right_leg.length_dot);
 						}
 						
-            if (chassis_move.jump_mode == JUMP_SHRINK)
+            if (chassis_move.jump_mode == JUMP_SHRINK || chassis_move.jump_mode == JUMP_SHRINK_2)
             {
                 L_y_pos_speed_pid.out -= Gravity_offset;
                 R_y_pos_speed_pid.out -= Gravity_offset;
@@ -572,8 +574,8 @@ K41= -5.4716f,K42= -5.9656f,K43= 12.7737f,K44= 11.4634f,K45=-66.2418f,K46= -7.25
 	 {
 			K11=  0.0f,K12= 0.0f,K13= 0.0f,K14= 0.0f,K15=      0.0f,K16=     0.0f,K17=      0.0f,K18=     0.0f,K19=      0.0f,K110=     0.0f;
 			K21=  0.0f,K22= 0.0f,K23= 0.0f,K24= 0.0f,K25=      0.0f,K26=     0.0f,K27=      0.0f,K28=     0.0f,K29=      0.0f,K210=     0.0f;
-			K31=  0.0f,K32= 0.0f,K33= 0.0f,K34= 0.0f,K35= -39.5354f,K36= -5.2762f,K37= -30.8636f,K38= -3.1749f,K39=   3.3831f,K310=  0.2004f;
-			K41=  0.0f,K42= 0.0f,K43= 0.0f,K44= 0.0f,K45= -39.5354f,K46= -5.2762f,K47=   3.3831f,K48=  0.2004f,K49= -30.8636f,K410= -3.1749f;
+			K31=  0.0f,K32= 0.0f,K33= 0.0f,K34= 0.0f,K35=-66.2418f,K36= -7.2518f,K37= 13.4018f,K38=  2.3154f,K39=-15.6870f,K310= -0.4971f;
+			K41=  0.0f,K42= 0.0f,K43= 0.0f,K44= 0.0f,K45=-66.2418f,K46= -7.2518f,K47=-15.6870f,K48= -0.4971f,K49= 13.4018f,K410=  2.3154f;
 	 }
 	 else if(chassis_move_LQR->chassis_mode == LQR_LEFT_LIFTOFF)
 	{
@@ -589,6 +591,13 @@ K41= -5.4716f,K42= -5.9656f,K43= 12.7737f,K44= 11.4634f,K45=-66.2418f,K46= -7.25
 			K31=  0.0f,K32= 0.0f,K33=  0.0f,K34=  0.0f,K35=  0.0f,K36=  0.0f,K37= 13.4018f, K38=  2.3154f,K39=-15.6870f,K310= -0.4971f;
 			K41=  0.0f,K42= 0.0f,K43=  0.0f,K44=  0.0f,K45=  0.0f,K46=  0.0f,K47=  0.0f,		K48=  0.0f,		K49= 0.0f,		K410=  0.0f;
 	}
+	else if(chassis_move_LQR->lqr_mode == LQR_theta)		//保持车体姿态和腿摆角收敛
+	 {
+			K11=  0.0f,K12= 0.0f,K13= 0.0f,K14= 0.0f,K15=      0.0f,K16=     0.0f,K17=      0.0f,K18=     0.0f,K19=      0.0f,K110=     0.0f;
+			K21=  0.0f,K22= 0.0f,K23= 0.0f,K24= 0.0f,K25=      0.0f,K26=     0.0f,K27=      0.0f,K28=     0.0f,K29=      0.0f,K210=     0.0f;
+			K31=  0.0f,K32= 0.0f,K33= 0.0f,K34= 0.0f,K35= 0.0f,K36= 0.0f,K37= 13.4018f,K38=  2.3154f,K39=-15.6870f,K310= -0.4971f;
+			K41=  0.0f,K42= 0.0f,K43= 0.0f,K44= 0.0f,K45= 0.0f,K46= 0.0f,K47=-15.6870f,K48= -0.4971f,K49= 13.4018f,K410=  2.3154f;
+	 }
 
 }
 
@@ -1262,7 +1271,10 @@ void GroundAngleCal(chassis_move_t *chassis_move_data)
 static void JumpSetMode(chassis_move_t *chassis_jump_mode)
 {
     static int8_t last_s = RC_SW_DOWN;
-
+		
+		if(second_jump_cnt > 0)
+			second_jump_cnt++;
+	
     if (chassis_ctrl_data.jump_mode == 0)
     {
         chassis_jump_mode->jump_mode = JUMP_STOP;
@@ -1272,30 +1284,51 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
     {
         chassis_jump_mode->jump_mode = JUMP_CONSTANT;
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_CONSTANT && !switch_is_mid(last_s) && chassis_jump_mode->length >= 0.08f)// && (Tof_data.dis <= 64 && Tof_data.dis >= 50) && abs(motor_measure_gimbal[0].ecd - 33150) < 1000 && fabs(chassis_move.chassis_KF.xhat.pData[1]) >= 1.6f)		// last_s != 3
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_CONSTANT && !switch_is_mid(last_s) && chassis_jump_mode->length >= 0.08f && (Tof_data.dis <= 59 && Tof_data.dis >= 45)  && fabs(chassis_move.chassis_KF.xhat.pData[1]) >= 1.6f)		// last_s != 3 && abs(motor_measure_gimbal[0].ecd - 33150) < 1000
     {
         chassis_jump_mode->jump_mode = JUMP_READY;
-//			else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_CONSTANT )//&& (Tof_data.dis <= 64 && Tof_data.dis >= 50) && (chassis_jump_mode->length < 0.08f || abs(motor_measure_gimbal[0].ecd - 33150) >= 1000 || fabs(chassis_move.chassis_KF.xhat.pData[1]) < 1.6f))		// last_s != 3
-//    {
-//        chassis_jump_mode->jump_mode = JUMP_STOP;
-//        stop_flag = 1;
-//				x_pos = chassis_move.chassis_KF.xhat.pData[0];
-//    }
-    
+    }
+			else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_CONSTANT && (Tof_data.dis < 45) && (chassis_jump_mode->length < 0.08f  || fabs(chassis_move.chassis_KF.xhat.pData[1]) < 1.6f))		// last_s != 3 || abs(motor_measure_gimbal[0].ecd - 33150) >= 1000
+    {
+        chassis_jump_mode->jump_mode = JUMP_STOP;
+        stop_flag = 1;
+				x_pos = chassis_move.chassis_KF.xhat.pData[0];
     }
     else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_READY && chassis_jump_mode->length <= 0.17f)
     {
-        chassis_jump_mode->jump_mode = JUMP_STRETCH;//Stretch leg
+			if(second_jump_cnt == 0)
+				second_jump_cnt = 1;
+       chassis_jump_mode->jump_mode = JUMP_STRETCH;//Stretch leg
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_STRETCH && chassis_jump_mode->length >= 0.33f)
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_STRETCH && chassis_jump_mode->length >= 0.30f)
     {
         chassis_jump_mode->jump_mode = JUMP_SHRINK;//Shrink leg
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_SHRINK && chassis_jump_mode->length <= 0.135f)
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_SHRINK && chassis_jump_mode->length <= 0.16f)
     {
         chassis_jump_mode->jump_mode = JUMP_LANDING;//Jump-landing stage
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && chassis_jump_mode->L_supporting_force > 25.0f)
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && (chassis_jump_mode->L_supporting_force > 25.0f || chassis_jump_mode->R_supporting_force > 25.0f) && second_jump == 0)
+    {
+        chassis_jump_mode->jump_mode = JUMP_STOP;
+        stop_flag = 1;
+				x_pos = chassis_move.chassis_KF.xhat.pData[0];
+				second_jump_cnt = 0;
+    }
+		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && second_jump_cnt >= 390 && second_jump == 1)
+		{
+			  chassis_jump_mode->jump_mode = JUMP_STRETCH_2;
+				second_jump_cnt = 0;
+		}
+		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_STRETCH_2 && chassis_jump_mode->length >= 0.20f)
+    {
+        chassis_jump_mode->jump_mode = JUMP_SHRINK_2;//Shrink leg
+    }
+		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_SHRINK_2 && chassis_jump_mode->length <= 0.12f)
+    {
+        chassis_jump_mode->jump_mode = JUMP_LANDING_2;//Jump-landing stage
+    }
+		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING_2 && (chassis_jump_mode->L_supporting_force > 25.0f || chassis_jump_mode->R_supporting_force > 25.0f))
     {
         chassis_jump_mode->jump_mode = JUMP_STOP;
         stop_flag = 1;
@@ -1407,11 +1440,13 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
     }
     else if (chassis_jump_mode->jump_mode == JUMP_CONSTANT)	//加速
     {
-			if(abs(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_FRONT) < 1000)
-			{
-//        v_set = -1.8f;	//助跑速度
+			
+			
+//			if(abs(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_FRONT) < 1000)
+//			{
+        v_set = -1.8f;	//助跑速度
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
-			}
+//			}
     }
     else if (chassis_jump_mode->jump_mode == JUMP_READY) //收腿
     {
@@ -1432,21 +1467,21 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				R_thetal_pos = 0.0f;
         //ready
         chassis_jump_mode->lqr_mode = LQR_NORMAL;
-//        v_set = -1.8f;
+        v_set = -1.8f;
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
         //x_pos -= chassis_ctrl_data.vx_set; //ready
     }
     else if (chassis_jump_mode->jump_mode == JUMP_STRETCH)	//起跳
     {
-//				v_set = -1.8f;
-        y_pos = 0.37f;
+				v_set = -1.8f;
+        y_pos = 0.34f;
         speed_feedback_PID_clear(&L_y_pos_speed_pid);
         speed_feedback_PID_clear(&R_y_pos_speed_pid);
         L_y_pos_speed_pid.kp = 1500.0f;//2600.0f
-        L_y_pos_speed_pid.kd = -35.0f;
+        L_y_pos_speed_pid.kd = -40.0f;
         L_y_pos_speed_pid.ki = 0.0f;
         R_y_pos_speed_pid.kp = 1500.0f;
-        R_y_pos_speed_pid.kd = -35.0f;
+        R_y_pos_speed_pid.kd = -40.0f;
         L_y_pos_speed_pid.ki = 0.0f;
 
         R_y_pos_speed_pid.max_out = 550.0f;//500.0f
@@ -1464,7 +1499,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
     }
     else if (chassis_jump_mode->jump_mode == JUMP_SHRINK)	//收腿
     {
-        y_pos = 0.12f;
+        y_pos = 0.14f;
         speed_feedback_PID_clear(&L_y_pos_speed_pid);
         speed_feedback_PID_clear(&R_y_pos_speed_pid);
         L_y_pos_speed_pid.kp = 1100.0f;
@@ -1486,7 +1521,75 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
     }
     else if (chassis_jump_mode->jump_mode == JUMP_LANDING)	//落地缓冲
     {
-        y_pos = 0.25f;
+        y_pos = 0.20f;
+        L_y_pos_speed_pid.kp = 700.0f;
+        L_y_pos_speed_pid.kd = -65.0f;
+        L_y_pos_speed_pid.ki = 0.0f;
+        R_y_pos_speed_pid.kp = 700.0f;
+        R_y_pos_speed_pid.kd = -65.0f;
+        R_y_pos_speed_pid.ki = 0.0f;
+
+        R_y_pos_speed_pid.max_out = 250.0f;
+        L_y_pos_speed_pid.max_out = 250.0f;
+
+        L_thetal_pos = 0.0f;
+				R_thetal_pos = 0.0f;
+        chassis_jump_mode->lqr_mode = LQR_theta_psi;     //landing only  control theta
+
+//        x_pos=chassis_move.chassis_KF.xhat.pData[0]+0.15f;
+        x_pos = chassis_move.chassis_KF.xhat.pData[0];
+    }
+		else if (chassis_jump_mode->jump_mode == JUMP_STRETCH_2)	//二次起跳
+    {
+				v_set = -1.8f;
+        y_pos = 0.37f;
+        speed_feedback_PID_clear(&L_y_pos_speed_pid);
+        speed_feedback_PID_clear(&R_y_pos_speed_pid);
+        L_y_pos_speed_pid.kp = 1600.0f;//2600.0f
+        L_y_pos_speed_pid.kd = -45.0f;
+        L_y_pos_speed_pid.ki = 0.0f;
+        R_y_pos_speed_pid.kp = 1600.0f;
+        R_y_pos_speed_pid.kd = -45.0f;
+        L_y_pos_speed_pid.ki = 0.0f;
+
+        R_y_pos_speed_pid.max_out = 550.0f;//500.0f
+        L_y_pos_speed_pid.max_out = 550.0f;
+
+        //theta_pos= -chassis_move.psi;
+        L_thetal_pos = 0.0f;
+				R_thetal_pos = 0.0f;
+			if(chassis_jump_mode->length < 20.0f)
+        chassis_jump_mode->lqr_mode = LQR_NORMAL;    //stretch only  control theta
+			else
+				chassis_jump_mode->lqr_mode = LQR_LIFTOFF;
+        x_pos = chassis_move.chassis_KF.xhat.pData[0];
+
+    }
+    else if (chassis_jump_mode->jump_mode == JUMP_SHRINK_2)	//二次收腿
+    {
+        y_pos = 0.10f;
+        speed_feedback_PID_clear(&L_y_pos_speed_pid);
+        speed_feedback_PID_clear(&R_y_pos_speed_pid);
+        L_y_pos_speed_pid.kp = 1100.0f;
+        L_y_pos_speed_pid.kd = -30.0f;
+        L_y_pos_speed_pid.ki = 0.0f;
+        R_y_pos_speed_pid.kp = 1100.0f;
+        R_y_pos_speed_pid.kd = -30.0f;
+        L_y_pos_speed_pid.ki = 0.0f;
+
+        R_y_pos_speed_pid.max_out = 400.0f;
+        L_y_pos_speed_pid.max_out = 400.0f;
+
+        L_thetal_pos = 0.0f;
+				R_thetal_pos = 0.0f;
+
+        chassis_jump_mode->lqr_mode = LQR_theta_psi ;              //shrink control theta and psi
+
+        x_pos = chassis_move.chassis_KF.xhat.pData[0];
+    }
+    else if (chassis_jump_mode->jump_mode == JUMP_LANDING_2)	//落地缓冲
+    {
+        y_pos = 0.20f;
         L_y_pos_speed_pid.kp = 700.0f;
         L_y_pos_speed_pid.kd = -65.0f;
         L_y_pos_speed_pid.ki = 0.0f;
@@ -1531,8 +1634,8 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 			abs_limit(&yaw_dot_pos, yaw_speed_limit);
 		}
 		float yaw_pos_error = chassis_move_LQR->yaw - yaw_pos;
-		if(fabs(chassis_move_LQR->yaw - yaw_pos) < 0.03f)
-			yaw_pos_error = 0.0f;
+//		if(fabs(chassis_move_LQR->yaw - yaw_pos) < 0.03f)
+//			yaw_pos_error = 0.0f;
 		float yaw_dot_pos_error = chassis_move_LQR->yaw_dot - yaw_dot_pos;
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
 	
@@ -1547,8 +1650,8 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		L_joint_x_torque = (K31*(chassis_move_LQR->chassis_KF.xhat.pData[0]-x_pos) + K32*speed_error);
 		R_joint_x_torque = (K41*(chassis_move_LQR->chassis_KF.xhat.pData[0]-x_pos) + K42*speed_error);
 	
-		L_wheel_yaw_torque = -(K13*(chassis_move_LQR->yaw - yaw_pos) + K14*yaw_dot_pos_error);                                                                                  
-		R_wheel_yaw_torque = -(K23*(chassis_move_LQR->yaw - yaw_pos) + K24*yaw_dot_pos_error);
+		L_wheel_yaw_torque = -(K13*yaw_pos_error + K14*yaw_dot_pos_error);                                                                                  
+		R_wheel_yaw_torque = -(K23*yaw_pos_error + K24*yaw_dot_pos_error);
 	
 		L_joint_yaw_torque = (K33*(chassis_move_LQR->yaw - yaw_pos) + K34*yaw_dot_pos_error);
 		R_joint_yaw_torque = (K43*(chassis_move_LQR->yaw - yaw_pos) + K44*yaw_dot_pos_error);

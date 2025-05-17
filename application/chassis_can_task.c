@@ -4,6 +4,8 @@
 #include <string.h>
 #include "dm_motor.h"
 
+#define SAFE_Torque	2.5f
+
 //¹¦ÂÊ
 extern fp32 Ppre,Perr,get_power,Pmax,Ppre0,Ppre1;
 extern fp32 ct;
@@ -110,12 +112,12 @@ void ChassisMotoSend(chassis_move_t *chassis_move)
 			{
 				if(send_flag == 1)
 				{
-					CAN_cmd_joint_1(0, 0);
+					CAN_cmd_joint_1(SAFE_Torque, -SAFE_Torque);
 					send_flag = 2;
 				}
 				else if(send_flag == 2)
 				{
-					CAN_cmd_joint_2(0, 0);
+					CAN_cmd_joint_2(-SAFE_Torque, SAFE_Torque);
 					send_flag = 0;
 				}
 				send_cnt = 0;	

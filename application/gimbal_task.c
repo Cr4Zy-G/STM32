@@ -9,6 +9,7 @@ CAN_TxHeaderTypeDef  gimbal_tx_message;
 chassis_tx_data_t 	chassis_tx_data;
 uint8_t gimbal_can_send_data[8];
 uint8_t enemy_i;
+uint8_t abc = 0;
 extern uint8_t stop_flag;
 void gimbal_task(void const* argument)
 {
@@ -131,6 +132,8 @@ void GimCanUpdate(uint16_t can_id)
 			enemy_i++;if(enemy_i > 4) enemy_i = 0;
 			break;
 		case 0x407:
+			if(stop_flag == 1)
+				abc = 1;
 			gimbal_can_send_data[0] = stop_flag;
 			break;
 		default:

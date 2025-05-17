@@ -95,7 +95,7 @@
 
 #define Y_POS_PID_KP 450.0f
 #define Y_POS_PID_KI 2.5f
-#define Y_POS_PID_KD 30.0f
+#define Y_POS_PID_KD 45.0f
 #define Y_POS_PID_MAX_OUT 80.0f
 #define Y_POS_PID_MAX_IOUT 10.0f
 
@@ -106,9 +106,9 @@
 #define YAW_SPEED_PID_MAX_OUT 15.0f
 #define YAW_SPEED_PID_MAX_IOUT 1.0f
 
-#define ROLL_PID_KP 450.0f
+#define ROLL_PID_KP 800.0f
 #define ROLL_PID_KI 0.0f
-#define ROLL_PID_KD 40.0f
+#define ROLL_PID_KD 50.0f
 #define ROLL_PID_MAX_OUT 90.0f
 #define ROLL_PID_MAX_IOUT 5.0f
 

@@ -10,140 +10,80 @@ extern "C" {
 
 #include "ui_interface.h"
 
-#include "ui_default_gamestatus_0.h"
-#include "ui_default_gamestatus_1.h"
-#include "ui_default_gamestatus_2.h"
-#include "ui_default_gamestatus_3.h"
-#include "ui_default_gamestatus_4.h"
+#include "ui_g_SightBead_0.h"
+#include "ui_g_SightBead_1.h"
 
-#define ui_init_default_gamestatus() \
-_ui_init_default_gamestatus_0(); \
-_ui_init_default_gamestatus_1(); \
-_ui_init_default_gamestatus_2(); \
-_ui_init_default_gamestatus_3(); \
-_ui_init_default_gamestatus_4()
+#define ui_init_g_SightBead() \
+_ui_init_g_SightBead_0(); \
+_ui_init_g_SightBead_1()
 
-#define ui_update_default_gamestatus() \
-_ui_update_default_gamestatus_0(); \
-_ui_update_default_gamestatus_1(); \
-_ui_update_default_gamestatus_2(); \
-_ui_update_default_gamestatus_3(); \
-_ui_update_default_gamestatus_4()
+#define ui_update_g_SightBead() \
+_ui_update_g_SightBead_0(); \
+_ui_update_g_SightBead_1()
 
-#define ui_remove_default_gamestatus() \
-_ui_remove_default_gamestatus_0(); \
-_ui_remove_default_gamestatus_1(); \
-_ui_remove_default_gamestatus_2(); \
-_ui_remove_default_gamestatus_3(); \
-_ui_remove_default_gamestatus_4()
+#define ui_remove_g_SightBead() \
+_ui_remove_g_SightBead_0(); \
+_ui_remove_g_SightBead_1()
     
 
-#include "ui_default_aimmode_0.h"
-#include "ui_default_aimmode_1.h"
-#include "ui_default_aimmode_2.h"
-#include "ui_default_aimmode_3.h"
-#include "ui_default_aimmode_4.h"
+#include "ui_g_update_0.h"
 
-#define ui_init_default_aimmode() \
-_ui_init_default_aimmode_0(); \
-_ui_init_default_aimmode_1(); \
-_ui_init_default_aimmode_2(); \
-_ui_init_default_aimmode_3(); \
-_ui_init_default_aimmode_4()
+#define ui_init_g_update() \
+_ui_init_g_update_0()
 
-#define ui_update_default_aimmode() \
-_ui_update_default_aimmode_0(); \
-_ui_update_default_aimmode_1(); \
-_ui_update_default_aimmode_2(); \
-_ui_update_default_aimmode_3(); \
-_ui_update_default_aimmode_4()
+#define ui_update_g_update() \
+_ui_update_g_update_0()
 
-#define ui_remove_default_aimmode() \
-_ui_remove_default_aimmode_0(); \
-_ui_remove_default_aimmode_1(); \
-_ui_remove_default_aimmode_2(); \
-_ui_remove_default_aimmode_3(); \
-_ui_remove_default_aimmode_4()
+#define ui_remove_g_update() \
+_ui_remove_g_update_0()
     
 
-#include "ui_default_shootstatus_0.h"
-#include "ui_default_shootstatus_1.h"
-#include "ui_default_shootstatus_2.h"
+#include "ui_g_CAP_0.h"
 
-#define ui_init_default_shootstatus() \
-_ui_init_default_shootstatus_0(); \
-_ui_init_default_shootstatus_1(); \
-_ui_init_default_shootstatus_2()
+#define ui_init_g_CAP() \
+_ui_init_g_CAP_0()
 
-#define ui_update_default_shootstatus() \
-_ui_update_default_shootstatus_0(); \
-_ui_update_default_shootstatus_1(); \
-_ui_update_default_shootstatus_2()
+#define ui_update_g_CAP() \
+_ui_update_g_CAP_0()
 
-#define ui_remove_default_shootstatus() \
-_ui_remove_default_shootstatus_0(); \
-_ui_remove_default_shootstatus_1(); \
-_ui_remove_default_shootstatus_2()
+#define ui_remove_g_CAP() \
+_ui_remove_g_CAP_0()
     
 
-#include "ui_default_capstatus_0.h"
-#include "ui_default_capstatus_1.h"
+#include "ui_g_Path_Line_0.h"
 
-#define ui_init_default_capstatus() \
-_ui_init_default_capstatus_0(); \
-_ui_init_default_capstatus_1()
+#define ui_init_g_Path_Line() \
+_ui_init_g_Path_Line_0()
 
-#define ui_update_default_capstatus() \
-_ui_update_default_capstatus_0(); \
-_ui_update_default_capstatus_1()
+#define ui_update_g_Path_Line() \
+_ui_update_g_Path_Line_0()
 
-#define ui_remove_default_capstatus() \
-_ui_remove_default_capstatus_0(); \
-_ui_remove_default_capstatus_1()
+#define ui_remove_g_Path_Line() \
+_ui_remove_g_Path_Line_0()
     
-#include "ui_default_AIM_SHOW_0.h"
 
-#define ui_init_default_AIM_SHOW() \
-_ui_init_default_AIM_SHOW_0()
+#include "ui_g_PitchAngle_0.h"
 
-#define ui_update_default_AIM_SHOW() \
-_ui_update_default_AIM_SHOW_0()
+#define ui_init_g_PitchAngle() \
+_ui_init_g_PitchAngle_0()
 
-#define ui_remove_default_AIM_SHOW() \
-_ui_remove_default_AIM_SHOW_0()
+#define ui_update_g_PitchAngle() \
+_ui_update_g_PitchAngle_0()
 
-#include "ui_default_botstatus_0.h"
-#include "ui_default_botstatus_1.h"
-#include "ui_default_botstatus_2.h"
-#include "ui_default_botstatus_3.h"
-#include "ui_default_botstatus_4.h"
-#include "ui_default_botstatus_5.h"
+#define ui_remove_g_PitchAngle() \
+_ui_remove_g_PitchAngle_0()
+    
 
-#define ui_init_default_botstatus() \
-_ui_init_default_botstatus_0(); \
-_ui_init_default_botstatus_1(); \
-_ui_init_default_botstatus_2(); \
-_ui_init_default_botstatus_3(); \
-_ui_init_default_botstatus_4(); \
-_ui_init_default_botstatus_5()
+#include "ui_g_Bullet_0.h"
 
-#define ui_update_default_botstatus() \
-_ui_update_default_botstatus_0(); \
-_ui_update_default_botstatus_1(); \
-_ui_update_default_botstatus_2(); \
-_ui_update_default_botstatus_3(); \
-_ui_update_default_botstatus_4(); \
-_ui_update_default_botstatus_5()
+#define ui_init_g_Bullet() \
+_ui_init_g_Bullet_0()
 
-#define ui_remove_default_botstatus() \
-_ui_remove_default_botstatus_0(); \
-_ui_remove_default_botstatus_1(); \
-_ui_remove_default_botstatus_2(); \
-_ui_remove_default_botstatus_3(); \
-_ui_remove_default_botstatus_4(); \
-_ui_remove_default_botstatus_5()
+#define ui_update_g_Bullet() \
+_ui_update_g_Bullet_0()
 
-#include "ui_default_ketaijie_0.h"
+#define ui_remove_g_Bullet() \
+_ui_remove_g_Bullet_0()
     
 
 

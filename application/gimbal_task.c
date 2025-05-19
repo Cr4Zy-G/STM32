@@ -9,13 +9,15 @@ CAN_TxHeaderTypeDef  gimbal_tx_message;
 chassis_tx_data_t 	chassis_tx_data;
 uint8_t gimbal_can_send_data[8];
 uint8_t enemy_i;
+uint8_t attacked_cnt = 0;			//被击计时
+uint16_t last_HP;
 uint8_t abc = 0;
 extern uint8_t stop_flag;
 void gimbal_task(void const* argument)
 {
 	while(1)
 	{
-		for(uint8_t i = 0; i < 8; i++ )
+		for(uint8_t i = 0; i < 7; i++ )
 		{
 			GimCanTran(0x400 + i);
 			vTaskDelay(1);
@@ -43,14 +45,28 @@ void GimCanUpdate(uint16_t can_id)
 	switch(can_id)
 	{
 		case 0x400:
+			if(Robot_Status.current_HP + 2 < last_HP && Hurt_Data.HP_deduction_reason == 0)
+			{
+				attacked_cnt = 140;
+			}
+			else
+			{
+				if(attacked_cnt > 0)
+					attacked_cnt--;
+			}
+		
 			chassis_tx_data.chassis_power_limit = Robot_Status.chassis_power_limit;
-			chassis_tx_data.shooter_17mm_1_barrel_heat = Power_Heat_Data.shooter_17mm_1_barrel_heat;
+			chassis_tx_data.if_overheat = (Power_Heat_Data.shooter_17mm_1_barrel_heat + SHOOT_HEAT_REMAIN_VALUE > Robot_Status.shooter_barrel_heat_limit);
 			chassis_tx_data.stage_remain_time = Game_Status.stage_remain_time;
 			chassis_tx_data.buffer_energy = Power_Heat_Data.buffer_energy;
-			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.chassis_power_limit,			sizeof(uint16_t));
-			memcpy(gimbal_can_send_data + 2,	(uint8_t*)&chassis_tx_data.shooter_17mm_1_barrel_heat,	sizeof(uint16_t));
-			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.stage_remain_time,			sizeof(uint16_t));
-			memcpy(gimbal_can_send_data + 6,	(uint8_t*)&chassis_tx_data.buffer_energy,				sizeof(uint16_t));
+			chassis_tx_data.if_attacked = ((attacked_cnt > 0) << 7) | Hurt_Data.armor_id;
+			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.chassis_power_limit,		sizeof(uint16_t));
+			memcpy(gimbal_can_send_data + 2,	(uint8_t*)&chassis_tx_data.if_overheat,						sizeof(uint8_t));
+			memcpy(gimbal_can_send_data + 3,	(uint8_t*)&chassis_tx_data.stage_remain_time,			sizeof(uint16_t));
+			memcpy(gimbal_can_send_data + 5,	(uint8_t*)&chassis_tx_data.buffer_energy,					sizeof(uint16_t));
+			memcpy(gimbal_can_send_data + 7,	(uint8_t*)&chassis_tx_data.if_attacked,						sizeof(uint8_t));
+			
+			last_HP = Robot_Status.current_HP;
 			break;
 		case 0x401:
 			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.chassis_accel[0],			sizeof(float));
@@ -72,9 +88,11 @@ void GimCanUpdate(uint16_t can_id)
 			break;
 		case 0x405:
 			chassis_tx_data.self_angle = Robot_Pos.angle;
-			chassis_tx_data.shooter_barrel_heat_limit = Robot_Status.shooter_barrel_heat_limit;
-			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.self_angle,					sizeof(float));
-			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.shooter_barrel_heat_limit,	sizeof(float));
+			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.self_angle,						sizeof(float));
+		
+			if(stop_flag == 1)
+				abc = 1;
+			gimbal_can_send_data[4] = stop_flag;
 			break;
 		case 0x406:
 			if(Robot_Status.robot_id < 100)//红方
@@ -130,11 +148,6 @@ void GimCanUpdate(uint16_t can_id)
 			memcpy(gimbal_can_send_data,	(uint8_t*)&chassis_tx_data.enemy_state[enemy_i].position_y,	sizeof(uint16_t));
 			memcpy(gimbal_can_send_data,	(uint8_t*)&chassis_tx_data.robot_id,										sizeof(uint8_t));
 			enemy_i++;if(enemy_i > 4) enemy_i = 0;
-			break;
-		case 0x407:
-			if(stop_flag == 1)
-				abc = 1;
-			gimbal_can_send_data[0] = stop_flag;
 			break;
 		default:
 			break;

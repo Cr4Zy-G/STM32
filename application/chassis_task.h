@@ -143,10 +143,10 @@
 //yaw÷·À¿«¯
 #define YAW_DOT_POS_DEADBAND 0.20f
 
-#define YAW_ECD_ZEROPOINT_FRONT (153 + 32768)
-#define YAW_ECD_ZEROPOINT_LEFT  (153 + 16384)
-#define YAW_ECD_ZEROPOINT_BACK  (153 )
-#define YAW_ECD_ZEROPOINT_RIGHT (153 + 49152)
+#define YAW_ECD_ZEROPOINT_FRONT (64206 - 32768)	//(153 + 32768)
+#define YAW_ECD_ZEROPOINT_LEFT  (64206 - 49152)	//(153 + 16384)
+#define YAW_ECD_ZEROPOINT_BACK  (64206)					//(153 )
+#define YAW_ECD_ZEROPOINT_RIGHT (64206 - 16384)	//(153 + 49152)
 
 #define t  0.001f
 #define t2 0.000001f
@@ -262,10 +262,10 @@ typedef struct
 {
 	uint8_t robot_id;
 	uint16_t chassis_power_limit;
-	uint16_t shooter_17mm_1_barrel_heat;
+	uint8_t if_overheat;
+	uint8_t if_attacked;
 	uint16_t stage_remain_time;
 	uint16_t buffer_energy;
-	uint16_t shooter_barrel_heat_limit;
 	const float *chassis_accel;
 	const float *chassis_gyro;
 	float self_x;

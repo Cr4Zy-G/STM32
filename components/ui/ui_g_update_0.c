@@ -1,0 +1,124 @@
+//
+// Created by RM UI Designer
+//
+
+#include "ui_g_update_0.h"
+
+#define FRAME_ID 0
+#define GROUP_ID 1
+#define START_ID 0
+#define OBJ_NUM 5
+#define FRAME_OBJ_NUM 5
+
+CAT(ui_, CAT(FRAME_OBJ_NUM, _frame_t)) ui_g_update_0;
+ui_interface_arc_t *ui_g_update_capacitance = (ui_interface_arc_t *)&(ui_g_update_0.data[0]);
+ui_interface_arc_t *ui_g_update_chassis = (ui_interface_arc_t *)&(ui_g_update_0.data[1]);
+ui_interface_number_t *ui_g_update_pitch_angle = (ui_interface_number_t *)&(ui_g_update_0.data[2]);
+ui_interface_line_t *ui_g_update_pitch_angle_zero = (ui_interface_line_t *)&(ui_g_update_0.data[3]);
+ui_interface_line_t *ui_g_update_bullet = (ui_interface_line_t *)&(ui_g_update_0.data[4]);
+
+void _ui_init_g_update_0() {
+    for (int i = 0; i < OBJ_NUM; i++) {
+        ui_g_update_0.data[i].figure_name[0] = FRAME_ID;
+        ui_g_update_0.data[i].figure_name[1] = GROUP_ID;
+        ui_g_update_0.data[i].figure_name[2] = i + START_ID;
+        ui_g_update_0.data[i].operate_tpyel = 1;
+    }
+    for (int i = OBJ_NUM; i < FRAME_OBJ_NUM; i++) {
+        ui_g_update_0.data[i].operate_tpyel = 0;
+    }
+
+    ui_g_update_capacitance->figure_tpye = 4;
+    ui_g_update_capacitance->layer = 0;
+    ui_g_update_capacitance->rx = 380;
+    ui_g_update_capacitance->ry = 380;
+    ui_g_update_capacitance->start_x = 960;
+    ui_g_update_capacitance->start_y = 540;
+    ui_g_update_capacitance->color = 6;
+    ui_g_update_capacitance->width = 17;
+    ui_g_update_capacitance->start_angle = 55;
+    ui_g_update_capacitance->end_angle = 125;
+
+    ui_g_update_chassis->figure_tpye = 4;
+    ui_g_update_chassis->layer = 1;
+    ui_g_update_chassis->rx = 85;
+    ui_g_update_chassis->ry = 85;
+    ui_g_update_chassis->start_x = 960;
+    ui_g_update_chassis->start_y = 540;
+    ui_g_update_chassis->color = 2;
+    ui_g_update_chassis->width = 8;
+    ui_g_update_chassis->start_angle = 335;
+    ui_g_update_chassis->end_angle = 25;
+
+    ui_g_update_pitch_angle->figure_tpye = 5;
+    ui_g_update_pitch_angle->layer = 1;
+    ui_g_update_pitch_angle->font_size = 15;
+    ui_g_update_pitch_angle->start_x = 756;
+    ui_g_update_pitch_angle->start_y = 565;
+    ui_g_update_pitch_angle->color = 8;
+    ui_g_update_pitch_angle->number = 0;
+    ui_g_update_pitch_angle->width = 2;
+	//
+    ui_g_update_pitch_angle_zero->figure_tpye = 0;
+    ui_g_update_pitch_angle_zero->layer = 0;
+    ui_g_update_pitch_angle_zero->start_x = 567;
+    ui_g_update_pitch_angle_zero->start_y = 540;
+    ui_g_update_pitch_angle_zero->end_x = 630;
+    ui_g_update_pitch_angle_zero->end_y = 540;
+    ui_g_update_pitch_angle_zero->color = 6;
+    ui_g_update_pitch_angle_zero->width = 2;
+
+    ui_g_update_bullet->figure_tpye = 0;
+    ui_g_update_bullet->layer = 0;
+    ui_g_update_bullet->start_x = 485;
+    ui_g_update_bullet->start_y = 355;
+    ui_g_update_bullet->end_x = 485;
+    ui_g_update_bullet->end_y = 700;
+    ui_g_update_bullet->color = 2;
+    ui_g_update_bullet->width = 14;
+
+
+    CAT(ui_proc_, CAT(FRAME_OBJ_NUM, _frame))(&ui_g_update_0);
+    SEND_MESSAGE((uint8_t *) &ui_g_update_0, sizeof(ui_g_update_0));
+}
+
+void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_angle, uint16_t bullet, float speed_mode, uint8_t autoaim_mode) {
+    for (int i = 0; i < OBJ_NUM; i++) {
+        ui_g_update_0.data[i].operate_tpyel = 2;
+    }
+	
+	//超电
+	ui_g_update_capacitance->start_angle = cap_angle;
+	ui_g_update_capacitance->end_angle = 125;
+	//底盘位置
+	float dif = ((motor_ecd + 32768 - 460) / 65535.0f) * 360 - 25;
+	if(dif > 360) dif -= 360;
+	ui_g_update_chassis->start_angle = dif;
+    ui_g_update_chassis->end_angle = 50 + dif;
+	//速度档位
+	if(speed_mode == 0.8f) 		ui_g_update_chassis->color = 1;//黄色
+	else if(speed_mode == 0.5f) ui_g_update_chassis->color = 8;//白色
+	else 						ui_g_update_chassis->color = 2;//绿色
+	//pitch角度值
+	ui_g_update_pitch_angle->number = pitch_angle * 1000;//(int)(pitch_angle * 1000)
+	//子弹
+	if(bullet > 100) bullet = 100;
+	if(bullet < 0) bullet = 0;
+	ui_g_update_bullet->end_y = 485 + 345 * bullet / 100.0f;
+	//自瞄模式
+	if(autoaim_mode == 1) ui_g_update_bullet->color = 4;//打符
+	else ui_g_update_bullet->color = 2;//打车
+	//(int)?
+	
+    CAT(ui_proc_, CAT(FRAME_OBJ_NUM, _frame))(&ui_g_update_0);
+    SEND_MESSAGE((uint8_t *) &ui_g_update_0, sizeof(ui_g_update_0));
+}
+
+void _ui_remove_g_update_0() {
+    for (int i = 0; i < OBJ_NUM; i++) {
+        ui_g_update_0.data[i].operate_tpyel = 3;
+    }
+
+    CAT(ui_proc_, CAT(FRAME_OBJ_NUM, _frame))(&ui_g_update_0);
+    SEND_MESSAGE((uint8_t *) &ui_g_update_0, sizeof(ui_g_update_0));
+}

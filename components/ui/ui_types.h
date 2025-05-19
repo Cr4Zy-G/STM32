@@ -2,10 +2,10 @@
 // Created by bismarckkk on 2024/2/17.
 //
 
-#ifndef SERIAL_TEST_UI_TYPES_H
-#define SERIAL_TEST_UI_TYPES_H
+#ifndef UI_TYPES_H
+#define UI_TYPES_H
 
-#ifdef __GNUC__
+#if defined(__GNUC__) || defined(__CC_ARM)
 #define MESSAGE_PACKED __attribute__((packed))
 #include <stdint.h>
 #else
@@ -96,4 +96,4 @@ typedef struct {
     uint16_t crc16;
 } MESSAGE_PACKED ui_string_frame_t;
 
-#endif //SERIAL_TEST_UI_TYPES_H
+#endif //UI_TYPES_H

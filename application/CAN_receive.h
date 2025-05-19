@@ -153,6 +153,6 @@ extern void uint16tou8Array(uint8_t *u8Arry, uint16_t *uint16data);
 extern motor_measure_gimbal_t motor_measure_gimbal[2];
 extern chassis_ctrl_t chassis_ctrl_data;
 extern supercap_recv_t cap;
-
+extern nuc_ui_t nuc_ui;
 #endif
 

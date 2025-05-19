@@ -37,5 +37,7 @@ void Motor_enable(void);
 void Motor_control(void);
 void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8]);
 uint8_t CANx_SendStdData(CAN_HandleTypeDef* hcan,uint16_t ID,uint8_t *pData,uint16_t Len);
+int float_to_uint(float x, float x_min, float x_max, int bits);
+float uint_to_float(int x_int, float x_min, float x_max, int bits);
 
 #endif

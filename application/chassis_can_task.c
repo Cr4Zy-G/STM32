@@ -5,6 +5,7 @@
 #include "dm_motor.h"
 
 #define SAFE_Torque	2.5f
+#define MAX_SEND_Torque 30.0f
 
 //¹¦ÂÊ
 extern fp32 Ppre,Perr,get_power,Pmax,Ppre0,Ppre1;
@@ -244,4 +245,16 @@ void CAN_cmd_joint_2(int16_t send_data3,int16_t send_data4)
 	MIT_CtrlMotor(&hcan2,0x03,0,0,0,0,send_data3);
 	MIT_CtrlMotor(&hcan2,0x04,0,0,0,0,send_data4);
 }
+
+//void CAN_cmd_joint_1(float send_data1,float send_data2)
+//{
+//	MIT_CtrlMotor(&hcan2,0x01,0,0,0,0,float_to_uint(send_data1, MAX_SEND_Torque, MAX_SEND_Torque, 12));
+//	MIT_CtrlMotor(&hcan2,0x02,0,0,0,0,float_to_uint(send_data2, MAX_SEND_Torque, MAX_SEND_Torque, 12));
+//}
+
+//void CAN_cmd_joint_2(float send_data3,float send_data4)
+//{
+//	MIT_CtrlMotor(&hcan2,0x03,0,0,0,0,float_to_uint(send_data3, MAX_SEND_Torque, MAX_SEND_Torque, 12));
+//	MIT_CtrlMotor(&hcan2,0x04,0,0,0,0,float_to_uint(send_data4, MAX_SEND_Torque, MAX_SEND_Torque, 12));
+//}
 

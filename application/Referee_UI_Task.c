@@ -14,8 +14,7 @@
 
 uint8_t init;
 uint32_t cap_angle;
-float i8;
-float normalized;
+float cap_target_angle;
 void UI_task(void const* argument)
 {
 	while(1)
@@ -46,23 +45,13 @@ void UI_task(void const* argument)
 		}
 		else if(init == 1)
 		{
-			//自
-				
-			
-			
-			
-			//cap_angle = 55 + (1 - cap.capacitance/ 1.02f) * 70.0f;
-			normalized = cap.capacitance;
-			if (normalized > 1.0f) normalized = 1.0f;
-			if (normalized < 0.0f) normalized = 0.0f;
-			float cap_target_angle = 125.0f - normalized * 70.0f;
+
+			cap_target_angle = 125.0f - cap.capacitance * 70.0f;
 			// --- 新增：缓动追逐 ---
-			float smoothing = 0.5f;  // 调这个值，0.1f比较柔和
-			cap_angle += (cap_target_angle - cap_angle) * smoothing;
-			i8 = normalized;
-			_ui_update_g_update_0(cap_target_angle, motor_measure_gimbal[0].ecd, nuc_ui.gimbal_6020_INS_angle, Projectile_Allowance.projectile_allowance_17mm, nuc_ui.CHASSIS_V_KEY_SEN, nuc_ui.Autoaim_Config);
+			cap_angle += (cap_target_angle - cap_angle) * 0.5f;
+			_ui_update_g_update_0(cap_angle, motor_measure_gimbal[0].ecd, nuc_ui.gimbal_6020_INS_angle, Projectile_Allowance.projectile_allowance_17mm, nuc_ui.CHASSIS_V_KEY_SEN, nuc_ui.Autoaim_Config);
 			
-			vTaskDelay(100);
+			vTaskDelay(20);
 		}
 		
 	}

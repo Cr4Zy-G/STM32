@@ -63,19 +63,19 @@ void _ui_init_g_update_0() {
     ui_g_update_pitch_angle_zero->layer = 0;
     ui_g_update_pitch_angle_zero->start_x = 567;
     ui_g_update_pitch_angle_zero->start_y = 540;
-    ui_g_update_pitch_angle_zero->end_x = 630;
+    ui_g_update_pitch_angle_zero->end_x = 610;
     ui_g_update_pitch_angle_zero->end_y = 540;
     ui_g_update_pitch_angle_zero->color = 6;
     ui_g_update_pitch_angle_zero->width = 2;
 
     ui_g_update_bullet->figure_tpye = 0;
     ui_g_update_bullet->layer = 0;
-    ui_g_update_bullet->start_x = 485;
-    ui_g_update_bullet->start_y = 355;
-    ui_g_update_bullet->end_x = 485;
+    ui_g_update_bullet->start_x = 620;
+    ui_g_update_bullet->start_y = 390;
+    ui_g_update_bullet->end_x = 620;
     ui_g_update_bullet->end_y = 700;
     ui_g_update_bullet->color = 2;
-    ui_g_update_bullet->width = 14;
+    ui_g_update_bullet->width = 20;
 
 
     CAT(ui_proc_, CAT(FRAME_OBJ_NUM, _frame))(&ui_g_update_0);
@@ -88,10 +88,12 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
     }
 	
 	//超电
+	if(cap_angle > 125) cap_angle = 125;
+	if(cap_angle < 55) cap_angle = 55;
 	ui_g_update_capacitance->start_angle = cap_angle;
 	ui_g_update_capacitance->end_angle = 125;
 	//底盘位置
-	float dif = ((motor_ecd + 32768 - 460) / 65535.0f) * 360 - 25;
+	float dif = ((motor_ecd + 32768 - 0) / 65535.0f) * 360 - 25;//460
 	if(dif > 360) dif -= 360;
 	ui_g_update_chassis->start_angle = dif;
     ui_g_update_chassis->end_angle = 50 + dif;
@@ -104,10 +106,16 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
 	//子弹
 	if(bullet > 100) bullet = 100;
 	if(bullet < 0) bullet = 0;
-	ui_g_update_bullet->end_y = 485 + 345 * bullet / 100.0f;
+	ui_g_update_bullet->end_y = 390 + 310 * bullet / 100.0f;
 	//自瞄模式
-	if(autoaim_mode == 1) ui_g_update_bullet->color = 4;//打符
-	else ui_g_update_bullet->color = 2;//打车
+	if(autoaim_mode == 1) ui_g_update_bullet->color = 4;//打符，紫色
+	else ui_g_update_bullet->color = 2;//打车,绿色
+	//地平线
+	float horizon = 540 - 16.5f * pitch_angle;
+	if(horizon > 700) horizon = 700;
+	if(horizon < 380) horizon = 380;
+	ui_g_update_pitch_angle_zero->start_y = horizon;
+	ui_g_update_pitch_angle_zero->end_y = horizon;
 	//(int)?
 	
     CAT(ui_proc_, CAT(FRAME_OBJ_NUM, _frame))(&ui_g_update_0);

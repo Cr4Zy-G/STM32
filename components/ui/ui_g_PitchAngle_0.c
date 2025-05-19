@@ -27,10 +27,10 @@ void _ui_init_g_PitchAngle_0() {
     for (int i = OBJ_NUM; i < FRAME_OBJ_NUM; i++) {
         ui_g_PitchAngle_0.data[i].operate_tpyel = 0;
     }
-	//zero
+	//left
     ui_g_PitchAngle_pitch_angle_1->figure_tpye = 0;
     ui_g_PitchAngle_pitch_angle_1->layer = 1;
-    ui_g_PitchAngle_pitch_angle_1->start_x = 570;
+    ui_g_PitchAngle_pitch_angle_1->start_x = 630;
     ui_g_PitchAngle_pitch_angle_1->start_y = 540;
     ui_g_PitchAngle_pitch_angle_1->end_x = 850;
     ui_g_PitchAngle_pitch_angle_1->end_y = 540;
@@ -39,31 +39,31 @@ void _ui_init_g_PitchAngle_0() {
 	//down
     ui_g_PitchAngle_pitch_angle_4->figure_tpye = 0;
     ui_g_PitchAngle_pitch_angle_4->layer = 0;
-    ui_g_PitchAngle_pitch_angle_4->start_x = 514;
-    ui_g_PitchAngle_pitch_angle_4->start_y = 355;
+    ui_g_PitchAngle_pitch_angle_4->start_x = 530;
+    ui_g_PitchAngle_pitch_angle_4->start_y = 380;
     ui_g_PitchAngle_pitch_angle_4->end_x = 644;
-    ui_g_PitchAngle_pitch_angle_4->end_y = 355;
+    ui_g_PitchAngle_pitch_angle_4->end_y = 380;
     ui_g_PitchAngle_pitch_angle_4->color = 2;
     ui_g_PitchAngle_pitch_angle_4->width = 3;
-	//
+	//up
     ui_g_PitchAngle_pitch_angle_3->figure_tpye = 0;
     ui_g_PitchAngle_pitch_angle_3->layer = 0;
-    ui_g_PitchAngle_pitch_angle_3->start_x = 514;
+    ui_g_PitchAngle_pitch_angle_3->start_x = 530;
     ui_g_PitchAngle_pitch_angle_3->start_y = 700;
     ui_g_PitchAngle_pitch_angle_3->end_x = 644;
     ui_g_PitchAngle_pitch_angle_3->end_y = 700;
     ui_g_PitchAngle_pitch_angle_3->color = 2;
     ui_g_PitchAngle_pitch_angle_3->width = 3;
-	//
+	//´¹Ö±
     ui_g_PitchAngle_pitch_angle_2->figure_tpye = 0;
     ui_g_PitchAngle_pitch_angle_2->layer = 0;
     ui_g_PitchAngle_pitch_angle_2->start_x = 568;
-    ui_g_PitchAngle_pitch_angle_2->start_y = 355;
+    ui_g_PitchAngle_pitch_angle_2->start_y = 380;
     ui_g_PitchAngle_pitch_angle_2->end_x = 568;
     ui_g_PitchAngle_pitch_angle_2->end_y = 700;
     ui_g_PitchAngle_pitch_angle_2->color = 2;
     ui_g_PitchAngle_pitch_angle_2->width = 3;
-	//left
+	//right
     ui_g_PitchAngle_pitch_angle_5->figure_tpye = 0;
     ui_g_PitchAngle_pitch_angle_5->layer = 0;
     ui_g_PitchAngle_pitch_angle_5->start_x = 1070;

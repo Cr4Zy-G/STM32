@@ -92,4 +92,5 @@ chasis_demo/gimbal_task.o: ..\application\gimbal_task.c ..\Inc\main.h \
   ..\application\INS_task.h ..\application\Referee.h \
   ..\application\protocol.h ..\components\support\fifo.h \
   E:\Keil5\ARM\ARMCLANG\include\stdio.h \
-  E:\Keil5\ARM\ARMCLANG\include\stdlib.h ..\Inc\can.h
+  E:\Keil5\ARM\ARMCLANG\include\stdlib.h ..\Inc\can.h \
+  ..\application\SelfCheck_Task.h ..\Inc\tim.h

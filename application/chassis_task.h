@@ -262,11 +262,9 @@ typedef struct
 typedef struct
 {
 	uint8_t robot_id;
-	uint16_t chassis_power_limit;
-	uint8_t if_overheat;
-	uint8_t if_attacked;
+	uint8_t heat_flag;				//bit1:是否存在冷却增益，bit0:是否接近超热量
+	uint8_t if_attacked;			//bit7:过去1s内是否被弹丸攻击，bit1~0:被击装甲id
 	uint16_t stage_remain_time;
-	uint16_t buffer_energy;
 	const float *chassis_accel;
 	const float *chassis_gyro;
 	float self_x;

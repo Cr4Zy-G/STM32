@@ -230,6 +230,7 @@ typedef struct
     fp32 length;																		//腿长
     fp32 R_theta_ddot, L_theta_ddot;								//左右腿摆角
 		fp32 cen_accel;																	//c板向心加速度
+		fp32 cen_length_offset;													//离心腿长补偿
 		fp32 slipping_calc;															//
 
     chassis_mode_e chassis_mode;              //state machine. 底盘控制状态机

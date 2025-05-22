@@ -1013,7 +1013,7 @@ void VMCDataCalc(chassis_move_t *chassis_move_data, fp32 L_PID_Fy, fp32 R_PID_Fy
     fp32 Fpr = (chassis_move_data->Tbr) / chassis_move_data->Right_leg.length;
 	
 	
-	if(chassis_move_data->lqr_mode != LQR_LIFTOFF && chassis_ctrl_data.tan_flag == 0 && chassis_move_data->lqr_mode != LQR_theta_psi)
+  if(chassis_move_data->lqr_mode != LQR_LIFTOFF && chassis_ctrl_data.tan_flag == 0 && chassis_move_data->lqr_mode != LQR_theta_psi && chassis_move_data->lqr_mode != LQR_theta && chassis_move_data->lqr_mode != LQR_LEFT_LIFTOFF && chassis_move_data->lqr_mode != LQR_RIGHT_LIFTOFF)
 	{
     L_PID_Fy += Speed_Feedback_PID_Calc(&Roll_speed_pid, chassis_move_data->roll, 0, chassis_move_data->roll_dot);// + 0.5f * 22.221f * 0.5f / chassis_move.length * chassis_move.yaw_dot * chassis_move.chassis_KF.xhat.pData[1];
     R_PID_Fy -= Speed_Feedback_PID_Calc(&Roll_speed_pid, chassis_move_data->roll, 0, chassis_move_data->roll_dot);// + 0.5f * 22.221f * 0.5f / chassis_move.length * chassis_move.yaw_dot * chassis_move.chassis_KF.xhat.pData[1];
@@ -1253,6 +1253,11 @@ void GroundAngleCal(chassis_move_t *chassis_move_data)
         chassis_move_data->L_length_offset = -temp_offset;
         chassis_move_data->R_length_offset = 0;
     }
+		
+		chassis_move_data->cen_length_offset = Wheel_Distance * chassis_move_data->yaw_dot * chassis_move_data->chassis_KF.xhat.pData[1] / 9.8f;
+		abs_limit(&chassis_move_data->cen_length_offset,0.1f);
+		chassis_move_data->L_length_offset += chassis_move_data->cen_length_offset * 0.5f;
+		chassis_move_data->R_length_offset -= chassis_move_data->cen_length_offset * 0.5f;
 
     if (chassis_move_data->chassis_mode != CHASSIS_JOINT_POWER)
     {

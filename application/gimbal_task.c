@@ -25,6 +25,7 @@ void gimbal_task(void const* argument)
 			vTaskDelay(1);
 		}
 		CapacitanceCanTransmit();
+		vTaskDelay(1);
 	}
 	
 }

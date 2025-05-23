@@ -400,15 +400,15 @@
           <WinNumber>1</WinNumber>
           <ItemText>abc</ItemText>
         </Ww>
+        <Ww>
+          <count>50</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>motor_measure_gimbal,0x0A</ItemText>
+        </Ww>
       </WatchWindow1>
       <WatchWindow2>
         <Ww>
           <count>0</count>
-          <WinNumber>2</WinNumber>
-          <ItemText>chassis_tx_data.if_overheat,0x0A</ItemText>
-        </Ww>
-        <Ww>
-          <count>1</count>
           <WinNumber>2</WinNumber>
           <ItemText>chassis_tx_data.if_attacked,0x0A</ItemText>
         </Ww>

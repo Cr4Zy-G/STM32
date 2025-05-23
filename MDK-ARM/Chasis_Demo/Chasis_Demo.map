@@ -11604,185 +11604,185 @@ Image Symbol Table
     [Anonymous Symbol]                       0x08010824   Section        0  ins_task.o(.text.get_gyro_data_point)
     [Anonymous Symbol]                       0x08010830   Section        0  remote_control.o(.text.get_remote_control_point)
     [Anonymous Symbol]                       0x0801083c   Section        0  gimbal_task.o(.text.gimbal_task)
-    imu_cmd_spi_dma                          0x080108e9   Thumb Code   360  ins_task.o(.text.imu_cmd_spi_dma)
-    [Anonymous Symbol]                       0x080108e8   Section        0  ins_task.o(.text.imu_cmd_spi_dma)
-    [Anonymous Symbol]                       0x08010a50   Section        0  bsp_imu_pwm.o(.text.imu_pwm_set)
-    [Anonymous Symbol]                       0x08010a60   Section        0  ist8310driver_middleware.o(.text.ist8310_GPIO_init)
-    [Anonymous Symbol]                       0x08010a64   Section        0  ist8310driver_middleware.o(.text.ist8310_IIC_read_single_reg)
-    [Anonymous Symbol]                       0x08010a94   Section        0  ist8310driver_middleware.o(.text.ist8310_IIC_write_single_reg)
-    [Anonymous Symbol]                       0x08010ac4   Section        0  ist8310driver_middleware.o(.text.ist8310_RST_H)
-    [Anonymous Symbol]                       0x08010ad4   Section        0  ist8310driver_middleware.o(.text.ist8310_RST_L)
-    [Anonymous Symbol]                       0x08010ae4   Section        0  ist8310driver_middleware.o(.text.ist8310_com_init)
-    [Anonymous Symbol]                       0x08010ae8   Section        0  ist8310driver_middleware.o(.text.ist8310_delay_ms)
-    [Anonymous Symbol]                       0x08010aec   Section        0  ist8310driver.o(.text.ist8310_init)
-    [Anonymous Symbol]                       0x08010b6c   Section        0  main.o(.text.main)
-    [Anonymous Symbol]                       0x08010c10   Section        0  cmsis_os.o(.text.osDelay)
-    [Anonymous Symbol]                       0x08010c20   Section        0  cmsis_os.o(.text.osKernelStart)
-    [Anonymous Symbol]                       0x08010c2c   Section        0  cmsis_os.o(.text.osThreadCreate)
-    [Anonymous Symbol]                       0x08010c8c   Section        0  tasks.o(.text.pcTaskGetName)
-    prvAddCurrentTaskToDelayedList           0x08010cb5   Thumb Code   174  tasks.o(.text.prvAddCurrentTaskToDelayedList)
-    [Anonymous Symbol]                       0x08010cb4   Section        0  tasks.o(.text.prvAddCurrentTaskToDelayedList)
-    prvAddNewTaskToReadyList                 0x08010d65   Thumb Code   284  tasks.o(.text.prvAddNewTaskToReadyList)
-    [Anonymous Symbol]                       0x08010d64   Section        0  tasks.o(.text.prvAddNewTaskToReadyList)
-    prvCheckForValidListAndQueue             0x08010e81   Thumb Code   116  timers.o(.text.prvCheckForValidListAndQueue)
-    [Anonymous Symbol]                       0x08010e80   Section        0  timers.o(.text.prvCheckForValidListAndQueue)
-    prvIdleTask                              0x08010efd   Thumb Code   150  tasks.o(.text.prvIdleTask)
-    [Anonymous Symbol]                       0x08010efc   Section        0  tasks.o(.text.prvIdleTask)
-    prvPortStartFirstTask                    0x08010f95   Thumb Code    34  port.o(.text.prvPortStartFirstTask)
-    [Anonymous Symbol]                       0x08010f94   Section        0  port.o(.text.prvPortStartFirstTask)
-    prvSampleTimeNow                         0x08010fbd   Thumb Code   234  timers.o(.text.prvSampleTimeNow)
-    [Anonymous Symbol]                       0x08010fbc   Section        0  timers.o(.text.prvSampleTimeNow)
-    prvTaskExitError                         0x080110a9   Thumb Code    50  port.o(.text.prvTaskExitError)
-    [Anonymous Symbol]                       0x080110a8   Section        0  port.o(.text.prvTaskExitError)
-    prvTimerTask                             0x080110dd   Thumb Code   694  timers.o(.text.prvTimerTask)
-    [Anonymous Symbol]                       0x080110dc   Section        0  timers.o(.text.prvTimerTask)
-    prvUnlockQueue                           0x08011395   Thumb Code   116  queue.o(.text.prvUnlockQueue)
-    [Anonymous Symbol]                       0x08011394   Section        0  queue.o(.text.prvUnlockQueue)
-    [Anonymous Symbol]                       0x08011408   Section        0  heap_4.o(.text.pvPortMalloc)
-    [Anonymous Symbol]                       0x080115a4   Section        0  port.o(.text.pxPortInitialiseStack)
-    [Anonymous Symbol]                       0x080115c8   Section        0  user_lib.o(.text.ramp_init)
-    [Anonymous Symbol]                       0x080115e4   Section        0  referee_usart_task.o(.text.referee_usart_task)
-    [Anonymous Symbol]                       0x08011638   Section        0  remote_control.o(.text.remote_control_init)
-    sbus_to_rc                               0x0801164d   Thumb Code   184  remote_control.o(.text.sbus_to_rc)
-    [Anonymous Symbol]                       0x0801164c   Section        0  remote_control.o(.text.sbus_to_rc)
-    [Anonymous Symbol]                       0x08011704   Section        0  pid.o(.text.speed_feedback_PID_clear)
-    [Anonymous Symbol]                       0x0801171c   Section        0  pid.o(.text.speed_feedback_PID_init)
-    [Anonymous Symbol]                       0x08011738   Section        0  ui_interface.o(.text.ui_proc_1_frame)
-    [Anonymous Symbol]                       0x080117c4   Section        0  ui_interface.o(.text.ui_proc_2_frame)
-    [Anonymous Symbol]                       0x08011854   Section        0  ui_interface.o(.text.ui_proc_5_frame)
-    [Anonymous Symbol]                       0x080118e4   Section        0  ui_interface.o(.text.ui_proc_7_frame)
-    [Anonymous Symbol]                       0x08011974   Section        0  tasks.o(.text.ulTaskNotifyTake)
-    [Anonymous Symbol]                       0x080119dc   Section        0  list.o(.text.uxListRemove)
-    [Anonymous Symbol]                       0x08011a00   Section        0  freertos.o(.text.vApplicationGetIdleTaskMemory)
-    [Anonymous Symbol]                       0x08011a1c   Section        0  freertos.o(.text.vApplicationGetTimerTaskMemory)
-    [Anonymous Symbol]                       0x08011a38   Section        0  list.o(.text.vListInitialise)
-    [Anonymous Symbol]                       0x08011a50   Section        0  list.o(.text.vListInitialiseItem)
-    [Anonymous Symbol]                       0x08011a58   Section        0  list.o(.text.vListInsert)
-    [Anonymous Symbol]                       0x08011a94   Section        0  list.o(.text.vListInsertEnd)
-    vPortEnableVFP                           0x08011ab1   Thumb Code    14  port.o(.text.vPortEnableVFP)
-    [Anonymous Symbol]                       0x08011ab0   Section        0  port.o(.text.vPortEnableVFP)
-    [Anonymous Symbol]                       0x08011ac4   Section        0  port.o(.text.vPortEnterCritical)
-    [Anonymous Symbol]                       0x08011b0c   Section        0  port.o(.text.vPortExitCritical)
-    [Anonymous Symbol]                       0x08011b3c   Section        0  heap_4.o(.text.vPortFree)
-    [Anonymous Symbol]                       0x08011c10   Section        0  port.o(.text.vPortSetupTimerInterrupt)
-    [Anonymous Symbol]                       0x08011c44   Section        0  port.o(.text.vPortValidateInterruptPriority)
-    [Anonymous Symbol]                       0x08011ca8   Section        0  queue.o(.text.vQueueAddToRegistry)
-    [Anonymous Symbol]                       0x08011cd0   Section        0  queue.o(.text.vQueueWaitForMessageRestricted)
-    [Anonymous Symbol]                       0x08011d18   Section        0  tasks.o(.text.vTaskDelay)
-    [Anonymous Symbol]                       0x08011d68   Section        0  tasks.o(.text.vTaskInternalSetTimeOutState)
-    [Anonymous Symbol]                       0x08011d84   Section        0  tasks.o(.text.vTaskMissedYield)
-    [Anonymous Symbol]                       0x08011d94   Section        0  tasks.o(.text.vTaskNotifyGiveFromISR)
-    [Anonymous Symbol]                       0x08011e70   Section        0  tasks.o(.text.vTaskPlaceOnEventList)
-    [Anonymous Symbol]                       0x08011ea8   Section        0  tasks.o(.text.vTaskPlaceOnEventListRestricted)
-    [Anonymous Symbol]                       0x08011ee8   Section        0  tasks.o(.text.vTaskStartScheduler)
-    [Anonymous Symbol]                       0x08011f90   Section        0  tasks.o(.text.vTaskSuspendAll)
-    [Anonymous Symbol]                       0x08011fa0   Section        0  tasks.o(.text.vTaskSwitchContext)
-    [Anonymous Symbol]                       0x0801204c   Section        0  port.o(.text.xPortStartScheduler)
-    [Anonymous Symbol]                       0x08012180   Section        0  queue.o(.text.xQueueGenericCreateStatic)
-    [Anonymous Symbol]                       0x0801225c   Section        0  queue.o(.text.xQueueGenericSend)
-    [Anonymous Symbol]                       0x08012470   Section        0  queue.o(.text.xQueueReceive)
-    [Anonymous Symbol]                       0x08012618   Section        0  tasks.o(.text.xTaskCheckForTimeOut)
-    [Anonymous Symbol]                       0x080126b8   Section        0  tasks.o(.text.xTaskCreate)
-    [Anonymous Symbol]                       0x0801279c   Section        0  tasks.o(.text.xTaskCreateStatic)
-    [Anonymous Symbol]                       0x0801288c   Section        0  tasks.o(.text.xTaskGetHandle)
-    [Anonymous Symbol]                       0x08012b3c   Section        0  tasks.o(.text.xTaskGetSchedulerState)
-    [Anonymous Symbol]                       0x08012b64   Section        0  tasks.o(.text.xTaskGetTickCount)
-    [Anonymous Symbol]                       0x08012b70   Section        0  tasks.o(.text.xTaskIncrementTick)
-    [Anonymous Symbol]                       0x08012cf0   Section        0  tasks.o(.text.xTaskPriorityDisinherit)
-    [Anonymous Symbol]                       0x08012da4   Section        0  tasks.o(.text.xTaskRemoveFromEventList)
-    [Anonymous Symbol]                       0x08012e34   Section        0  tasks.o(.text.xTaskResumeAll)
-    [Anonymous Symbol]                       0x08012f6c   Section        0  timers.o(.text.xTimerCreateTimerTask)
-    AHRS_fabs                                0x08012fe1   Thumb Code    26  ahrs.o(i.AHRS_fabs)
-    i.AHRS_fabs                              0x08012fe0   Section        0  ahrs.o(i.AHRS_fabs)
-    i.AHRS_init                              0x08012ffc   Section        0  ahrs.o(i.AHRS_init)
-    i.AHRS_update                            0x08013298   Section        0  ahrs.o(i.AHRS_update)
-    i.__ARM_fpclassifyf                      0x080133d2   Section        0  fpclassifyf.o(i.__ARM_fpclassifyf)
-    i.__hardfp_asinf                         0x080133f8   Section        0  asinf.o(i.__hardfp_asinf)
-    i.__hardfp_atan2f                        0x08013524   Section        0  atan2f.o(i.__hardfp_atan2f)
-    i.__hardfp_sqrt                          0x080137d0   Section        0  sqrt.o(i.__hardfp_sqrt)
-    i.__hardfp_sqrtf                         0x0801384a   Section        0  sqrtf.o(i.__hardfp_sqrtf)
-    i.__mathlib_flt_infnan                   0x08013884   Section        0  funder.o(i.__mathlib_flt_infnan)
-    i.__mathlib_flt_infnan2                  0x0801388a   Section        0  funder.o(i.__mathlib_flt_infnan2)
-    i.__mathlib_flt_invalid                  0x08013890   Section        0  funder.o(i.__mathlib_flt_invalid)
-    i.__mathlib_flt_underflow                0x080138a0   Section        0  funder.o(i.__mathlib_flt_underflow)
-    accel_comple_filter                      0x080138b1   Thumb Code   454  ahrs.o(i.accel_comple_filter)
-    i.accel_comple_filter                    0x080138b0   Section        0  ahrs.o(i.accel_comple_filter)
-    accel_update_kp_ki                       0x08013a81   Thumb Code   370  ahrs.o(i.accel_update_kp_ki)
-    i.accel_update_kp_ki                     0x08013a80   Section        0  ahrs.o(i.accel_update_kp_ki)
-    angle_to_quat                            0x08013c0d   Thumb Code   364  ahrs.o(i.angle_to_quat)
-    i.angle_to_quat                          0x08013c0c   Section        0  ahrs.o(i.angle_to_quat)
-    i.get_angle                              0x08013d78   Section        0  ahrs.o(i.get_angle)
-    quat_normalization                       0x08013e61   Thumb Code   126  ahrs.o(i.quat_normalization)
-    i.quat_normalization                     0x08013e60   Section        0  ahrs.o(i.quat_normalization)
-    i.sqrtf                                  0x08013ee4   Section        0  sqrtf.o(i.sqrtf)
-    update_w                                 0x08013f23   Thumb Code   122  ahrs.o(i.update_w)
-    i.update_w                               0x08013f22   Section        0  ahrs.o(i.update_w)
-    $v0                                      0x08013f9c   Number         0  d2f.o(x$fpl$d2f)
-    x$fpl$d2f                                0x08013f9c   Section       98  d2f.o(x$fpl$d2f)
-    $v0                                      0x08014000   Number         0  daddsub_clz.o(x$fpl$dadd)
-    x$fpl$dadd                               0x08014000   Section      336  daddsub_clz.o(x$fpl$dadd)
-    _dadd1                                   0x08014011   Thumb Code     0  daddsub_clz.o(x$fpl$dadd)
-    $v0                                      0x08014150   Number         0  dcmpi.o(x$fpl$dcmpinf)
-    x$fpl$dcmpinf                            0x08014150   Section       24  dcmpi.o(x$fpl$dcmpinf)
-    $v0                                      0x08014168   Number         0  ddiv.o(x$fpl$ddiv)
-    x$fpl$ddiv                               0x08014168   Section      692  ddiv.o(x$fpl$ddiv)
-    ddiv_entry                               0x0801416f   Thumb Code     0  ddiv.o(x$fpl$ddiv)
-    $v0                                      0x0801441c   Number         0  deqf.o(x$fpl$deqf)
-    x$fpl$deqf                               0x0801441c   Section      120  deqf.o(x$fpl$deqf)
-    $v0                                      0x08014494   Number         0  dgeqf.o(x$fpl$dgeqf)
-    x$fpl$dgeqf                              0x08014494   Section      120  dgeqf.o(x$fpl$dgeqf)
-    $v0                                      0x0801450c   Number         0  dleqf.o(x$fpl$dleqf)
-    x$fpl$dleqf                              0x0801450c   Section      120  dleqf.o(x$fpl$dleqf)
-    $v0                                      0x08014584   Number         0  dmul.o(x$fpl$dmul)
-    x$fpl$dmul                               0x08014584   Section      340  dmul.o(x$fpl$dmul)
-    $v0                                      0x080146d8   Number         0  dnaninf.o(x$fpl$dnaninf)
-    x$fpl$dnaninf                            0x080146d8   Section      156  dnaninf.o(x$fpl$dnaninf)
-    $v0                                      0x08014774   Number         0  dretinf.o(x$fpl$dretinf)
-    x$fpl$dretinf                            0x08014774   Section       12  dretinf.o(x$fpl$dretinf)
-    $v0                                      0x08014780   Number         0  dsqrt_umaal.o(x$fpl$dsqrt)
-    x$fpl$dsqrt                              0x08014780   Section      408  dsqrt_umaal.o(x$fpl$dsqrt)
-    $v0                                      0x08014918   Number         0  daddsub_clz.o(x$fpl$dsub)
-    x$fpl$dsub                               0x08014918   Section      476  daddsub_clz.o(x$fpl$dsub)
-    _dsub1                                   0x08014929   Thumb Code     0  daddsub_clz.o(x$fpl$dsub)
-    $v0                                      0x08014af4   Number         0  f2d.o(x$fpl$f2d)
-    x$fpl$f2d                                0x08014af4   Section       86  f2d.o(x$fpl$f2d)
-    $v0                                      0x08014b4a   Number         0  dcmp.o(x$fpl$fcmp)
-    x$fpl$fcmp                               0x08014b4a   Section       84  dcmp.o(x$fpl$fcmp)
-    $v0                                      0x08014b9e   Number         0  fnaninf.o(x$fpl$fnaninf)
-    x$fpl$fnaninf                            0x08014b9e   Section      140  fnaninf.o(x$fpl$fnaninf)
-    $v0                                      0x08014c2a   Number         0  fpinit.o(x$fpl$fpinit)
-    x$fpl$fpinit                             0x08014c2a   Section       26  fpinit.o(x$fpl$fpinit)
-    $v0                                      0x08014c44   Number         0  fretinf.o(x$fpl$fretinf)
-    x$fpl$fretinf                            0x08014c44   Section       10  fretinf.o(x$fpl$fretinf)
-    x$fpl$usenofp                            0x08014c4e   Section        0  usenofp.o(x$fpl$usenofp)
-    .constdata                               0x08014c50   Section       12  ahrs.o(.constdata)
-    uc_hextab                                0x08014c5c   Data          20  _printf_hex_int.o(.constdata)
-    .constdata                               0x08014c5c   Section       40  _printf_hex_int.o(.constdata)
-    lc_hextab                                0x08014c70   Data          20  _printf_hex_int.o(.constdata)
-    .L__const.ChassisInit.LQR_K_Init         0x08014c84   Data         160  chassis_task.o(.rodata..L__const.ChassisInit.LQR_K_Init)
-    .L__const.ChassisInit.ss_A_Init          0x08014d24   Data         400  chassis_task.o(.rodata..L__const.ChassisInit.ss_A_Init)
-    .L__const.ChassisInit.ss_B_Init          0x08014eb4   Data         160  chassis_task.o(.rodata..L__const.ChassisInit.ss_B_Init)
-    .L__const.MX_FREERTOS_Init.os_thread_def_ChassisCANTask 0x08014f54   Data          28  freertos.o(.rodata..L__const.MX_FREERTOS_Init.os_thread_def_ChassisCANTask)
-    .L__const.MX_FREERTOS_Init.os_thread_def_ChassisTask 0x08014f70   Data          28  freertos.o(.rodata..L__const.MX_FREERTOS_Init.os_thread_def_ChassisTask)
-    Creep_pid_para                           0x080153a4   Data          12  chassis_task.o(.rodata.Creep_pid_para)
-    [Anonymous Symbol]                       0x080153a4   Section        0  chassis_task.o(.rodata.Creep_pid_para)
-    Predict_pid_para                         0x080153b0   Data          12  chassis_task.o(.rodata.Predict_pid_para)
-    [Anonymous Symbol]                       0x080153b0   Section        0  chassis_task.o(.rodata.Predict_pid_para)
-    atan2_coefs_f32                          0x080153bc   Data          40  fastmathfunctions.o(.rodata.atan2_coefs_f32)
-    [Anonymous Symbol]                       0x080153bc   Section        0  fastmathfunctions.o(.rodata.atan2_coefs_f32)
-    bmi088_accel_self_test.write_BMI088_ACCEL_self_test_Reg_Data_Error 0x080153e4   Data          18  bmi088driver.o(.rodata.bmi088_accel_self_test.write_BMI088_ACCEL_self_test_Reg_Data_Error)
-    [Anonymous Symbol]                       0x080153e4   Section        0  bmi088driver.o(.rodata.bmi088_accel_self_test.write_BMI088_ACCEL_self_test_Reg_Data_Error)
-    DMA_CalcBaseAndBitshift.flagBitshiftOffset 0x080153f6   Data           8  stm32f4xx_hal_dma.o(.rodata.cst8)
-    [Anonymous Symbol]                       0x080153f6   Section        0  stm32f4xx_hal_dma.o(.rodata.cst8)
-    imu_temp_PID                             0x08015400   Data          12  ins_task.o(.rodata.imu_temp_PID)
-    [Anonymous Symbol]                       0x08015400   Section        0  ins_task.o(.rodata.imu_temp_PID)
-    ist8310_write_reg_data_error             0x0801540c   Data          12  ist8310driver.o(.rodata.ist8310_write_reg_data_error)
-    [Anonymous Symbol]                       0x0801540c   Section        0  ist8310driver.o(.rodata.ist8310_write_reg_data_error)
-    [Anonymous Symbol]                       0x08015c1c   Section        0  freertos.o(.rodata.str1.1)
-    write_BMI088_accel_reg_data_error        0x08015e72   Data          18  bmi088driver.o(.rodata.write_BMI088_accel_reg_data_error)
-    [Anonymous Symbol]                       0x08015e72   Section        0  bmi088driver.o(.rodata.write_BMI088_accel_reg_data_error)
-    write_BMI088_gyro_reg_data_error         0x08015e84   Data          18  bmi088driver.o(.rodata.write_BMI088_gyro_reg_data_error)
-    [Anonymous Symbol]                       0x08015e84   Section        0  bmi088driver.o(.rodata.write_BMI088_gyro_reg_data_error)
+    imu_cmd_spi_dma                          0x080108f1   Thumb Code   360  ins_task.o(.text.imu_cmd_spi_dma)
+    [Anonymous Symbol]                       0x080108f0   Section        0  ins_task.o(.text.imu_cmd_spi_dma)
+    [Anonymous Symbol]                       0x08010a58   Section        0  bsp_imu_pwm.o(.text.imu_pwm_set)
+    [Anonymous Symbol]                       0x08010a68   Section        0  ist8310driver_middleware.o(.text.ist8310_GPIO_init)
+    [Anonymous Symbol]                       0x08010a6c   Section        0  ist8310driver_middleware.o(.text.ist8310_IIC_read_single_reg)
+    [Anonymous Symbol]                       0x08010a9c   Section        0  ist8310driver_middleware.o(.text.ist8310_IIC_write_single_reg)
+    [Anonymous Symbol]                       0x08010acc   Section        0  ist8310driver_middleware.o(.text.ist8310_RST_H)
+    [Anonymous Symbol]                       0x08010adc   Section        0  ist8310driver_middleware.o(.text.ist8310_RST_L)
+    [Anonymous Symbol]                       0x08010aec   Section        0  ist8310driver_middleware.o(.text.ist8310_com_init)
+    [Anonymous Symbol]                       0x08010af0   Section        0  ist8310driver_middleware.o(.text.ist8310_delay_ms)
+    [Anonymous Symbol]                       0x08010af4   Section        0  ist8310driver.o(.text.ist8310_init)
+    [Anonymous Symbol]                       0x08010b74   Section        0  main.o(.text.main)
+    [Anonymous Symbol]                       0x08010c18   Section        0  cmsis_os.o(.text.osDelay)
+    [Anonymous Symbol]                       0x08010c28   Section        0  cmsis_os.o(.text.osKernelStart)
+    [Anonymous Symbol]                       0x08010c34   Section        0  cmsis_os.o(.text.osThreadCreate)
+    [Anonymous Symbol]                       0x08010c94   Section        0  tasks.o(.text.pcTaskGetName)
+    prvAddCurrentTaskToDelayedList           0x08010cbd   Thumb Code   174  tasks.o(.text.prvAddCurrentTaskToDelayedList)
+    [Anonymous Symbol]                       0x08010cbc   Section        0  tasks.o(.text.prvAddCurrentTaskToDelayedList)
+    prvAddNewTaskToReadyList                 0x08010d6d   Thumb Code   284  tasks.o(.text.prvAddNewTaskToReadyList)
+    [Anonymous Symbol]                       0x08010d6c   Section        0  tasks.o(.text.prvAddNewTaskToReadyList)
+    prvCheckForValidListAndQueue             0x08010e89   Thumb Code   116  timers.o(.text.prvCheckForValidListAndQueue)
+    [Anonymous Symbol]                       0x08010e88   Section        0  timers.o(.text.prvCheckForValidListAndQueue)
+    prvIdleTask                              0x08010f05   Thumb Code   150  tasks.o(.text.prvIdleTask)
+    [Anonymous Symbol]                       0x08010f04   Section        0  tasks.o(.text.prvIdleTask)
+    prvPortStartFirstTask                    0x08010f9d   Thumb Code    34  port.o(.text.prvPortStartFirstTask)
+    [Anonymous Symbol]                       0x08010f9c   Section        0  port.o(.text.prvPortStartFirstTask)
+    prvSampleTimeNow                         0x08010fc5   Thumb Code   234  timers.o(.text.prvSampleTimeNow)
+    [Anonymous Symbol]                       0x08010fc4   Section        0  timers.o(.text.prvSampleTimeNow)
+    prvTaskExitError                         0x080110b1   Thumb Code    50  port.o(.text.prvTaskExitError)
+    [Anonymous Symbol]                       0x080110b0   Section        0  port.o(.text.prvTaskExitError)
+    prvTimerTask                             0x080110e5   Thumb Code   694  timers.o(.text.prvTimerTask)
+    [Anonymous Symbol]                       0x080110e4   Section        0  timers.o(.text.prvTimerTask)
+    prvUnlockQueue                           0x0801139d   Thumb Code   116  queue.o(.text.prvUnlockQueue)
+    [Anonymous Symbol]                       0x0801139c   Section        0  queue.o(.text.prvUnlockQueue)
+    [Anonymous Symbol]                       0x08011410   Section        0  heap_4.o(.text.pvPortMalloc)
+    [Anonymous Symbol]                       0x080115ac   Section        0  port.o(.text.pxPortInitialiseStack)
+    [Anonymous Symbol]                       0x080115d0   Section        0  user_lib.o(.text.ramp_init)
+    [Anonymous Symbol]                       0x080115ec   Section        0  referee_usart_task.o(.text.referee_usart_task)
+    [Anonymous Symbol]                       0x08011640   Section        0  remote_control.o(.text.remote_control_init)
+    sbus_to_rc                               0x08011655   Thumb Code   184  remote_control.o(.text.sbus_to_rc)
+    [Anonymous Symbol]                       0x08011654   Section        0  remote_control.o(.text.sbus_to_rc)
+    [Anonymous Symbol]                       0x0801170c   Section        0  pid.o(.text.speed_feedback_PID_clear)
+    [Anonymous Symbol]                       0x08011724   Section        0  pid.o(.text.speed_feedback_PID_init)
+    [Anonymous Symbol]                       0x08011740   Section        0  ui_interface.o(.text.ui_proc_1_frame)
+    [Anonymous Symbol]                       0x080117cc   Section        0  ui_interface.o(.text.ui_proc_2_frame)
+    [Anonymous Symbol]                       0x0801185c   Section        0  ui_interface.o(.text.ui_proc_5_frame)
+    [Anonymous Symbol]                       0x080118ec   Section        0  ui_interface.o(.text.ui_proc_7_frame)
+    [Anonymous Symbol]                       0x0801197c   Section        0  tasks.o(.text.ulTaskNotifyTake)
+    [Anonymous Symbol]                       0x080119e4   Section        0  list.o(.text.uxListRemove)
+    [Anonymous Symbol]                       0x08011a08   Section        0  freertos.o(.text.vApplicationGetIdleTaskMemory)
+    [Anonymous Symbol]                       0x08011a24   Section        0  freertos.o(.text.vApplicationGetTimerTaskMemory)
+    [Anonymous Symbol]                       0x08011a40   Section        0  list.o(.text.vListInitialise)
+    [Anonymous Symbol]                       0x08011a58   Section        0  list.o(.text.vListInitialiseItem)
+    [Anonymous Symbol]                       0x08011a60   Section        0  list.o(.text.vListInsert)
+    [Anonymous Symbol]                       0x08011a9c   Section        0  list.o(.text.vListInsertEnd)
+    vPortEnableVFP                           0x08011ab9   Thumb Code    14  port.o(.text.vPortEnableVFP)
+    [Anonymous Symbol]                       0x08011ab8   Section        0  port.o(.text.vPortEnableVFP)
+    [Anonymous Symbol]                       0x08011acc   Section        0  port.o(.text.vPortEnterCritical)
+    [Anonymous Symbol]                       0x08011b14   Section        0  port.o(.text.vPortExitCritical)
+    [Anonymous Symbol]                       0x08011b44   Section        0  heap_4.o(.text.vPortFree)
+    [Anonymous Symbol]                       0x08011c18   Section        0  port.o(.text.vPortSetupTimerInterrupt)
+    [Anonymous Symbol]                       0x08011c4c   Section        0  port.o(.text.vPortValidateInterruptPriority)
+    [Anonymous Symbol]                       0x08011cb0   Section        0  queue.o(.text.vQueueAddToRegistry)
+    [Anonymous Symbol]                       0x08011cd8   Section        0  queue.o(.text.vQueueWaitForMessageRestricted)
+    [Anonymous Symbol]                       0x08011d20   Section        0  tasks.o(.text.vTaskDelay)
+    [Anonymous Symbol]                       0x08011d70   Section        0  tasks.o(.text.vTaskInternalSetTimeOutState)
+    [Anonymous Symbol]                       0x08011d8c   Section        0  tasks.o(.text.vTaskMissedYield)
+    [Anonymous Symbol]                       0x08011d9c   Section        0  tasks.o(.text.vTaskNotifyGiveFromISR)
+    [Anonymous Symbol]                       0x08011e78   Section        0  tasks.o(.text.vTaskPlaceOnEventList)
+    [Anonymous Symbol]                       0x08011eb0   Section        0  tasks.o(.text.vTaskPlaceOnEventListRestricted)
+    [Anonymous Symbol]                       0x08011ef0   Section        0  tasks.o(.text.vTaskStartScheduler)
+    [Anonymous Symbol]                       0x08011f98   Section        0  tasks.o(.text.vTaskSuspendAll)
+    [Anonymous Symbol]                       0x08011fa8   Section        0  tasks.o(.text.vTaskSwitchContext)
+    [Anonymous Symbol]                       0x08012054   Section        0  port.o(.text.xPortStartScheduler)
+    [Anonymous Symbol]                       0x08012188   Section        0  queue.o(.text.xQueueGenericCreateStatic)
+    [Anonymous Symbol]                       0x08012264   Section        0  queue.o(.text.xQueueGenericSend)
+    [Anonymous Symbol]                       0x08012478   Section        0  queue.o(.text.xQueueReceive)
+    [Anonymous Symbol]                       0x08012620   Section        0  tasks.o(.text.xTaskCheckForTimeOut)
+    [Anonymous Symbol]                       0x080126c0   Section        0  tasks.o(.text.xTaskCreate)
+    [Anonymous Symbol]                       0x080127a4   Section        0  tasks.o(.text.xTaskCreateStatic)
+    [Anonymous Symbol]                       0x08012894   Section        0  tasks.o(.text.xTaskGetHandle)
+    [Anonymous Symbol]                       0x08012b44   Section        0  tasks.o(.text.xTaskGetSchedulerState)
+    [Anonymous Symbol]                       0x08012b6c   Section        0  tasks.o(.text.xTaskGetTickCount)
+    [Anonymous Symbol]                       0x08012b78   Section        0  tasks.o(.text.xTaskIncrementTick)
+    [Anonymous Symbol]                       0x08012cf8   Section        0  tasks.o(.text.xTaskPriorityDisinherit)
+    [Anonymous Symbol]                       0x08012dac   Section        0  tasks.o(.text.xTaskRemoveFromEventList)
+    [Anonymous Symbol]                       0x08012e3c   Section        0  tasks.o(.text.xTaskResumeAll)
+    [Anonymous Symbol]                       0x08012f74   Section        0  timers.o(.text.xTimerCreateTimerTask)
+    AHRS_fabs                                0x08012fe9   Thumb Code    26  ahrs.o(i.AHRS_fabs)
+    i.AHRS_fabs                              0x08012fe8   Section        0  ahrs.o(i.AHRS_fabs)
+    i.AHRS_init                              0x08013004   Section        0  ahrs.o(i.AHRS_init)
+    i.AHRS_update                            0x080132a0   Section        0  ahrs.o(i.AHRS_update)
+    i.__ARM_fpclassifyf                      0x080133da   Section        0  fpclassifyf.o(i.__ARM_fpclassifyf)
+    i.__hardfp_asinf                         0x08013400   Section        0  asinf.o(i.__hardfp_asinf)
+    i.__hardfp_atan2f                        0x0801352c   Section        0  atan2f.o(i.__hardfp_atan2f)
+    i.__hardfp_sqrt                          0x080137d8   Section        0  sqrt.o(i.__hardfp_sqrt)
+    i.__hardfp_sqrtf                         0x08013852   Section        0  sqrtf.o(i.__hardfp_sqrtf)
+    i.__mathlib_flt_infnan                   0x0801388c   Section        0  funder.o(i.__mathlib_flt_infnan)
+    i.__mathlib_flt_infnan2                  0x08013892   Section        0  funder.o(i.__mathlib_flt_infnan2)
+    i.__mathlib_flt_invalid                  0x08013898   Section        0  funder.o(i.__mathlib_flt_invalid)
+    i.__mathlib_flt_underflow                0x080138a8   Section        0  funder.o(i.__mathlib_flt_underflow)
+    accel_comple_filter                      0x080138b9   Thumb Code   454  ahrs.o(i.accel_comple_filter)
+    i.accel_comple_filter                    0x080138b8   Section        0  ahrs.o(i.accel_comple_filter)
+    accel_update_kp_ki                       0x08013a89   Thumb Code   370  ahrs.o(i.accel_update_kp_ki)
+    i.accel_update_kp_ki                     0x08013a88   Section        0  ahrs.o(i.accel_update_kp_ki)
+    angle_to_quat                            0x08013c15   Thumb Code   364  ahrs.o(i.angle_to_quat)
+    i.angle_to_quat                          0x08013c14   Section        0  ahrs.o(i.angle_to_quat)
+    i.get_angle                              0x08013d80   Section        0  ahrs.o(i.get_angle)
+    quat_normalization                       0x08013e69   Thumb Code   126  ahrs.o(i.quat_normalization)
+    i.quat_normalization                     0x08013e68   Section        0  ahrs.o(i.quat_normalization)
+    i.sqrtf                                  0x08013eec   Section        0  sqrtf.o(i.sqrtf)
+    update_w                                 0x08013f2b   Thumb Code   122  ahrs.o(i.update_w)
+    i.update_w                               0x08013f2a   Section        0  ahrs.o(i.update_w)
+    $v0                                      0x08013fa4   Number         0  d2f.o(x$fpl$d2f)
+    x$fpl$d2f                                0x08013fa4   Section       98  d2f.o(x$fpl$d2f)
+    $v0                                      0x08014008   Number         0  daddsub_clz.o(x$fpl$dadd)
+    x$fpl$dadd                               0x08014008   Section      336  daddsub_clz.o(x$fpl$dadd)
+    _dadd1                                   0x08014019   Thumb Code     0  daddsub_clz.o(x$fpl$dadd)
+    $v0                                      0x08014158   Number         0  dcmpi.o(x$fpl$dcmpinf)
+    x$fpl$dcmpinf                            0x08014158   Section       24  dcmpi.o(x$fpl$dcmpinf)
+    $v0                                      0x08014170   Number         0  ddiv.o(x$fpl$ddiv)
+    x$fpl$ddiv                               0x08014170   Section      692  ddiv.o(x$fpl$ddiv)
+    ddiv_entry                               0x08014177   Thumb Code     0  ddiv.o(x$fpl$ddiv)
+    $v0                                      0x08014424   Number         0  deqf.o(x$fpl$deqf)
+    x$fpl$deqf                               0x08014424   Section      120  deqf.o(x$fpl$deqf)
+    $v0                                      0x0801449c   Number         0  dgeqf.o(x$fpl$dgeqf)
+    x$fpl$dgeqf                              0x0801449c   Section      120  dgeqf.o(x$fpl$dgeqf)
+    $v0                                      0x08014514   Number         0  dleqf.o(x$fpl$dleqf)
+    x$fpl$dleqf                              0x08014514   Section      120  dleqf.o(x$fpl$dleqf)
+    $v0                                      0x0801458c   Number         0  dmul.o(x$fpl$dmul)
+    x$fpl$dmul                               0x0801458c   Section      340  dmul.o(x$fpl$dmul)
+    $v0                                      0x080146e0   Number         0  dnaninf.o(x$fpl$dnaninf)
+    x$fpl$dnaninf                            0x080146e0   Section      156  dnaninf.o(x$fpl$dnaninf)
+    $v0                                      0x0801477c   Number         0  dretinf.o(x$fpl$dretinf)
+    x$fpl$dretinf                            0x0801477c   Section       12  dretinf.o(x$fpl$dretinf)
+    $v0                                      0x08014788   Number         0  dsqrt_umaal.o(x$fpl$dsqrt)
+    x$fpl$dsqrt                              0x08014788   Section      408  dsqrt_umaal.o(x$fpl$dsqrt)
+    $v0                                      0x08014920   Number         0  daddsub_clz.o(x$fpl$dsub)
+    x$fpl$dsub                               0x08014920   Section      476  daddsub_clz.o(x$fpl$dsub)
+    _dsub1                                   0x08014931   Thumb Code     0  daddsub_clz.o(x$fpl$dsub)
+    $v0                                      0x08014afc   Number         0  f2d.o(x$fpl$f2d)
+    x$fpl$f2d                                0x08014afc   Section       86  f2d.o(x$fpl$f2d)
+    $v0                                      0x08014b52   Number         0  dcmp.o(x$fpl$fcmp)
+    x$fpl$fcmp                               0x08014b52   Section       84  dcmp.o(x$fpl$fcmp)
+    $v0                                      0x08014ba6   Number         0  fnaninf.o(x$fpl$fnaninf)
+    x$fpl$fnaninf                            0x08014ba6   Section      140  fnaninf.o(x$fpl$fnaninf)
+    $v0                                      0x08014c32   Number         0  fpinit.o(x$fpl$fpinit)
+    x$fpl$fpinit                             0x08014c32   Section       26  fpinit.o(x$fpl$fpinit)
+    $v0                                      0x08014c4c   Number         0  fretinf.o(x$fpl$fretinf)
+    x$fpl$fretinf                            0x08014c4c   Section       10  fretinf.o(x$fpl$fretinf)
+    x$fpl$usenofp                            0x08014c56   Section        0  usenofp.o(x$fpl$usenofp)
+    .constdata                               0x08014c58   Section       12  ahrs.o(.constdata)
+    uc_hextab                                0x08014c64   Data          20  _printf_hex_int.o(.constdata)
+    .constdata                               0x08014c64   Section       40  _printf_hex_int.o(.constdata)
+    lc_hextab                                0x08014c78   Data          20  _printf_hex_int.o(.constdata)
+    .L__const.ChassisInit.LQR_K_Init         0x08014c8c   Data         160  chassis_task.o(.rodata..L__const.ChassisInit.LQR_K_Init)
+    .L__const.ChassisInit.ss_A_Init          0x08014d2c   Data         400  chassis_task.o(.rodata..L__const.ChassisInit.ss_A_Init)
+    .L__const.ChassisInit.ss_B_Init          0x08014ebc   Data         160  chassis_task.o(.rodata..L__const.ChassisInit.ss_B_Init)
+    .L__const.MX_FREERTOS_Init.os_thread_def_ChassisCANTask 0x08014f5c   Data          28  freertos.o(.rodata..L__const.MX_FREERTOS_Init.os_thread_def_ChassisCANTask)
+    .L__const.MX_FREERTOS_Init.os_thread_def_ChassisTask 0x08014f78   Data          28  freertos.o(.rodata..L__const.MX_FREERTOS_Init.os_thread_def_ChassisTask)
+    Creep_pid_para                           0x080153ac   Data          12  chassis_task.o(.rodata.Creep_pid_para)
+    [Anonymous Symbol]                       0x080153ac   Section        0  chassis_task.o(.rodata.Creep_pid_para)
+    Predict_pid_para                         0x080153b8   Data          12  chassis_task.o(.rodata.Predict_pid_para)
+    [Anonymous Symbol]                       0x080153b8   Section        0  chassis_task.o(.rodata.Predict_pid_para)
+    atan2_coefs_f32                          0x080153c4   Data          40  fastmathfunctions.o(.rodata.atan2_coefs_f32)
+    [Anonymous Symbol]                       0x080153c4   Section        0  fastmathfunctions.o(.rodata.atan2_coefs_f32)
+    bmi088_accel_self_test.write_BMI088_ACCEL_self_test_Reg_Data_Error 0x080153ec   Data          18  bmi088driver.o(.rodata.bmi088_accel_self_test.write_BMI088_ACCEL_self_test_Reg_Data_Error)
+    [Anonymous Symbol]                       0x080153ec   Section        0  bmi088driver.o(.rodata.bmi088_accel_self_test.write_BMI088_ACCEL_self_test_Reg_Data_Error)
+    DMA_CalcBaseAndBitshift.flagBitshiftOffset 0x080153fe   Data           8  stm32f4xx_hal_dma.o(.rodata.cst8)
+    [Anonymous Symbol]                       0x080153fe   Section        0  stm32f4xx_hal_dma.o(.rodata.cst8)
+    imu_temp_PID                             0x08015408   Data          12  ins_task.o(.rodata.imu_temp_PID)
+    [Anonymous Symbol]                       0x08015408   Section        0  ins_task.o(.rodata.imu_temp_PID)
+    ist8310_write_reg_data_error             0x08015414   Data          12  ist8310driver.o(.rodata.ist8310_write_reg_data_error)
+    [Anonymous Symbol]                       0x08015414   Section        0  ist8310driver.o(.rodata.ist8310_write_reg_data_error)
+    [Anonymous Symbol]                       0x08015c24   Section        0  freertos.o(.rodata.str1.1)
+    write_BMI088_accel_reg_data_error        0x08015e7a   Data          18  bmi088driver.o(.rodata.write_BMI088_accel_reg_data_error)
+    [Anonymous Symbol]                       0x08015e7a   Section        0  bmi088driver.o(.rodata.write_BMI088_accel_reg_data_error)
+    write_BMI088_gyro_reg_data_error         0x08015e8c   Data          18  bmi088driver.o(.rodata.write_BMI088_gyro_reg_data_error)
+    [Anonymous Symbol]                       0x08015e8c   Section        0  bmi088driver.o(.rodata.write_BMI088_gyro_reg_data_error)
     local_hight                              0x20000000   Data           4  ahrs.o(.data)
     .data                                    0x20000000   Section       16  ahrs.o(.data)
     latitude                                 0x20000004   Data           4  ahrs.o(.data)
@@ -12412,133 +12412,133 @@ Image Symbol Table
     get_chassis_motor_measure_point          0x08010811   Thumb Code    18  can_receive.o(.text.get_chassis_motor_measure_point)
     get_gyro_data_point                      0x08010825   Thumb Code    12  ins_task.o(.text.get_gyro_data_point)
     get_remote_control_point                 0x08010831   Thumb Code    10  remote_control.o(.text.get_remote_control_point)
-    gimbal_task                              0x0801083d   Thumb Code   172  gimbal_task.o(.text.gimbal_task)
-    imu_pwm_set                              0x08010a51   Thumb Code    14  bsp_imu_pwm.o(.text.imu_pwm_set)
-    ist8310_GPIO_init                        0x08010a61   Thumb Code     2  ist8310driver_middleware.o(.text.ist8310_GPIO_init)
-    ist8310_IIC_read_single_reg              0x08010a65   Thumb Code    48  ist8310driver_middleware.o(.text.ist8310_IIC_read_single_reg)
-    ist8310_IIC_write_single_reg             0x08010a95   Thumb Code    48  ist8310driver_middleware.o(.text.ist8310_IIC_write_single_reg)
-    ist8310_RST_H                            0x08010ac5   Thumb Code    16  ist8310driver_middleware.o(.text.ist8310_RST_H)
-    ist8310_RST_L                            0x08010ad5   Thumb Code    16  ist8310driver_middleware.o(.text.ist8310_RST_L)
-    ist8310_com_init                         0x08010ae5   Thumb Code     2  ist8310driver_middleware.o(.text.ist8310_com_init)
-    ist8310_delay_ms                         0x08010ae9   Thumb Code     4  ist8310driver_middleware.o(.text.ist8310_delay_ms)
-    ist8310_init                             0x08010aed   Thumb Code   128  ist8310driver.o(.text.ist8310_init)
-    main                                     0x08010b6d   Thumb Code   162  main.o(.text.main)
-    osDelay                                  0x08010c11   Thumb Code    16  cmsis_os.o(.text.osDelay)
-    osKernelStart                            0x08010c21   Thumb Code    10  cmsis_os.o(.text.osKernelStart)
-    osThreadCreate                           0x08010c2d   Thumb Code    94  cmsis_os.o(.text.osThreadCreate)
-    pcTaskGetName                            0x08010c8d   Thumb Code    38  tasks.o(.text.pcTaskGetName)
-    pvPortMalloc                             0x08011409   Thumb Code   412  heap_4.o(.text.pvPortMalloc)
-    pxPortInitialiseStack                    0x080115a5   Thumb Code    36  port.o(.text.pxPortInitialiseStack)
-    ramp_init                                0x080115c9   Thumb Code    26  user_lib.o(.text.ramp_init)
-    referee_usart_task                       0x080115e5   Thumb Code    84  referee_usart_task.o(.text.referee_usart_task)
-    remote_control_init                      0x08011639   Thumb Code    18  remote_control.o(.text.remote_control_init)
-    speed_feedback_PID_clear                 0x08011705   Thumb Code    24  pid.o(.text.speed_feedback_PID_clear)
-    speed_feedback_PID_init                  0x0801171d   Thumb Code    26  pid.o(.text.speed_feedback_PID_init)
-    ui_proc_1_frame                          0x08011739   Thumb Code   140  ui_interface.o(.text.ui_proc_1_frame)
-    ui_proc_2_frame                          0x080117c5   Thumb Code   142  ui_interface.o(.text.ui_proc_2_frame)
-    ui_proc_5_frame                          0x08011855   Thumb Code   142  ui_interface.o(.text.ui_proc_5_frame)
-    ui_proc_7_frame                          0x080118e5   Thumb Code   142  ui_interface.o(.text.ui_proc_7_frame)
-    ulTaskNotifyTake                         0x08011975   Thumb Code   104  tasks.o(.text.ulTaskNotifyTake)
-    uxListRemove                             0x080119dd   Thumb Code    36  list.o(.text.uxListRemove)
-    vApplicationGetIdleTaskMemory            0x08011a01   Thumb Code    26  freertos.o(.text.vApplicationGetIdleTaskMemory)
-    vApplicationGetTimerTaskMemory           0x08011a1d   Thumb Code    28  freertos.o(.text.vApplicationGetTimerTaskMemory)
-    vListInitialise                          0x08011a39   Thumb Code    22  list.o(.text.vListInitialise)
-    vListInitialiseItem                      0x08011a51   Thumb Code     6  list.o(.text.vListInitialiseItem)
-    vListInsert                              0x08011a59   Thumb Code    58  list.o(.text.vListInsert)
-    vListInsertEnd                           0x08011a95   Thumb Code    28  list.o(.text.vListInsertEnd)
-    vPortEnterCritical                       0x08011ac5   Thumb Code    70  port.o(.text.vPortEnterCritical)
-    vPortExitCritical                        0x08011b0d   Thumb Code    46  port.o(.text.vPortExitCritical)
-    vPortFree                                0x08011b3d   Thumb Code   210  heap_4.o(.text.vPortFree)
-    vPortSetupTimerInterrupt                 0x08011c11   Thumb Code    52  port.o(.text.vPortSetupTimerInterrupt)
-    vPortValidateInterruptPriority           0x08011c45   Thumb Code    98  port.o(.text.vPortValidateInterruptPriority)
-    vQueueAddToRegistry                      0x08011ca9   Thumb Code    40  queue.o(.text.vQueueAddToRegistry)
-    vQueueWaitForMessageRestricted           0x08011cd1   Thumb Code    70  queue.o(.text.vQueueWaitForMessageRestricted)
-    vTaskDelay                               0x08011d19   Thumb Code    80  tasks.o(.text.vTaskDelay)
-    vTaskInternalSetTimeOutState             0x08011d69   Thumb Code    26  tasks.o(.text.vTaskInternalSetTimeOutState)
-    vTaskMissedYield                         0x08011d85   Thumb Code    14  tasks.o(.text.vTaskMissedYield)
-    vTaskNotifyGiveFromISR                   0x08011d95   Thumb Code   220  tasks.o(.text.vTaskNotifyGiveFromISR)
-    vTaskPlaceOnEventList                    0x08011e71   Thumb Code    54  tasks.o(.text.vTaskPlaceOnEventList)
-    vTaskPlaceOnEventListRestricted          0x08011ea9   Thumb Code    62  tasks.o(.text.vTaskPlaceOnEventListRestricted)
-    vTaskStartScheduler                      0x08011ee9   Thumb Code   160  tasks.o(.text.vTaskStartScheduler)
-    vTaskSuspendAll                          0x08011f91   Thumb Code    16  tasks.o(.text.vTaskSuspendAll)
-    vTaskSwitchContext                       0x08011fa1   Thumb Code   170  tasks.o(.text.vTaskSwitchContext)
-    xPortStartScheduler                      0x0801204d   Thumb Code   306  port.o(.text.xPortStartScheduler)
-    xQueueGenericCreateStatic                0x08012181   Thumb Code   218  queue.o(.text.xQueueGenericCreateStatic)
-    xQueueGenericSend                        0x0801225d   Thumb Code   530  queue.o(.text.xQueueGenericSend)
-    xQueueReceive                            0x08012471   Thumb Code   424  queue.o(.text.xQueueReceive)
-    xTaskCheckForTimeOut                     0x08012619   Thumb Code   160  tasks.o(.text.xTaskCheckForTimeOut)
-    xTaskCreate                              0x080126b9   Thumb Code   226  tasks.o(.text.xTaskCreate)
-    xTaskCreateStatic                        0x0801279d   Thumb Code   238  tasks.o(.text.xTaskCreateStatic)
-    xTaskGetHandle                           0x0801288d   Thumb Code   688  tasks.o(.text.xTaskGetHandle)
-    xTaskGetSchedulerState                   0x08012b3d   Thumb Code    38  tasks.o(.text.xTaskGetSchedulerState)
-    xTaskGetTickCount                        0x08012b65   Thumb Code    12  tasks.o(.text.xTaskGetTickCount)
-    xTaskIncrementTick                       0x08012b71   Thumb Code   384  tasks.o(.text.xTaskIncrementTick)
-    xTaskPriorityDisinherit                  0x08012cf1   Thumb Code   178  tasks.o(.text.xTaskPriorityDisinherit)
-    xTaskRemoveFromEventList                 0x08012da5   Thumb Code   144  tasks.o(.text.xTaskRemoveFromEventList)
-    xTaskResumeAll                           0x08012e35   Thumb Code   312  tasks.o(.text.xTaskResumeAll)
-    xTimerCreateTimerTask                    0x08012f6d   Thumb Code   108  timers.o(.text.xTimerCreateTimerTask)
-    AHRS_init                                0x08012ffd   Thumb Code   626  ahrs.o(i.AHRS_init)
-    AHRS_update                              0x08013299   Thumb Code   314  ahrs.o(i.AHRS_update)
-    __ARM_fpclassifyf                        0x080133d3   Thumb Code    38  fpclassifyf.o(i.__ARM_fpclassifyf)
-    __hardfp_asinf                           0x080133f9   Thumb Code   258  asinf.o(i.__hardfp_asinf)
-    __hardfp_atan2f                          0x08013525   Thumb Code   594  atan2f.o(i.__hardfp_atan2f)
-    __hardfp_sqrt                            0x080137d1   Thumb Code   122  sqrt.o(i.__hardfp_sqrt)
-    __hardfp_sqrtf                           0x0801384b   Thumb Code    58  sqrtf.o(i.__hardfp_sqrtf)
-    __mathlib_flt_infnan                     0x08013885   Thumb Code     6  funder.o(i.__mathlib_flt_infnan)
-    __mathlib_flt_infnan2                    0x0801388b   Thumb Code     6  funder.o(i.__mathlib_flt_infnan2)
-    __mathlib_flt_invalid                    0x08013891   Thumb Code    10  funder.o(i.__mathlib_flt_invalid)
-    __mathlib_flt_underflow                  0x080138a1   Thumb Code    10  funder.o(i.__mathlib_flt_underflow)
-    get_angle                                0x08013d79   Thumb Code   232  ahrs.o(i.get_angle)
-    sqrtf                                    0x08013ee5   Thumb Code    62  sqrtf.o(i.sqrtf)
-    __aeabi_d2f                              0x08013f9d   Thumb Code     0  d2f.o(x$fpl$d2f)
-    _d2f                                     0x08013f9d   Thumb Code    98  d2f.o(x$fpl$d2f)
-    __aeabi_dadd                             0x08014001   Thumb Code     0  daddsub_clz.o(x$fpl$dadd)
-    _dadd                                    0x08014001   Thumb Code   332  daddsub_clz.o(x$fpl$dadd)
-    __fpl_dcmp_Inf                           0x08014151   Thumb Code    24  dcmpi.o(x$fpl$dcmpinf)
-    __aeabi_ddiv                             0x08014169   Thumb Code     0  ddiv.o(x$fpl$ddiv)
-    _ddiv                                    0x08014169   Thumb Code   556  ddiv.o(x$fpl$ddiv)
-    __aeabi_cdcmpeq                          0x0801441d   Thumb Code     0  deqf.o(x$fpl$deqf)
-    _dcmpeq                                  0x0801441d   Thumb Code   120  deqf.o(x$fpl$deqf)
-    __aeabi_cdcmpge                          0x08014495   Thumb Code     0  dgeqf.o(x$fpl$dgeqf)
-    _dcmpge                                  0x08014495   Thumb Code   120  dgeqf.o(x$fpl$dgeqf)
-    __aeabi_cdcmple                          0x0801450d   Thumb Code     0  dleqf.o(x$fpl$dleqf)
-    _dcmple                                  0x0801450d   Thumb Code   120  dleqf.o(x$fpl$dleqf)
-    __fpl_dcmple_InfNaN                      0x0801456f   Thumb Code     0  dleqf.o(x$fpl$dleqf)
-    __aeabi_dmul                             0x08014585   Thumb Code     0  dmul.o(x$fpl$dmul)
-    _dmul                                    0x08014585   Thumb Code   332  dmul.o(x$fpl$dmul)
-    __fpl_dnaninf                            0x080146d9   Thumb Code   156  dnaninf.o(x$fpl$dnaninf)
-    __fpl_dretinf                            0x08014775   Thumb Code    12  dretinf.o(x$fpl$dretinf)
-    _dsqrt                                   0x08014781   Thumb Code   404  dsqrt_umaal.o(x$fpl$dsqrt)
-    __aeabi_dsub                             0x08014919   Thumb Code     0  daddsub_clz.o(x$fpl$dsub)
-    _dsub                                    0x08014919   Thumb Code   472  daddsub_clz.o(x$fpl$dsub)
-    __aeabi_f2d                              0x08014af5   Thumb Code     0  f2d.o(x$fpl$f2d)
-    _f2d                                     0x08014af5   Thumb Code    86  f2d.o(x$fpl$f2d)
-    __aeabi_dcmpeq                           0x08014b4b   Thumb Code     0  dcmp.o(x$fpl$fcmp)
-    _deq                                     0x08014b4b   Thumb Code    14  dcmp.o(x$fpl$fcmp)
-    _dneq                                    0x08014b59   Thumb Code    14  dcmp.o(x$fpl$fcmp)
-    __aeabi_dcmpgt                           0x08014b67   Thumb Code     0  dcmp.o(x$fpl$fcmp)
-    _dgr                                     0x08014b67   Thumb Code    14  dcmp.o(x$fpl$fcmp)
-    __aeabi_dcmpge                           0x08014b75   Thumb Code     0  dcmp.o(x$fpl$fcmp)
-    _dgeq                                    0x08014b75   Thumb Code    14  dcmp.o(x$fpl$fcmp)
-    __aeabi_dcmple                           0x08014b83   Thumb Code     0  dcmp.o(x$fpl$fcmp)
-    _dleq                                    0x08014b83   Thumb Code    14  dcmp.o(x$fpl$fcmp)
-    __aeabi_dcmplt                           0x08014b91   Thumb Code     0  dcmp.o(x$fpl$fcmp)
-    _dls                                     0x08014b91   Thumb Code    14  dcmp.o(x$fpl$fcmp)
-    __fpl_fnaninf                            0x08014b9f   Thumb Code   140  fnaninf.o(x$fpl$fnaninf)
-    _fp_init                                 0x08014c2b   Thumb Code    26  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x08014c43   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x08014c43   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fpl_fretinf                            0x08014c45   Thumb Code    10  fretinf.o(x$fpl$fretinf)
-    __I$use$fp                               0x08014c4e   Number         0  usenofp.o(x$fpl$usenofp)
-    AHBPrescTable                            0x08014f8c   Data          16  system_stm32f4xx.o(.rodata.AHBPrescTable)
-    APBPrescTable                            0x08014f9c   Data           8  system_stm32f4xx.o(.rodata.APBPrescTable)
-    CRC08_Table                              0x08014fa4   Data         256  crcs.o(.rodata.CRC08_Table)
-    CRC16_Table                              0x080150a4   Data         512  crcs.o(.rodata.CRC16_Table)
-    CRC8_TAB                                 0x080152a4   Data         256  ui_interface.o(.rodata.CRC8_TAB)
-    sinTable_f32                             0x08015418   Data        2052  commontables.o(.rodata.sinTable_f32)
-    wCRC_Table                               0x08015c72   Data         512  ui_interface.o(.rodata.wCRC_Table)
-    Region$$Table$$Base                      0x08015e98   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08015eb8   Number         0  anon$$obj.o(Region$$Table)
+    gimbal_task                              0x0801083d   Thumb Code   178  gimbal_task.o(.text.gimbal_task)
+    imu_pwm_set                              0x08010a59   Thumb Code    14  bsp_imu_pwm.o(.text.imu_pwm_set)
+    ist8310_GPIO_init                        0x08010a69   Thumb Code     2  ist8310driver_middleware.o(.text.ist8310_GPIO_init)
+    ist8310_IIC_read_single_reg              0x08010a6d   Thumb Code    48  ist8310driver_middleware.o(.text.ist8310_IIC_read_single_reg)
+    ist8310_IIC_write_single_reg             0x08010a9d   Thumb Code    48  ist8310driver_middleware.o(.text.ist8310_IIC_write_single_reg)
+    ist8310_RST_H                            0x08010acd   Thumb Code    16  ist8310driver_middleware.o(.text.ist8310_RST_H)
+    ist8310_RST_L                            0x08010add   Thumb Code    16  ist8310driver_middleware.o(.text.ist8310_RST_L)
+    ist8310_com_init                         0x08010aed   Thumb Code     2  ist8310driver_middleware.o(.text.ist8310_com_init)
+    ist8310_delay_ms                         0x08010af1   Thumb Code     4  ist8310driver_middleware.o(.text.ist8310_delay_ms)
+    ist8310_init                             0x08010af5   Thumb Code   128  ist8310driver.o(.text.ist8310_init)
+    main                                     0x08010b75   Thumb Code   162  main.o(.text.main)
+    osDelay                                  0x08010c19   Thumb Code    16  cmsis_os.o(.text.osDelay)
+    osKernelStart                            0x08010c29   Thumb Code    10  cmsis_os.o(.text.osKernelStart)
+    osThreadCreate                           0x08010c35   Thumb Code    94  cmsis_os.o(.text.osThreadCreate)
+    pcTaskGetName                            0x08010c95   Thumb Code    38  tasks.o(.text.pcTaskGetName)
+    pvPortMalloc                             0x08011411   Thumb Code   412  heap_4.o(.text.pvPortMalloc)
+    pxPortInitialiseStack                    0x080115ad   Thumb Code    36  port.o(.text.pxPortInitialiseStack)
+    ramp_init                                0x080115d1   Thumb Code    26  user_lib.o(.text.ramp_init)
+    referee_usart_task                       0x080115ed   Thumb Code    84  referee_usart_task.o(.text.referee_usart_task)
+    remote_control_init                      0x08011641   Thumb Code    18  remote_control.o(.text.remote_control_init)
+    speed_feedback_PID_clear                 0x0801170d   Thumb Code    24  pid.o(.text.speed_feedback_PID_clear)
+    speed_feedback_PID_init                  0x08011725   Thumb Code    26  pid.o(.text.speed_feedback_PID_init)
+    ui_proc_1_frame                          0x08011741   Thumb Code   140  ui_interface.o(.text.ui_proc_1_frame)
+    ui_proc_2_frame                          0x080117cd   Thumb Code   142  ui_interface.o(.text.ui_proc_2_frame)
+    ui_proc_5_frame                          0x0801185d   Thumb Code   142  ui_interface.o(.text.ui_proc_5_frame)
+    ui_proc_7_frame                          0x080118ed   Thumb Code   142  ui_interface.o(.text.ui_proc_7_frame)
+    ulTaskNotifyTake                         0x0801197d   Thumb Code   104  tasks.o(.text.ulTaskNotifyTake)
+    uxListRemove                             0x080119e5   Thumb Code    36  list.o(.text.uxListRemove)
+    vApplicationGetIdleTaskMemory            0x08011a09   Thumb Code    26  freertos.o(.text.vApplicationGetIdleTaskMemory)
+    vApplicationGetTimerTaskMemory           0x08011a25   Thumb Code    28  freertos.o(.text.vApplicationGetTimerTaskMemory)
+    vListInitialise                          0x08011a41   Thumb Code    22  list.o(.text.vListInitialise)
+    vListInitialiseItem                      0x08011a59   Thumb Code     6  list.o(.text.vListInitialiseItem)
+    vListInsert                              0x08011a61   Thumb Code    58  list.o(.text.vListInsert)
+    vListInsertEnd                           0x08011a9d   Thumb Code    28  list.o(.text.vListInsertEnd)
+    vPortEnterCritical                       0x08011acd   Thumb Code    70  port.o(.text.vPortEnterCritical)
+    vPortExitCritical                        0x08011b15   Thumb Code    46  port.o(.text.vPortExitCritical)
+    vPortFree                                0x08011b45   Thumb Code   210  heap_4.o(.text.vPortFree)
+    vPortSetupTimerInterrupt                 0x08011c19   Thumb Code    52  port.o(.text.vPortSetupTimerInterrupt)
+    vPortValidateInterruptPriority           0x08011c4d   Thumb Code    98  port.o(.text.vPortValidateInterruptPriority)
+    vQueueAddToRegistry                      0x08011cb1   Thumb Code    40  queue.o(.text.vQueueAddToRegistry)
+    vQueueWaitForMessageRestricted           0x08011cd9   Thumb Code    70  queue.o(.text.vQueueWaitForMessageRestricted)
+    vTaskDelay                               0x08011d21   Thumb Code    80  tasks.o(.text.vTaskDelay)
+    vTaskInternalSetTimeOutState             0x08011d71   Thumb Code    26  tasks.o(.text.vTaskInternalSetTimeOutState)
+    vTaskMissedYield                         0x08011d8d   Thumb Code    14  tasks.o(.text.vTaskMissedYield)
+    vTaskNotifyGiveFromISR                   0x08011d9d   Thumb Code   220  tasks.o(.text.vTaskNotifyGiveFromISR)
+    vTaskPlaceOnEventList                    0x08011e79   Thumb Code    54  tasks.o(.text.vTaskPlaceOnEventList)
+    vTaskPlaceOnEventListRestricted          0x08011eb1   Thumb Code    62  tasks.o(.text.vTaskPlaceOnEventListRestricted)
+    vTaskStartScheduler                      0x08011ef1   Thumb Code   160  tasks.o(.text.vTaskStartScheduler)
+    vTaskSuspendAll                          0x08011f99   Thumb Code    16  tasks.o(.text.vTaskSuspendAll)
+    vTaskSwitchContext                       0x08011fa9   Thumb Code   170  tasks.o(.text.vTaskSwitchContext)
+    xPortStartScheduler                      0x08012055   Thumb Code   306  port.o(.text.xPortStartScheduler)
+    xQueueGenericCreateStatic                0x08012189   Thumb Code   218  queue.o(.text.xQueueGenericCreateStatic)
+    xQueueGenericSend                        0x08012265   Thumb Code   530  queue.o(.text.xQueueGenericSend)
+    xQueueReceive                            0x08012479   Thumb Code   424  queue.o(.text.xQueueReceive)
+    xTaskCheckForTimeOut                     0x08012621   Thumb Code   160  tasks.o(.text.xTaskCheckForTimeOut)
+    xTaskCreate                              0x080126c1   Thumb Code   226  tasks.o(.text.xTaskCreate)
+    xTaskCreateStatic                        0x080127a5   Thumb Code   238  tasks.o(.text.xTaskCreateStatic)
+    xTaskGetHandle                           0x08012895   Thumb Code   688  tasks.o(.text.xTaskGetHandle)
+    xTaskGetSchedulerState                   0x08012b45   Thumb Code    38  tasks.o(.text.xTaskGetSchedulerState)
+    xTaskGetTickCount                        0x08012b6d   Thumb Code    12  tasks.o(.text.xTaskGetTickCount)
+    xTaskIncrementTick                       0x08012b79   Thumb Code   384  tasks.o(.text.xTaskIncrementTick)
+    xTaskPriorityDisinherit                  0x08012cf9   Thumb Code   178  tasks.o(.text.xTaskPriorityDisinherit)
+    xTaskRemoveFromEventList                 0x08012dad   Thumb Code   144  tasks.o(.text.xTaskRemoveFromEventList)
+    xTaskResumeAll                           0x08012e3d   Thumb Code   312  tasks.o(.text.xTaskResumeAll)
+    xTimerCreateTimerTask                    0x08012f75   Thumb Code   108  timers.o(.text.xTimerCreateTimerTask)
+    AHRS_init                                0x08013005   Thumb Code   626  ahrs.o(i.AHRS_init)
+    AHRS_update                              0x080132a1   Thumb Code   314  ahrs.o(i.AHRS_update)
+    __ARM_fpclassifyf                        0x080133db   Thumb Code    38  fpclassifyf.o(i.__ARM_fpclassifyf)
+    __hardfp_asinf                           0x08013401   Thumb Code   258  asinf.o(i.__hardfp_asinf)
+    __hardfp_atan2f                          0x0801352d   Thumb Code   594  atan2f.o(i.__hardfp_atan2f)
+    __hardfp_sqrt                            0x080137d9   Thumb Code   122  sqrt.o(i.__hardfp_sqrt)
+    __hardfp_sqrtf                           0x08013853   Thumb Code    58  sqrtf.o(i.__hardfp_sqrtf)
+    __mathlib_flt_infnan                     0x0801388d   Thumb Code     6  funder.o(i.__mathlib_flt_infnan)
+    __mathlib_flt_infnan2                    0x08013893   Thumb Code     6  funder.o(i.__mathlib_flt_infnan2)
+    __mathlib_flt_invalid                    0x08013899   Thumb Code    10  funder.o(i.__mathlib_flt_invalid)
+    __mathlib_flt_underflow                  0x080138a9   Thumb Code    10  funder.o(i.__mathlib_flt_underflow)
+    get_angle                                0x08013d81   Thumb Code   232  ahrs.o(i.get_angle)
+    sqrtf                                    0x08013eed   Thumb Code    62  sqrtf.o(i.sqrtf)
+    __aeabi_d2f                              0x08013fa5   Thumb Code     0  d2f.o(x$fpl$d2f)
+    _d2f                                     0x08013fa5   Thumb Code    98  d2f.o(x$fpl$d2f)
+    __aeabi_dadd                             0x08014009   Thumb Code     0  daddsub_clz.o(x$fpl$dadd)
+    _dadd                                    0x08014009   Thumb Code   332  daddsub_clz.o(x$fpl$dadd)
+    __fpl_dcmp_Inf                           0x08014159   Thumb Code    24  dcmpi.o(x$fpl$dcmpinf)
+    __aeabi_ddiv                             0x08014171   Thumb Code     0  ddiv.o(x$fpl$ddiv)
+    _ddiv                                    0x08014171   Thumb Code   556  ddiv.o(x$fpl$ddiv)
+    __aeabi_cdcmpeq                          0x08014425   Thumb Code     0  deqf.o(x$fpl$deqf)
+    _dcmpeq                                  0x08014425   Thumb Code   120  deqf.o(x$fpl$deqf)
+    __aeabi_cdcmpge                          0x0801449d   Thumb Code     0  dgeqf.o(x$fpl$dgeqf)
+    _dcmpge                                  0x0801449d   Thumb Code   120  dgeqf.o(x$fpl$dgeqf)
+    __aeabi_cdcmple                          0x08014515   Thumb Code     0  dleqf.o(x$fpl$dleqf)
+    _dcmple                                  0x08014515   Thumb Code   120  dleqf.o(x$fpl$dleqf)
+    __fpl_dcmple_InfNaN                      0x08014577   Thumb Code     0  dleqf.o(x$fpl$dleqf)
+    __aeabi_dmul                             0x0801458d   Thumb Code     0  dmul.o(x$fpl$dmul)
+    _dmul                                    0x0801458d   Thumb Code   332  dmul.o(x$fpl$dmul)
+    __fpl_dnaninf                            0x080146e1   Thumb Code   156  dnaninf.o(x$fpl$dnaninf)
+    __fpl_dretinf                            0x0801477d   Thumb Code    12  dretinf.o(x$fpl$dretinf)
+    _dsqrt                                   0x08014789   Thumb Code   404  dsqrt_umaal.o(x$fpl$dsqrt)
+    __aeabi_dsub                             0x08014921   Thumb Code     0  daddsub_clz.o(x$fpl$dsub)
+    _dsub                                    0x08014921   Thumb Code   472  daddsub_clz.o(x$fpl$dsub)
+    __aeabi_f2d                              0x08014afd   Thumb Code     0  f2d.o(x$fpl$f2d)
+    _f2d                                     0x08014afd   Thumb Code    86  f2d.o(x$fpl$f2d)
+    __aeabi_dcmpeq                           0x08014b53   Thumb Code     0  dcmp.o(x$fpl$fcmp)
+    _deq                                     0x08014b53   Thumb Code    14  dcmp.o(x$fpl$fcmp)
+    _dneq                                    0x08014b61   Thumb Code    14  dcmp.o(x$fpl$fcmp)
+    __aeabi_dcmpgt                           0x08014b6f   Thumb Code     0  dcmp.o(x$fpl$fcmp)
+    _dgr                                     0x08014b6f   Thumb Code    14  dcmp.o(x$fpl$fcmp)
+    __aeabi_dcmpge                           0x08014b7d   Thumb Code     0  dcmp.o(x$fpl$fcmp)
+    _dgeq                                    0x08014b7d   Thumb Code    14  dcmp.o(x$fpl$fcmp)
+    __aeabi_dcmple                           0x08014b8b   Thumb Code     0  dcmp.o(x$fpl$fcmp)
+    _dleq                                    0x08014b8b   Thumb Code    14  dcmp.o(x$fpl$fcmp)
+    __aeabi_dcmplt                           0x08014b99   Thumb Code     0  dcmp.o(x$fpl$fcmp)
+    _dls                                     0x08014b99   Thumb Code    14  dcmp.o(x$fpl$fcmp)
+    __fpl_fnaninf                            0x08014ba7   Thumb Code   140  fnaninf.o(x$fpl$fnaninf)
+    _fp_init                                 0x08014c33   Thumb Code    26  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x08014c4b   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x08014c4b   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fpl_fretinf                            0x08014c4d   Thumb Code    10  fretinf.o(x$fpl$fretinf)
+    __I$use$fp                               0x08014c56   Number         0  usenofp.o(x$fpl$usenofp)
+    AHBPrescTable                            0x08014f94   Data          16  system_stm32f4xx.o(.rodata.AHBPrescTable)
+    APBPrescTable                            0x08014fa4   Data           8  system_stm32f4xx.o(.rodata.APBPrescTable)
+    CRC08_Table                              0x08014fac   Data         256  crcs.o(.rodata.CRC08_Table)
+    CRC16_Table                              0x080150ac   Data         512  crcs.o(.rodata.CRC16_Table)
+    CRC8_TAB                                 0x080152ac   Data         256  ui_interface.o(.rodata.CRC8_TAB)
+    sinTable_f32                             0x08015420   Data        2052  commontables.o(.rodata.sinTable_f32)
+    wCRC_Table                               0x08015c7a   Data         512  ui_interface.o(.rodata.wCRC_Table)
+    Region$$Table$$Base                      0x08015ea0   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08015ec0   Number         0  anon$$obj.o(Region$$Table)
     BMI088_ACCEL_SEN                         0x20000010   Data           4  bmi088driver.o(.data.BMI088_ACCEL_SEN)
     BMI088_GYRO_SEN                          0x20000014   Data           4  bmi088driver.o(.data.BMI088_GYRO_SEN)
     Data_Enable                              0x20000018   Data           8  dm_motor.o(.data.Data_Enable)
@@ -12832,9 +12832,9 @@ Memory Map of the image
 
   Image Entry point : 0x08000189
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00016010, Max: 0x00100000, ABSOLUTE, COMPRESSED[0x00015f60])
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00016018, Max: 0x00100000, ABSOLUTE, COMPRESSED[0x00015f68])
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00015eb8, Max: 0x00100000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00015ec0, Max: 0x00100000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -13364,197 +13364,198 @@ Memory Map of the image
     0x08010824   0x08010824   0x0000000c   Code   RO          643    .text.get_gyro_data_point  ins_task.o
     0x08010830   0x08010830   0x0000000a   Code   RO          555    .text.get_remote_control_point  remote_control.o
     0x0801083a   0x0801083a   0x00000002   PAD
-    0x0801083c   0x0801083c   0x000000ac   Code   RO          812    .text.gimbal_task   gimbal_task.o
-    0x080108e8   0x080108e8   0x00000168   Code   RO          651    .text.imu_cmd_spi_dma  ins_task.o
-    0x08010a50   0x08010a50   0x0000000e   Code   RO          947    .text.imu_pwm_set   bsp_imu_pwm.o
-    0x08010a5e   0x08010a5e   0x00000002   PAD
-    0x08010a60   0x08010a60   0x00000002   Code   RO         1307    .text.ist8310_GPIO_init  ist8310driver_middleware.o
-    0x08010a62   0x08010a62   0x00000002   PAD
-    0x08010a64   0x08010a64   0x00000030   Code   RO         1311    .text.ist8310_IIC_read_single_reg  ist8310driver_middleware.o
-    0x08010a94   0x08010a94   0x00000030   Code   RO         1313    .text.ist8310_IIC_write_single_reg  ist8310driver_middleware.o
-    0x08010ac4   0x08010ac4   0x00000010   Code   RO         1323    .text.ist8310_RST_H  ist8310driver_middleware.o
-    0x08010ad4   0x08010ad4   0x00000010   Code   RO         1325    .text.ist8310_RST_L  ist8310driver_middleware.o
-    0x08010ae4   0x08010ae4   0x00000002   Code   RO         1309    .text.ist8310_com_init  ist8310driver_middleware.o
-    0x08010ae6   0x08010ae6   0x00000002   PAD
-    0x08010ae8   0x08010ae8   0x00000004   Code   RO         1319    .text.ist8310_delay_ms  ist8310driver_middleware.o
-    0x08010aec   0x08010aec   0x00000080   Code   RO         1292    .text.ist8310_init  ist8310driver.o
-    0x08010b6c   0x08010b6c   0x000000a2   Code   RO           11    .text.main          main.o
-    0x08010c0e   0x08010c0e   0x00000002   PAD
-    0x08010c10   0x08010c10   0x00000010   Code   RO         3141    .text.osDelay       cmsis_os.o
-    0x08010c20   0x08010c20   0x0000000a   Code   RO         3123    .text.osKernelStart  cmsis_os.o
-    0x08010c2a   0x08010c2a   0x00000002   PAD
-    0x08010c2c   0x08010c2c   0x0000005e   Code   RO         3129    .text.osThreadCreate  cmsis_os.o
-    0x08010c8a   0x08010c8a   0x00000002   PAD
-    0x08010c8c   0x08010c8c   0x00000026   Code   RO         2968    .text.pcTaskGetName  tasks.o
-    0x08010cb2   0x08010cb2   0x00000002   PAD
-    0x08010cb4   0x08010cb4   0x000000ae   Code   RO         2932    .text.prvAddCurrentTaskToDelayedList  tasks.o
-    0x08010d62   0x08010d62   0x00000002   PAD
-    0x08010d64   0x08010d64   0x0000011c   Code   RO         2922    .text.prvAddNewTaskToReadyList  tasks.o
-    0x08010e80   0x08010e80   0x0000007c   Code   RO         3068    .text.prvCheckForValidListAndQueue  timers.o
-    0x08010efc   0x08010efc   0x00000096   Code   RO         2956    .text.prvIdleTask   tasks.o
-    0x08010f92   0x08010f92   0x00000002   PAD
-    0x08010f94   0x08010f94   0x00000028   Code   RO         3282    .text.prvPortStartFirstTask  port.o
-    0x08010fbc   0x08010fbc   0x000000ea   Code   RO         3104    .text.prvSampleTimeNow  timers.o
-    0x080110a6   0x080110a6   0x00000002   PAD
-    0x080110a8   0x080110a8   0x00000032   Code   RO         3272    .text.prvTaskExitError  port.o
-    0x080110da   0x080110da   0x00000002   PAD
-    0x080110dc   0x080110dc   0x000002b6   Code   RO         3070    .text.prvTimerTask  timers.o
-    0x08011392   0x08011392   0x00000002   PAD
-    0x08011394   0x08011394   0x00000074   Code   RO         2819    .text.prvUnlockQueue  queue.o
-    0x08011408   0x08011408   0x0000019c   Code   RO         3242    .text.pvPortMalloc  heap_4.o
-    0x080115a4   0x080115a4   0x00000024   Code   RO         3270    .text.pxPortInitialiseStack  port.o
-    0x080115c8   0x080115c8   0x0000001a   Code   RO         1337    .text.ramp_init     user_lib.o
-    0x080115e2   0x080115e2   0x00000002   PAD
-    0x080115e4   0x080115e4   0x00000054   Code   RO          769    .text.referee_usart_task  referee_usart_task.o
-    0x08011638   0x08011638   0x00000012   Code   RO          553    .text.remote_control_init  remote_control.o
-    0x0801164a   0x0801164a   0x00000002   PAD
-    0x0801164c   0x0801164c   0x000000b8   Code   RO          565    .text.sbus_to_rc    remote_control.o
-    0x08011704   0x08011704   0x00000018   Code   RO         1063    .text.speed_feedback_PID_clear  pid.o
-    0x0801171c   0x0801171c   0x0000001a   Code   RO         1059    .text.speed_feedback_PID_init  pid.o
-    0x08011736   0x08011736   0x00000002   PAD
-    0x08011738   0x08011738   0x0000008c   Code   RO         3449    .text.ui_proc_1_frame  ui_interface.o
-    0x080117c4   0x080117c4   0x0000008e   Code   RO         3451    .text.ui_proc_2_frame  ui_interface.o
-    0x08011852   0x08011852   0x00000002   PAD
-    0x08011854   0x08011854   0x0000008e   Code   RO         3453    .text.ui_proc_5_frame  ui_interface.o
-    0x080118e2   0x080118e2   0x00000002   PAD
-    0x080118e4   0x080118e4   0x0000008e   Code   RO         3455    .text.ui_proc_7_frame  ui_interface.o
-    0x08011972   0x08011972   0x00000002   PAD
-    0x08011974   0x08011974   0x00000068   Code   RO         3022    .text.ulTaskNotifyTake  tasks.o
-    0x080119dc   0x080119dc   0x00000024   Code   RO         2793    .text.uxListRemove  list.o
-    0x08011a00   0x08011a00   0x0000001a   Code   RO           42    .text.vApplicationGetIdleTaskMemory  freertos.o
-    0x08011a1a   0x08011a1a   0x00000002   PAD
-    0x08011a1c   0x08011a1c   0x0000001c   Code   RO           44    .text.vApplicationGetTimerTaskMemory  freertos.o
-    0x08011a38   0x08011a38   0x00000016   Code   RO         2785    .text.vListInitialise  list.o
-    0x08011a4e   0x08011a4e   0x00000002   PAD
-    0x08011a50   0x08011a50   0x00000006   Code   RO         2787    .text.vListInitialiseItem  list.o
+    0x0801083c   0x0801083c   0x000000b2   Code   RO          812    .text.gimbal_task   gimbal_task.o
+    0x080108ee   0x080108ee   0x00000002   PAD
+    0x080108f0   0x080108f0   0x00000168   Code   RO          651    .text.imu_cmd_spi_dma  ins_task.o
+    0x08010a58   0x08010a58   0x0000000e   Code   RO          947    .text.imu_pwm_set   bsp_imu_pwm.o
+    0x08010a66   0x08010a66   0x00000002   PAD
+    0x08010a68   0x08010a68   0x00000002   Code   RO         1307    .text.ist8310_GPIO_init  ist8310driver_middleware.o
+    0x08010a6a   0x08010a6a   0x00000002   PAD
+    0x08010a6c   0x08010a6c   0x00000030   Code   RO         1311    .text.ist8310_IIC_read_single_reg  ist8310driver_middleware.o
+    0x08010a9c   0x08010a9c   0x00000030   Code   RO         1313    .text.ist8310_IIC_write_single_reg  ist8310driver_middleware.o
+    0x08010acc   0x08010acc   0x00000010   Code   RO         1323    .text.ist8310_RST_H  ist8310driver_middleware.o
+    0x08010adc   0x08010adc   0x00000010   Code   RO         1325    .text.ist8310_RST_L  ist8310driver_middleware.o
+    0x08010aec   0x08010aec   0x00000002   Code   RO         1309    .text.ist8310_com_init  ist8310driver_middleware.o
+    0x08010aee   0x08010aee   0x00000002   PAD
+    0x08010af0   0x08010af0   0x00000004   Code   RO         1319    .text.ist8310_delay_ms  ist8310driver_middleware.o
+    0x08010af4   0x08010af4   0x00000080   Code   RO         1292    .text.ist8310_init  ist8310driver.o
+    0x08010b74   0x08010b74   0x000000a2   Code   RO           11    .text.main          main.o
+    0x08010c16   0x08010c16   0x00000002   PAD
+    0x08010c18   0x08010c18   0x00000010   Code   RO         3141    .text.osDelay       cmsis_os.o
+    0x08010c28   0x08010c28   0x0000000a   Code   RO         3123    .text.osKernelStart  cmsis_os.o
+    0x08010c32   0x08010c32   0x00000002   PAD
+    0x08010c34   0x08010c34   0x0000005e   Code   RO         3129    .text.osThreadCreate  cmsis_os.o
+    0x08010c92   0x08010c92   0x00000002   PAD
+    0x08010c94   0x08010c94   0x00000026   Code   RO         2968    .text.pcTaskGetName  tasks.o
+    0x08010cba   0x08010cba   0x00000002   PAD
+    0x08010cbc   0x08010cbc   0x000000ae   Code   RO         2932    .text.prvAddCurrentTaskToDelayedList  tasks.o
+    0x08010d6a   0x08010d6a   0x00000002   PAD
+    0x08010d6c   0x08010d6c   0x0000011c   Code   RO         2922    .text.prvAddNewTaskToReadyList  tasks.o
+    0x08010e88   0x08010e88   0x0000007c   Code   RO         3068    .text.prvCheckForValidListAndQueue  timers.o
+    0x08010f04   0x08010f04   0x00000096   Code   RO         2956    .text.prvIdleTask   tasks.o
+    0x08010f9a   0x08010f9a   0x00000002   PAD
+    0x08010f9c   0x08010f9c   0x00000028   Code   RO         3282    .text.prvPortStartFirstTask  port.o
+    0x08010fc4   0x08010fc4   0x000000ea   Code   RO         3104    .text.prvSampleTimeNow  timers.o
+    0x080110ae   0x080110ae   0x00000002   PAD
+    0x080110b0   0x080110b0   0x00000032   Code   RO         3272    .text.prvTaskExitError  port.o
+    0x080110e2   0x080110e2   0x00000002   PAD
+    0x080110e4   0x080110e4   0x000002b6   Code   RO         3070    .text.prvTimerTask  timers.o
+    0x0801139a   0x0801139a   0x00000002   PAD
+    0x0801139c   0x0801139c   0x00000074   Code   RO         2819    .text.prvUnlockQueue  queue.o
+    0x08011410   0x08011410   0x0000019c   Code   RO         3242    .text.pvPortMalloc  heap_4.o
+    0x080115ac   0x080115ac   0x00000024   Code   RO         3270    .text.pxPortInitialiseStack  port.o
+    0x080115d0   0x080115d0   0x0000001a   Code   RO         1337    .text.ramp_init     user_lib.o
+    0x080115ea   0x080115ea   0x00000002   PAD
+    0x080115ec   0x080115ec   0x00000054   Code   RO          769    .text.referee_usart_task  referee_usart_task.o
+    0x08011640   0x08011640   0x00000012   Code   RO          553    .text.remote_control_init  remote_control.o
+    0x08011652   0x08011652   0x00000002   PAD
+    0x08011654   0x08011654   0x000000b8   Code   RO          565    .text.sbus_to_rc    remote_control.o
+    0x0801170c   0x0801170c   0x00000018   Code   RO         1063    .text.speed_feedback_PID_clear  pid.o
+    0x08011724   0x08011724   0x0000001a   Code   RO         1059    .text.speed_feedback_PID_init  pid.o
+    0x0801173e   0x0801173e   0x00000002   PAD
+    0x08011740   0x08011740   0x0000008c   Code   RO         3449    .text.ui_proc_1_frame  ui_interface.o
+    0x080117cc   0x080117cc   0x0000008e   Code   RO         3451    .text.ui_proc_2_frame  ui_interface.o
+    0x0801185a   0x0801185a   0x00000002   PAD
+    0x0801185c   0x0801185c   0x0000008e   Code   RO         3453    .text.ui_proc_5_frame  ui_interface.o
+    0x080118ea   0x080118ea   0x00000002   PAD
+    0x080118ec   0x080118ec   0x0000008e   Code   RO         3455    .text.ui_proc_7_frame  ui_interface.o
+    0x0801197a   0x0801197a   0x00000002   PAD
+    0x0801197c   0x0801197c   0x00000068   Code   RO         3022    .text.ulTaskNotifyTake  tasks.o
+    0x080119e4   0x080119e4   0x00000024   Code   RO         2793    .text.uxListRemove  list.o
+    0x08011a08   0x08011a08   0x0000001a   Code   RO           42    .text.vApplicationGetIdleTaskMemory  freertos.o
+    0x08011a22   0x08011a22   0x00000002   PAD
+    0x08011a24   0x08011a24   0x0000001c   Code   RO           44    .text.vApplicationGetTimerTaskMemory  freertos.o
+    0x08011a40   0x08011a40   0x00000016   Code   RO         2785    .text.vListInitialise  list.o
     0x08011a56   0x08011a56   0x00000002   PAD
-    0x08011a58   0x08011a58   0x0000003a   Code   RO         2791    .text.vListInsert   list.o
-    0x08011a92   0x08011a92   0x00000002   PAD
-    0x08011a94   0x08011a94   0x0000001c   Code   RO         2789    .text.vListInsertEnd  list.o
-    0x08011ab0   0x08011ab0   0x00000014   Code   RO         3280    .text.vPortEnableVFP  port.o
-    0x08011ac4   0x08011ac4   0x00000046   Code   RO         3286    .text.vPortEnterCritical  port.o
-    0x08011b0a   0x08011b0a   0x00000002   PAD
-    0x08011b0c   0x08011b0c   0x0000002e   Code   RO         3288    .text.vPortExitCritical  port.o
-    0x08011b3a   0x08011b3a   0x00000002   PAD
-    0x08011b3c   0x08011b3c   0x000000d2   Code   RO         3244    .text.vPortFree     heap_4.o
-    0x08011c0e   0x08011c0e   0x00000002   PAD
-    0x08011c10   0x08011c10   0x00000034   Code   RO         3278    .text.vPortSetupTimerInterrupt  port.o
-    0x08011c44   0x08011c44   0x00000062   Code   RO         3294    .text.vPortValidateInterruptPriority  port.o
-    0x08011ca6   0x08011ca6   0x00000002   PAD
-    0x08011ca8   0x08011ca8   0x00000028   Code   RO         2855    .text.vQueueAddToRegistry  queue.o
-    0x08011cd0   0x08011cd0   0x00000046   Code   RO         2859    .text.vQueueWaitForMessageRestricted  queue.o
-    0x08011d16   0x08011d16   0x00000002   PAD
-    0x08011d18   0x08011d18   0x00000050   Code   RO         2936    .text.vTaskDelay    tasks.o
-    0x08011d68   0x08011d68   0x0000001a   Code   RO         2990    .text.vTaskInternalSetTimeOutState  tasks.o
-    0x08011d82   0x08011d82   0x00000002   PAD
-    0x08011d84   0x08011d84   0x0000000e   Code   RO         2994    .text.vTaskMissedYield  tasks.o
-    0x08011d92   0x08011d92   0x00000002   PAD
-    0x08011d94   0x08011d94   0x000000dc   Code   RO         3030    .text.vTaskNotifyGiveFromISR  tasks.o
-    0x08011e70   0x08011e70   0x00000036   Code   RO         2978    .text.vTaskPlaceOnEventList  tasks.o
-    0x08011ea6   0x08011ea6   0x00000002   PAD
-    0x08011ea8   0x08011ea8   0x0000003e   Code   RO         2982    .text.vTaskPlaceOnEventListRestricted  tasks.o
-    0x08011ee6   0x08011ee6   0x00000002   PAD
-    0x08011ee8   0x08011ee8   0x000000a8   Code   RO         2954    .text.vTaskStartScheduler  tasks.o
-    0x08011f90   0x08011f90   0x00000010   Code   RO         2930    .text.vTaskSuspendAll  tasks.o
-    0x08011fa0   0x08011fa0   0x000000aa   Code   RO         2948    .text.vTaskSwitchContext  tasks.o
-    0x0801204a   0x0801204a   0x00000002   PAD
-    0x0801204c   0x0801204c   0x00000132   Code   RO         3276    .text.xPortStartScheduler  port.o
-    0x0801217e   0x0801217e   0x00000002   PAD
-    0x08012180   0x08012180   0x000000da   Code   RO         2805    .text.xQueueGenericCreateStatic  queue.o
-    0x0801225a   0x0801225a   0x00000002   PAD
-    0x0801225c   0x0801225c   0x00000212   Code   RO         2817    .text.xQueueGenericSend  queue.o
-    0x0801246e   0x0801246e   0x00000002   PAD
-    0x08012470   0x08012470   0x000001a8   Code   RO         2825    .text.xQueueReceive  queue.o
-    0x08012618   0x08012618   0x000000a0   Code   RO         2992    .text.xTaskCheckForTimeOut  tasks.o
-    0x080126b8   0x080126b8   0x000000e2   Code   RO         2924    .text.xTaskCreate   tasks.o
-    0x0801279a   0x0801279a   0x00000002   PAD
-    0x0801279c   0x0801279c   0x000000ee   Code   RO         2920    .text.xTaskCreateStatic  tasks.o
-    0x0801288a   0x0801288a   0x00000002   PAD
-    0x0801288c   0x0801288c   0x000002b0   Code   RO         2970    .text.xTaskGetHandle  tasks.o
-    0x08012b3c   0x08012b3c   0x00000026   Code   RO         3006    .text.xTaskGetSchedulerState  tasks.o
-    0x08012b62   0x08012b62   0x00000002   PAD
-    0x08012b64   0x08012b64   0x0000000c   Code   RO         2962    .text.xTaskGetTickCount  tasks.o
-    0x08012b70   0x08012b70   0x00000180   Code   RO         2960    .text.xTaskIncrementTick  tasks.o
-    0x08012cf0   0x08012cf0   0x000000b2   Code   RO         3010    .text.xTaskPriorityDisinherit  tasks.o
-    0x08012da2   0x08012da2   0x00000002   PAD
-    0x08012da4   0x08012da4   0x00000090   Code   RO         2984    .text.xTaskRemoveFromEventList  tasks.o
-    0x08012e34   0x08012e34   0x00000138   Code   RO         2934    .text.xTaskResumeAll  tasks.o
-    0x08012f6c   0x08012f6c   0x00000074   Code   RO         3066    .text.xTimerCreateTimerTask  timers.o
-    0x08012fe0   0x08012fe0   0x0000001a   Code   RO         5402    i.AHRS_fabs         AHRS.lib(ahrs.o)
-    0x08012ffa   0x08012ffa   0x00000002   PAD
-    0x08012ffc   0x08012ffc   0x0000029c   Code   RO         5403    i.AHRS_init         AHRS.lib(ahrs.o)
-    0x08013298   0x08013298   0x0000013a   Code   RO         5404    i.AHRS_update       AHRS.lib(ahrs.o)
-    0x080133d2   0x080133d2   0x00000026   Code   RO         5901    i.__ARM_fpclassifyf  m_wm.l(fpclassifyf.o)
-    0x080133f8   0x080133f8   0x0000012c   Code   RO         5681    i.__hardfp_asinf    m_wm.l(asinf.o)
-    0x08013524   0x08013524   0x000002ac   Code   RO         5687    i.__hardfp_atan2f   m_wm.l(atan2f.o)
-    0x080137d0   0x080137d0   0x0000007a   Code   RO         5734    i.__hardfp_sqrt     m_wm.l(sqrt.o)
-    0x0801384a   0x0801384a   0x0000003a   Code   RO         5740    i.__hardfp_sqrtf    m_wm.l(sqrtf.o)
-    0x08013884   0x08013884   0x00000006   Code   RO         5904    i.__mathlib_flt_infnan  m_wm.l(funder.o)
-    0x0801388a   0x0801388a   0x00000006   Code   RO         5905    i.__mathlib_flt_infnan2  m_wm.l(funder.o)
-    0x08013890   0x08013890   0x00000010   Code   RO         5906    i.__mathlib_flt_invalid  m_wm.l(funder.o)
-    0x080138a0   0x080138a0   0x00000010   Code   RO         5909    i.__mathlib_flt_underflow  m_wm.l(funder.o)
-    0x080138b0   0x080138b0   0x000001d0   Code   RO         5405    i.accel_comple_filter  AHRS.lib(ahrs.o)
-    0x08013a80   0x08013a80   0x0000018c   Code   RO         5406    i.accel_update_kp_ki  AHRS.lib(ahrs.o)
-    0x08013c0c   0x08013c0c   0x0000016c   Code   RO         5407    i.angle_to_quat     AHRS.lib(ahrs.o)
-    0x08013d78   0x08013d78   0x000000e8   Code   RO         5408    i.get_angle         AHRS.lib(ahrs.o)
-    0x08013e60   0x08013e60   0x00000084   Code   RO         5413    i.quat_normalization  AHRS.lib(ahrs.o)
-    0x08013ee4   0x08013ee4   0x0000003e   Code   RO         5742    i.sqrtf             m_wm.l(sqrtf.o)
-    0x08013f22   0x08013f22   0x0000007a   Code   RO         5414    i.update_w          AHRS.lib(ahrs.o)
-    0x08013f9c   0x08013f9c   0x00000062   Code   RO         5641    x$fpl$d2f           fz_wm.l(d2f.o)
-    0x08013ffe   0x08013ffe   0x00000002   PAD
-    0x08014000   0x08014000   0x00000150   Code   RO         5645    x$fpl$dadd          fz_wm.l(daddsub_clz.o)
-    0x08014150   0x08014150   0x00000018   Code   RO         5983    x$fpl$dcmpinf       fz_wm.l(dcmpi.o)
-    0x08014168   0x08014168   0x000002b4   Code   RO         5654    x$fpl$ddiv          fz_wm.l(ddiv.o)
-    0x0801441c   0x0801441c   0x00000078   Code   RO         5864    x$fpl$deqf          fz_wm.l(deqf.o)
-    0x08014494   0x08014494   0x00000078   Code   RO         5866    x$fpl$dgeqf         fz_wm.l(dgeqf.o)
-    0x0801450c   0x0801450c   0x00000078   Code   RO         5868    x$fpl$dleqf         fz_wm.l(dleqf.o)
-    0x08014584   0x08014584   0x00000154   Code   RO         5671    x$fpl$dmul          fz_wm.l(dmul.o)
-    0x080146d8   0x080146d8   0x0000009c   Code   RO         5870    x$fpl$dnaninf       fz_wm.l(dnaninf.o)
-    0x08014774   0x08014774   0x0000000c   Code   RO         5872    x$fpl$dretinf       fz_wm.l(dretinf.o)
-    0x08014780   0x08014780   0x00000198   Code   RO         5876    x$fpl$dsqrt         fz_wm.l(dsqrt_umaal.o)
-    0x08014918   0x08014918   0x000001dc   Code   RO         5647    x$fpl$dsub          fz_wm.l(daddsub_clz.o)
-    0x08014af4   0x08014af4   0x00000056   Code   RO         5673    x$fpl$f2d           fz_wm.l(f2d.o)
-    0x08014b4a   0x08014b4a   0x00000054   Code   RO         5651    x$fpl$fcmp          fz_wm.l(dcmp.o)
-    0x08014b9e   0x08014b9e   0x0000008c   Code   RO         5878    x$fpl$fnaninf       fz_wm.l(fnaninf.o)
-    0x08014c2a   0x08014c2a   0x0000001a   Code   RO         5985    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x08014c44   0x08014c44   0x0000000a   Code   RO         5880    x$fpl$fretinf       fz_wm.l(fretinf.o)
-    0x08014c4e   0x08014c4e   0x00000000   Code   RO         5884    x$fpl$usenofp       fz_wm.l(usenofp.o)
-    0x08014c4e   0x08014c4e   0x00000002   PAD
-    0x08014c50   0x08014c50   0x0000000c   Data   RO         5415    .constdata          AHRS.lib(ahrs.o)
-    0x08014c5c   0x08014c5c   0x00000028   Data   RO         5578    .constdata          c_w.l(_printf_hex_int.o)
-    0x08014c84   0x08014c84   0x000000a0   Data   RO          521    .rodata..L__const.ChassisInit.LQR_K_Init  chassis_task.o
-    0x08014d24   0x08014d24   0x00000190   Data   RO          519    .rodata..L__const.ChassisInit.ss_A_Init  chassis_task.o
-    0x08014eb4   0x08014eb4   0x000000a0   Data   RO          520    .rodata..L__const.ChassisInit.ss_B_Init  chassis_task.o
-    0x08014f54   0x08014f54   0x0000001c   Data   RO           59    .rodata..L__const.MX_FREERTOS_Init.os_thread_def_ChassisCANTask  freertos.o
-    0x08014f70   0x08014f70   0x0000001c   Data   RO           57    .rodata..L__const.MX_FREERTOS_Init.os_thread_def_ChassisTask  freertos.o
-    0x08014f8c   0x08014f8c   0x00000010   Data   RO          364    .rodata.AHBPrescTable  system_stm32f4xx.o
-    0x08014f9c   0x08014f9c   0x00000008   Data   RO          365    .rodata.APBPrescTable  system_stm32f4xx.o
-    0x08014fa4   0x08014fa4   0x00000100   Data   RO         1213    .rodata.CRC08_Table  crcs.o
-    0x080150a4   0x080150a4   0x00000200   Data   RO         1214    .rodata.CRC16_Table  crcs.o
-    0x080152a4   0x080152a4   0x00000100   Data   RO         3461    .rodata.CRC8_TAB    ui_interface.o
-    0x080153a4   0x080153a4   0x0000000c   Data   RO          522    .rodata.Creep_pid_para  chassis_task.o
-    0x080153b0   0x080153b0   0x0000000c   Data   RO          523    .rodata.Predict_pid_para  chassis_task.o
-    0x080153bc   0x080153bc   0x00000028   Data   RO         4090    .rodata.atan2_coefs_f32  fastmathfunctions.o
-    0x080153e4   0x080153e4   0x00000012   Data   RO         1257    .rodata.bmi088_accel_self_test.write_BMI088_ACCEL_self_test_Reg_Data_Error  bmi088driver.o
-    0x080153f6   0x080153f6   0x00000008   Data   RO         1694    .rodata.cst8        stm32f4xx_hal_dma.o
-    0x080153fe   0x080153fe   0x00000002   PAD
-    0x08015400   0x08015400   0x0000000c   Data   RO          679    .rodata.imu_temp_PID  ins_task.o
-    0x0801540c   0x0801540c   0x0000000c   Data   RO         1298    .rodata.ist8310_write_reg_data_error  ist8310driver.o
-    0x08015418   0x08015418   0x00000804   Data   RO         3753    .rodata.sinTable_f32  commontables.o
-    0x08015c1c   0x08015c1c   0x00000056   Data   RO           56    .rodata.str1.1      freertos.o
-    0x08015c72   0x08015c72   0x00000200   Data   RO         3462    .rodata.wCRC_Table  ui_interface.o
-    0x08015e72   0x08015e72   0x00000012   Data   RO         1255    .rodata.write_BMI088_accel_reg_data_error  bmi088driver.o
-    0x08015e84   0x08015e84   0x00000012   Data   RO         1256    .rodata.write_BMI088_gyro_reg_data_error  bmi088driver.o
-    0x08015e96   0x08015e96   0x00000002   PAD
-    0x08015e98   0x08015e98   0x00000020   Data   RO         6125    Region$$Table       anon$$obj.o
+    0x08011a58   0x08011a58   0x00000006   Code   RO         2787    .text.vListInitialiseItem  list.o
+    0x08011a5e   0x08011a5e   0x00000002   PAD
+    0x08011a60   0x08011a60   0x0000003a   Code   RO         2791    .text.vListInsert   list.o
+    0x08011a9a   0x08011a9a   0x00000002   PAD
+    0x08011a9c   0x08011a9c   0x0000001c   Code   RO         2789    .text.vListInsertEnd  list.o
+    0x08011ab8   0x08011ab8   0x00000014   Code   RO         3280    .text.vPortEnableVFP  port.o
+    0x08011acc   0x08011acc   0x00000046   Code   RO         3286    .text.vPortEnterCritical  port.o
+    0x08011b12   0x08011b12   0x00000002   PAD
+    0x08011b14   0x08011b14   0x0000002e   Code   RO         3288    .text.vPortExitCritical  port.o
+    0x08011b42   0x08011b42   0x00000002   PAD
+    0x08011b44   0x08011b44   0x000000d2   Code   RO         3244    .text.vPortFree     heap_4.o
+    0x08011c16   0x08011c16   0x00000002   PAD
+    0x08011c18   0x08011c18   0x00000034   Code   RO         3278    .text.vPortSetupTimerInterrupt  port.o
+    0x08011c4c   0x08011c4c   0x00000062   Code   RO         3294    .text.vPortValidateInterruptPriority  port.o
+    0x08011cae   0x08011cae   0x00000002   PAD
+    0x08011cb0   0x08011cb0   0x00000028   Code   RO         2855    .text.vQueueAddToRegistry  queue.o
+    0x08011cd8   0x08011cd8   0x00000046   Code   RO         2859    .text.vQueueWaitForMessageRestricted  queue.o
+    0x08011d1e   0x08011d1e   0x00000002   PAD
+    0x08011d20   0x08011d20   0x00000050   Code   RO         2936    .text.vTaskDelay    tasks.o
+    0x08011d70   0x08011d70   0x0000001a   Code   RO         2990    .text.vTaskInternalSetTimeOutState  tasks.o
+    0x08011d8a   0x08011d8a   0x00000002   PAD
+    0x08011d8c   0x08011d8c   0x0000000e   Code   RO         2994    .text.vTaskMissedYield  tasks.o
+    0x08011d9a   0x08011d9a   0x00000002   PAD
+    0x08011d9c   0x08011d9c   0x000000dc   Code   RO         3030    .text.vTaskNotifyGiveFromISR  tasks.o
+    0x08011e78   0x08011e78   0x00000036   Code   RO         2978    .text.vTaskPlaceOnEventList  tasks.o
+    0x08011eae   0x08011eae   0x00000002   PAD
+    0x08011eb0   0x08011eb0   0x0000003e   Code   RO         2982    .text.vTaskPlaceOnEventListRestricted  tasks.o
+    0x08011eee   0x08011eee   0x00000002   PAD
+    0x08011ef0   0x08011ef0   0x000000a8   Code   RO         2954    .text.vTaskStartScheduler  tasks.o
+    0x08011f98   0x08011f98   0x00000010   Code   RO         2930    .text.vTaskSuspendAll  tasks.o
+    0x08011fa8   0x08011fa8   0x000000aa   Code   RO         2948    .text.vTaskSwitchContext  tasks.o
+    0x08012052   0x08012052   0x00000002   PAD
+    0x08012054   0x08012054   0x00000132   Code   RO         3276    .text.xPortStartScheduler  port.o
+    0x08012186   0x08012186   0x00000002   PAD
+    0x08012188   0x08012188   0x000000da   Code   RO         2805    .text.xQueueGenericCreateStatic  queue.o
+    0x08012262   0x08012262   0x00000002   PAD
+    0x08012264   0x08012264   0x00000212   Code   RO         2817    .text.xQueueGenericSend  queue.o
+    0x08012476   0x08012476   0x00000002   PAD
+    0x08012478   0x08012478   0x000001a8   Code   RO         2825    .text.xQueueReceive  queue.o
+    0x08012620   0x08012620   0x000000a0   Code   RO         2992    .text.xTaskCheckForTimeOut  tasks.o
+    0x080126c0   0x080126c0   0x000000e2   Code   RO         2924    .text.xTaskCreate   tasks.o
+    0x080127a2   0x080127a2   0x00000002   PAD
+    0x080127a4   0x080127a4   0x000000ee   Code   RO         2920    .text.xTaskCreateStatic  tasks.o
+    0x08012892   0x08012892   0x00000002   PAD
+    0x08012894   0x08012894   0x000002b0   Code   RO         2970    .text.xTaskGetHandle  tasks.o
+    0x08012b44   0x08012b44   0x00000026   Code   RO         3006    .text.xTaskGetSchedulerState  tasks.o
+    0x08012b6a   0x08012b6a   0x00000002   PAD
+    0x08012b6c   0x08012b6c   0x0000000c   Code   RO         2962    .text.xTaskGetTickCount  tasks.o
+    0x08012b78   0x08012b78   0x00000180   Code   RO         2960    .text.xTaskIncrementTick  tasks.o
+    0x08012cf8   0x08012cf8   0x000000b2   Code   RO         3010    .text.xTaskPriorityDisinherit  tasks.o
+    0x08012daa   0x08012daa   0x00000002   PAD
+    0x08012dac   0x08012dac   0x00000090   Code   RO         2984    .text.xTaskRemoveFromEventList  tasks.o
+    0x08012e3c   0x08012e3c   0x00000138   Code   RO         2934    .text.xTaskResumeAll  tasks.o
+    0x08012f74   0x08012f74   0x00000074   Code   RO         3066    .text.xTimerCreateTimerTask  timers.o
+    0x08012fe8   0x08012fe8   0x0000001a   Code   RO         5402    i.AHRS_fabs         AHRS.lib(ahrs.o)
+    0x08013002   0x08013002   0x00000002   PAD
+    0x08013004   0x08013004   0x0000029c   Code   RO         5403    i.AHRS_init         AHRS.lib(ahrs.o)
+    0x080132a0   0x080132a0   0x0000013a   Code   RO         5404    i.AHRS_update       AHRS.lib(ahrs.o)
+    0x080133da   0x080133da   0x00000026   Code   RO         5901    i.__ARM_fpclassifyf  m_wm.l(fpclassifyf.o)
+    0x08013400   0x08013400   0x0000012c   Code   RO         5681    i.__hardfp_asinf    m_wm.l(asinf.o)
+    0x0801352c   0x0801352c   0x000002ac   Code   RO         5687    i.__hardfp_atan2f   m_wm.l(atan2f.o)
+    0x080137d8   0x080137d8   0x0000007a   Code   RO         5734    i.__hardfp_sqrt     m_wm.l(sqrt.o)
+    0x08013852   0x08013852   0x0000003a   Code   RO         5740    i.__hardfp_sqrtf    m_wm.l(sqrtf.o)
+    0x0801388c   0x0801388c   0x00000006   Code   RO         5904    i.__mathlib_flt_infnan  m_wm.l(funder.o)
+    0x08013892   0x08013892   0x00000006   Code   RO         5905    i.__mathlib_flt_infnan2  m_wm.l(funder.o)
+    0x08013898   0x08013898   0x00000010   Code   RO         5906    i.__mathlib_flt_invalid  m_wm.l(funder.o)
+    0x080138a8   0x080138a8   0x00000010   Code   RO         5909    i.__mathlib_flt_underflow  m_wm.l(funder.o)
+    0x080138b8   0x080138b8   0x000001d0   Code   RO         5405    i.accel_comple_filter  AHRS.lib(ahrs.o)
+    0x08013a88   0x08013a88   0x0000018c   Code   RO         5406    i.accel_update_kp_ki  AHRS.lib(ahrs.o)
+    0x08013c14   0x08013c14   0x0000016c   Code   RO         5407    i.angle_to_quat     AHRS.lib(ahrs.o)
+    0x08013d80   0x08013d80   0x000000e8   Code   RO         5408    i.get_angle         AHRS.lib(ahrs.o)
+    0x08013e68   0x08013e68   0x00000084   Code   RO         5413    i.quat_normalization  AHRS.lib(ahrs.o)
+    0x08013eec   0x08013eec   0x0000003e   Code   RO         5742    i.sqrtf             m_wm.l(sqrtf.o)
+    0x08013f2a   0x08013f2a   0x0000007a   Code   RO         5414    i.update_w          AHRS.lib(ahrs.o)
+    0x08013fa4   0x08013fa4   0x00000062   Code   RO         5641    x$fpl$d2f           fz_wm.l(d2f.o)
+    0x08014006   0x08014006   0x00000002   PAD
+    0x08014008   0x08014008   0x00000150   Code   RO         5645    x$fpl$dadd          fz_wm.l(daddsub_clz.o)
+    0x08014158   0x08014158   0x00000018   Code   RO         5983    x$fpl$dcmpinf       fz_wm.l(dcmpi.o)
+    0x08014170   0x08014170   0x000002b4   Code   RO         5654    x$fpl$ddiv          fz_wm.l(ddiv.o)
+    0x08014424   0x08014424   0x00000078   Code   RO         5864    x$fpl$deqf          fz_wm.l(deqf.o)
+    0x0801449c   0x0801449c   0x00000078   Code   RO         5866    x$fpl$dgeqf         fz_wm.l(dgeqf.o)
+    0x08014514   0x08014514   0x00000078   Code   RO         5868    x$fpl$dleqf         fz_wm.l(dleqf.o)
+    0x0801458c   0x0801458c   0x00000154   Code   RO         5671    x$fpl$dmul          fz_wm.l(dmul.o)
+    0x080146e0   0x080146e0   0x0000009c   Code   RO         5870    x$fpl$dnaninf       fz_wm.l(dnaninf.o)
+    0x0801477c   0x0801477c   0x0000000c   Code   RO         5872    x$fpl$dretinf       fz_wm.l(dretinf.o)
+    0x08014788   0x08014788   0x00000198   Code   RO         5876    x$fpl$dsqrt         fz_wm.l(dsqrt_umaal.o)
+    0x08014920   0x08014920   0x000001dc   Code   RO         5647    x$fpl$dsub          fz_wm.l(daddsub_clz.o)
+    0x08014afc   0x08014afc   0x00000056   Code   RO         5673    x$fpl$f2d           fz_wm.l(f2d.o)
+    0x08014b52   0x08014b52   0x00000054   Code   RO         5651    x$fpl$fcmp          fz_wm.l(dcmp.o)
+    0x08014ba6   0x08014ba6   0x0000008c   Code   RO         5878    x$fpl$fnaninf       fz_wm.l(fnaninf.o)
+    0x08014c32   0x08014c32   0x0000001a   Code   RO         5985    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x08014c4c   0x08014c4c   0x0000000a   Code   RO         5880    x$fpl$fretinf       fz_wm.l(fretinf.o)
+    0x08014c56   0x08014c56   0x00000000   Code   RO         5884    x$fpl$usenofp       fz_wm.l(usenofp.o)
+    0x08014c56   0x08014c56   0x00000002   PAD
+    0x08014c58   0x08014c58   0x0000000c   Data   RO         5415    .constdata          AHRS.lib(ahrs.o)
+    0x08014c64   0x08014c64   0x00000028   Data   RO         5578    .constdata          c_w.l(_printf_hex_int.o)
+    0x08014c8c   0x08014c8c   0x000000a0   Data   RO          521    .rodata..L__const.ChassisInit.LQR_K_Init  chassis_task.o
+    0x08014d2c   0x08014d2c   0x00000190   Data   RO          519    .rodata..L__const.ChassisInit.ss_A_Init  chassis_task.o
+    0x08014ebc   0x08014ebc   0x000000a0   Data   RO          520    .rodata..L__const.ChassisInit.ss_B_Init  chassis_task.o
+    0x08014f5c   0x08014f5c   0x0000001c   Data   RO           59    .rodata..L__const.MX_FREERTOS_Init.os_thread_def_ChassisCANTask  freertos.o
+    0x08014f78   0x08014f78   0x0000001c   Data   RO           57    .rodata..L__const.MX_FREERTOS_Init.os_thread_def_ChassisTask  freertos.o
+    0x08014f94   0x08014f94   0x00000010   Data   RO          364    .rodata.AHBPrescTable  system_stm32f4xx.o
+    0x08014fa4   0x08014fa4   0x00000008   Data   RO          365    .rodata.APBPrescTable  system_stm32f4xx.o
+    0x08014fac   0x08014fac   0x00000100   Data   RO         1213    .rodata.CRC08_Table  crcs.o
+    0x080150ac   0x080150ac   0x00000200   Data   RO         1214    .rodata.CRC16_Table  crcs.o
+    0x080152ac   0x080152ac   0x00000100   Data   RO         3461    .rodata.CRC8_TAB    ui_interface.o
+    0x080153ac   0x080153ac   0x0000000c   Data   RO          522    .rodata.Creep_pid_para  chassis_task.o
+    0x080153b8   0x080153b8   0x0000000c   Data   RO          523    .rodata.Predict_pid_para  chassis_task.o
+    0x080153c4   0x080153c4   0x00000028   Data   RO         4090    .rodata.atan2_coefs_f32  fastmathfunctions.o
+    0x080153ec   0x080153ec   0x00000012   Data   RO         1257    .rodata.bmi088_accel_self_test.write_BMI088_ACCEL_self_test_Reg_Data_Error  bmi088driver.o
+    0x080153fe   0x080153fe   0x00000008   Data   RO         1694    .rodata.cst8        stm32f4xx_hal_dma.o
+    0x08015406   0x08015406   0x00000002   PAD
+    0x08015408   0x08015408   0x0000000c   Data   RO          679    .rodata.imu_temp_PID  ins_task.o
+    0x08015414   0x08015414   0x0000000c   Data   RO         1298    .rodata.ist8310_write_reg_data_error  ist8310driver.o
+    0x08015420   0x08015420   0x00000804   Data   RO         3753    .rodata.sinTable_f32  commontables.o
+    0x08015c24   0x08015c24   0x00000056   Data   RO           56    .rodata.str1.1      freertos.o
+    0x08015c7a   0x08015c7a   0x00000200   Data   RO         3462    .rodata.wCRC_Table  ui_interface.o
+    0x08015e7a   0x08015e7a   0x00000012   Data   RO         1255    .rodata.write_BMI088_accel_reg_data_error  bmi088driver.o
+    0x08015e8c   0x08015e8c   0x00000012   Data   RO         1256    .rodata.write_BMI088_gyro_reg_data_error  bmi088driver.o
+    0x08015e9e   0x08015e9e   0x00000002   PAD
+    0x08015ea0   0x08015ea0   0x00000020   Data   RO         6125    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM2 (Exec base: 0x10000000, Load base: 0x08015f60, Size: 0x00000000, Max: 0x00010000, ABSOLUTE)
+    Execution Region RW_IRAM2 (Exec base: 0x10000000, Load base: 0x08015f68, Size: 0x00000000, Max: 0x00010000, ABSOLUTE)
 
     **** No section assigned to this execution region ****
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08015eb8, Size: 0x0000cc18, Max: 0x00020000, ABSOLUTE, COMPRESSED[0x000000a8])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08015ec0, Size: 0x0000cc18, Max: 0x00020000, ABSOLUTE, COMPRESSED[0x000000a8])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -13985,7 +13986,7 @@ Image component sizes
        222          0          0          0          0      11488   fifo.o
       1986         36          0          0          0       8134   fivelink.o
        528        140        142          0       1752       4789   freertos.o
-       810          8          0          0         97       4254   gimbal_task.o
+       816          8          0          0         97       4259   gimbal_task.o
        476          0          0          0          0       4227   gpio.o
        622          0          0          0      24605       5036   heap_4.o
        558          0          0          0        360       7682   i2c.o
@@ -14043,9 +14044,9 @@ Image component sizes
        126          0          0          0         20       4231   wwdg.o
 
     ----------------------------------------------------------------------
-     75736       1332       5052        324      51812     804054   Object Totals
+     75744       1332       5052        324      51812     804059   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-       398          0          4          9         77          0   (incl. Padding)
+       400          0          4          9         77          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -14138,15 +14139,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     84680       1852       5104        340      51908     815424   Grand Totals
-     84680       1852       5104        168      51908     815424   ELF Image Totals (compressed)
-     84680       1852       5104        168          0          0   ROM Totals
+     84688       1852       5104        340      51908     815429   Grand Totals
+     84688       1852       5104        168      51908     815429   ELF Image Totals (compressed)
+     84688       1852       5104        168          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                89784 (  87.68kB)
+    Total RO  Size (Code + RO Data)                89792 (  87.69kB)
     Total RW  Size (RW Data + ZI Data)             52248 (  51.02kB)
-    Total ROM Size (Code + RO Data + RW Data)      89952 (  87.84kB)
+    Total ROM Size (Code + RO Data + RW Data)      89960 (  87.85kB)
 
 ==============================================================================
 

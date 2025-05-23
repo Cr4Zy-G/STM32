@@ -1,6 +1,5 @@
 chasis_demo/ui_interface.o: ..\components\ui\ui_interface.c \
-  ..\components\ui\ui_interface.h E:\Keil5\ARM\ARMCLANG\include\stdio.h \
-  ..\components\ui\ui_types.h E:\Keil5\ARM\ARMCLANG\include\stdint.h \
+  ..\components\ui\ui_interface.h ..\components\ui\ui_types.h \
   ..\Inc\usart.h ..\Inc\main.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h \
   ..\Inc\stm32f4xx_hal_conf.h \
@@ -9,15 +8,8 @@ chasis_demo/ui_interface.o: ..\components\ui\ui_interface.c \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h \
   ..\Drivers\CMSIS\Include\core_cm4.h \
-  E:\wheelleg2025\wheelleg_chassis2025_DM\Drivers\CMSIS\Include\cmsis_version.h \
-  E:\wheelleg2025\wheelleg_chassis2025_DM\Drivers\CMSIS\Include\cmsis_compiler.h \
-  E:\wheelleg2025\wheelleg_chassis2025_DM\Drivers\CMSIS\Include\cmsis_armclang.h \
-  E:\Keil5\ARM\ARMCLANG\include\arm_compat.h \
-  E:\Keil5\ARM\ARMCLANG\include\arm_acle.h \
-  E:\wheelleg2025\wheelleg_chassis2025_DM\Drivers\CMSIS\Include\mpu_armv7.h \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h \
-  E:\Keil5\ARM\ARMCLANG\include\stddef.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio_ex.h \
@@ -42,5 +34,4 @@ chasis_demo/ui_interface.o: ..\components\ui\ui_interface.c \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h \
-  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h \
-  E:\Keil5\ARM\ARMCLANG\include\string.h
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h

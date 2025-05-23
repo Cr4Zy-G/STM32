@@ -129,6 +129,7 @@
 "chasis_demo\supportfunctionsf16.o"
 "chasis_demo\transformfunctions.o"
 "chasis_demo\transformfunctionsf16.o"
+"chasis_demo\windowfunctions.o"
 --strict --scatter "Chasis_Demo\Chasis_Demo.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

@@ -97,6 +97,7 @@ void GimCanUpdate(uint16_t can_id)
 			if(stop_flag == 1)
 				abc = 1;
 			gimbal_can_send_data[4] = stop_flag;
+			gimbal_can_send_data[5] = Game_Status.game_progress;
 			break;
 		case 0x406:
 			if(Robot_Status.robot_id < 100)//ºì·½

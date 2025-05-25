@@ -129,7 +129,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 				chassis_ctrl_data.mode				=	rx_data[1];
 				
 				chassis_ctrl_data.vx_set = u8Arry2int16(&rx_data[2]) * CHASSIS_VX_RC_SEN;
-				chassis_ctrl_data.vy_set = u8Arry2int16(rx_data + 4) * CHASSIS_VY_RC_SEN;
+				chassis_ctrl_data.vy_set = -u8Arry2int16(rx_data + 4) * CHASSIS_VY_RC_SEN;
 				//根据功率限制改变小陀螺转速（后续可通过键盘控制吃超电提高转速）
 				if(Robot_Status.chassis_power_limit >= 40.0f && Robot_Status.chassis_power_limit <= 125.0f)
 				{

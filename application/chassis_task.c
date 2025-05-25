@@ -748,10 +748,10 @@ static void FivelinkInit(chassis_move_t *chassis_move_init, fp32 l1, fp32 l2)
     {
 //        ChassisMotoSend(chassis_move_init);
 			//关节电机偏置
-				chassis_move_init->Left_leg.phi1_bias	 = -0.956981f;
-        chassis_move_init->Right_leg.phi1_bias =  0.593619f;
-        chassis_move_init->Left_leg.phi4_bias	 = -1.387399f;
-        chassis_move_init->Right_leg.phi4_bias =  2.712664f;
+				chassis_move_init->Left_leg.phi1_bias	 =  5.34298944f;
+        chassis_move_init->Right_leg.phi1_bias =  0.55318293f;
+        chassis_move_init->Left_leg.phi4_bias	 = -1.35246408f;
+        chassis_move_init->Right_leg.phi4_bias =  2.73466535f;
         vTaskDelay(1);
     }
 }
@@ -1255,7 +1255,7 @@ void GroundAngleCal(chassis_move_t *chassis_move_data)
     }
 		
 		chassis_move_data->cen_length_offset = Wheel_Distance * chassis_move_data->yaw_dot * chassis_move_data->chassis_KF.xhat.pData[1] / 9.8f;
-		abs_limit(&chassis_move_data->cen_length_offset,0.1f);
+		abs_limit(&chassis_move_data->cen_length_offset,0.2f);
 		chassis_move_data->L_length_offset += chassis_move_data->cen_length_offset * 0.5f;
 		chassis_move_data->R_length_offset -= chassis_move_data->cen_length_offset * 0.5f;
 
@@ -1291,7 +1291,7 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
     {
         chassis_jump_mode->jump_mode = JUMP_CONSTANT;
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_CONSTANT && !switch_is_mid(last_s) && chassis_jump_mode->length >= 0.08f && (Tof_data.dis <= 40 && Tof_data.dis >= 30)  && fabs(chassis_move.chassis_KF.xhat.pData[1]) >= 1.6f)		// last_s != 3 && abs(motor_measure_gimbal[0].ecd - 33150) < 1000
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_CONSTANT && !switch_is_mid(last_s) && chassis_jump_mode->length >= 0.08f   && fabs(chassis_move.chassis_KF.xhat.pData[1]) >= 1.5f)		// last_s != 3 && abs(motor_measure_gimbal[0].ecd - 33150) < 1000
     {
         chassis_jump_mode->jump_mode = JUMP_READY;
     }
@@ -1301,7 +1301,7 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
         stop_flag = 1;
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_READY && chassis_jump_mode->length <= 0.17f)
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_READY && chassis_jump_mode->length <= 0.17f && (Tof_data.dis <= 40 && Tof_data.dis >= 30))
     {
 			if(second_jump_cnt == 0)
 				second_jump_cnt = 1;
@@ -1448,7 +1448,8 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
     else if (chassis_jump_mode->jump_mode == JUMP_CONSTANT)	//加速
     {
 			
-			
+//				if(chassis_jump_mode->chassis_KF.xhat.pData[1] > 0.5f)
+//					y_pos = 0.14f;
 //			if(abs(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_FRONT) < 1000)
 //			{
         v_set = -2.0f;	//助跑速度

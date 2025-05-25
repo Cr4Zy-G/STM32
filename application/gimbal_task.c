@@ -59,16 +59,15 @@ void GimCanUpdate(uint16_t can_id)
 					attacked_cnt--;
 			}
 		
-			if(__DEVICE_STATE_READ(UART_REFEREE))
-				chassis_tx_data.heat_flag = ((Buff_Energy.cooling_buff > 1) << 1) | (Power_Heat_Data.shooter_17mm_1_barrel_heat + SHOOT_HEAT_REMAIN_VALUE > Robot_Status.shooter_barrel_heat_limit);
-			else		//裁判系统串口断联时强制取消热量保护，防止在接近超热量时断联导致的无法开火
-				chassis_tx_data.heat_flag = 0;
+
 			chassis_tx_data.stage_remain_time = Game_Status.stage_remain_time;
 			chassis_tx_data.if_attacked = ((attacked_cnt > 0) << 7) | Hurt_Data.armor_id;
-			
-			memcpy(gimbal_can_send_data,			(uint8_t*)&chassis_tx_data.heat_flag,							sizeof(uint8_t));
-			memcpy(gimbal_can_send_data + 1,	(uint8_t*)&chassis_tx_data.stage_remain_time,			sizeof(uint16_t));
-			memcpy(gimbal_can_send_data + 3,	(uint8_t*)&chassis_tx_data.if_attacked,						sizeof(uint8_t));
+			chassis_tx_data.shooter_barrel_heat_limit = Robot_Status.shooter_barrel_heat_limit;
+			chassis_tx_data.shooter_barrel_cooling_value = Robot_Status.shooter_barrel_cooling_value;
+			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.if_attacked,										sizeof(uint8_t));
+			memcpy(gimbal_can_send_data + 1,	(uint8_t*)&chassis_tx_data.stage_remain_time,							sizeof(uint16_t));
+			memcpy(gimbal_can_send_data + 3,	(uint8_t*)&chassis_tx_data.shooter_barrel_heat_limit,			sizeof(uint16_t));
+			memcpy(gimbal_can_send_data + 5,	(uint8_t*)&chassis_tx_data.shooter_barrel_cooling_value,	sizeof(uint16_t));
 			
 			last_HP = Robot_Status.current_HP;
 			break;

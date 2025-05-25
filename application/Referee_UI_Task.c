@@ -22,7 +22,7 @@ void UI_task(void const* argument)
 		//nuc_ui.ui_start_flag = 1;
 		if(nuc_ui.ui_start_flag == 0)
 			init = 0;
-		if(nuc_ui.ui_start_flag == 1 && init == 0)//nuc_ui.ui_start_flag == 1 && init == 0
+		if(1)//nuc_ui.ui_start_flag == 1 && init == 0)//nuc_ui.ui_start_flag == 1 && init == 0
 		{
 			ui_self_id = Robot_Status.robot_id;
 			vTaskDelay(100);

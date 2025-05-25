@@ -4,7 +4,7 @@
 #include <string.h>
 #include "dm_motor.h"
 
-#define SAFE_Torque	2.5f
+#define SAFE_Torque	2
 #define MAX_SEND_Torque 30.0f
 
 //¹¦ÂÊ
@@ -81,15 +81,31 @@ void ChassisMotoSend(chassis_move_t *chassis_move)
 			}
 			else if (chassis_move->chassis_mode == CHASSIS_JOINT_STOP )
 			{
-				if(send_flag == 1)
+				if(chassis_move->length > 0.11f)
 				{
-					CAN_cmd_joint_1( 2.5f*chassis_move->Left_leg.motor_rx[1].speed, 2.5f*chassis_move->Left_leg.motor_rx[0].speed);
-					send_flag = 2;
+					if(send_flag == 1)
+					{
+						CAN_cmd_joint_1( 2.5f*chassis_move->Left_leg.motor_rx[1].speed, 2.5f*chassis_move->Left_leg.motor_rx[0].speed);
+						send_flag = 2;
+					}
+					else if(send_flag == 2)
+					{
+						CAN_cmd_joint_2( 2.5f*chassis_move->Right_leg.motor_rx[1].speed, 2.5f*chassis_move->Right_leg.motor_rx[0].speed);
+						send_flag = 0;
+					}
 				}
-				else if(send_flag == 2)
+				else
 				{
-					CAN_cmd_joint_2( 2.5f*chassis_move->Right_leg.motor_rx[1].speed, 2.5f*chassis_move->Right_leg.motor_rx[0].speed);
-					send_flag = 0;
+					if(send_flag == 1)
+					{
+						CAN_cmd_joint_1(SAFE_Torque, -SAFE_Torque);
+						send_flag = 2;
+					}
+					else if(send_flag == 2)
+					{
+						CAN_cmd_joint_2(-SAFE_Torque, SAFE_Torque);
+						send_flag = 0;
+					}
 				}
 				send_cnt = 0;
 //					CAN_cmd_joint(2.5f*chassis_move->Left_leg.motor_rx[1].speed, 2.5f*chassis_move->Left_leg.motor_rx[0].speed, 2.5f*chassis_move->Right_leg.motor_rx[1].speed, 2.5f*chassis_move->Right_leg.motor_rx[0].speed);		

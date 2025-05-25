@@ -3,6 +3,7 @@
 //
 
 #include "ui_g_update_0.h"
+#include "chassis_task.h"
 
 #define FRAME_ID 0
 #define GROUP_ID 1
@@ -93,7 +94,7 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
 	ui_g_update_capacitance->start_angle = cap_angle;
 	ui_g_update_capacitance->end_angle = 125;
 	//µ×ÅÌÎ»ÖÃ
-	float dif = ((motor_ecd + 32768 - 0) / 65535.0f) * 360 - 25;//460
+	float dif = ((motor_ecd + 32768 - YAW_ECD_ZEROPOINT_BACK) / 65535.0f) * 360 - 25;//460
 	if(dif > 360) dif -= 360;
 	ui_g_update_chassis->start_angle = dif;
     ui_g_update_chassis->end_angle = 50 + dif;

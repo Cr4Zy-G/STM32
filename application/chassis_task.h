@@ -95,7 +95,7 @@
 
 #define Y_POS_PID_KP 500.0f
 #define Y_POS_PID_KI 2.5f
-#define Y_POS_PID_KD 50.0f
+#define Y_POS_PID_KD 60.0f
 #define Y_POS_PID_MAX_OUT 80.0f
 #define Y_POS_PID_MAX_IOUT 10.0f
 
@@ -143,10 +143,10 @@
 //yaw÷·À¿«¯
 #define YAW_DOT_POS_DEADBAND 0.20f
 
-#define YAW_ECD_ZEROPOINT_FRONT (45360 - 32768)	//(153 + 32768)
-#define YAW_ECD_ZEROPOINT_LEFT  (45360 + 16384)	//(153 + 16384)
-#define YAW_ECD_ZEROPOINT_BACK  (45360)					//(153 )
-#define YAW_ECD_ZEROPOINT_RIGHT (45360 - 16384)	//(153 + 49152)
+#define YAW_ECD_ZEROPOINT_FRONT (45925 - 32768)	//(153 + 32768)
+#define YAW_ECD_ZEROPOINT_LEFT  (45925 + 16384)	//(153 + 16384)
+#define YAW_ECD_ZEROPOINT_BACK  (45925)					//(153 )
+#define YAW_ECD_ZEROPOINT_RIGHT (45925 - 16384)	//(153 + 49152)
 
 #define t  0.001f
 #define t2 0.000001f
@@ -271,6 +271,8 @@ typedef struct
 	float self_y;
 	float self_angle;
 	enemy_state_t enemy_state[5];
+	uint16_t shooter_barrel_heat_limit;
+	uint16_t shooter_barrel_cooling_value;
 } chassis_tx_data_t;
 	
 void ChassisCtrlSet(chassis_move_t *chassis_move_ctrl, chassis_ctrl_t* chassis_ctrl_data);

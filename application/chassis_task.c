@@ -78,6 +78,8 @@ fp32 R_wheel_thetal_torque=0, R_joint_thetal_torque=0;
 fp32 L_wheel_psi_torque=0, L_joint_psi_torque=0, R_wheel_psi_torque=0, R_joint_psi_torque=0;
 fp32 L_wheel_x_torque = 0,R_wheel_x_torque = 0,L_wheel_yaw_torque = 0,R_wheel_yaw_torque = 0;//轮无关平衡力矩
 
+fp32 L_joint_yaw_torque = 0,  R_joint_yaw_torque = 0;
+
 uint8_t stop_flag, safe_flag, buffer_flag;
 uint8_t up_flag;
 int8_t brake_flag = 0;
@@ -557,10 +559,10 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 //				K21=  4.1920f,K22=  6.7990f,K23=  3.7130f,K24=  2.7452f,K25=-14.1840f,K26= -1.7993f,K27=  -6.2955f,K28= - 1.6697f,K29= -16.0311f,K210=  -2.0534f;
 //				K31= -8.6183f,K32=-11.5068f,K33=-15.3992f,K34=-11.4105f,K35=-57.8699f,K36= -4.5688f,K37=35.8688f,K38= 4.3338f,K39=  -3.3817f,K310=  -0.2462f;
 //				K41= -8.6183f,K42=-11.5068f,K43= -15.3992f,K44= 11.4105f,K45=-57.8699f,K46= -4.5688f,K47=  -3.3817f,K48= - 0.2462f,K49=35.8688f,K410= 4.3338f;
-K11=  6.7144f,K12=  7.4694f,K13= -2.7826f,K14= -2.3901f,K15=-40.3709f,K16= -3.5078f,K17=-25.1168f,K18= -2.2544f,K19=-15.8856f,K110= -0.3963f;
-K21=  6.7144f,K22=  7.4694f,K23=  2.7826f,K24=  2.3901f,K25=-40.3709f,K26= -3.5078f,K27=-15.8856f,K28= -0.3963f,K29=-25.1168f,K210= -2.2544f;
-K31= -5.3553f,K32= -5.8377f,K33=-12.7737f,K34=-11.4634f,K35=-76.7019f,K36= -7.7708f,K37= 13.2204f,K38=  2.2892f,K39=-15.8684f,K310= -0.5233f;
-K41= -5.3553f,K42= -5.8377f,K43= 12.7737f,K44= 11.4634f,K45=-76.7019f,K46= -7.7708f,K47=-15.8684f,K48= -0.5233f,K49= 13.2204f,K410=  2.2892f;
+K11=  7.6111f,K12=  7.6959f,K13= -2.7826f,K14= -2.3901f,K15=-40.6592f,K16= -3.5200f,K17=-25.2865f,K18= -2.2581f,K19=-16.0553f,K110= -0.4000f;
+K21=  7.6111f,K22=  7.6959f,K23=  2.7826f,K24=  2.3901f,K25=-40.6592f,K26= -3.5200f,K27=-16.0553f,K28= -0.4000f,K29=-25.2865f,K210= -2.2581f;
+K31= -6.0892f,K32= -6.0188f,K33=-12.7737f,K34=-11.4634f,K35=-76.4732f,K36= -7.7611f,K37= 13.3550f,K38=  2.2922f,K39=-15.7338f,K310= -0.5203f;
+K41= -6.0892f,K42= -6.0188f,K43= 12.7737f,K44= 11.4634f,K45=-76.4732f,K46= -7.7611f,K47=-15.7338f,K48= -0.5203f,K49= 13.3550f,K410=  2.2922f;
 			}
     }
     else if (chassis_move_LQR->lqr_mode == LQR_LIFTOFF)		//离地模式，仅保持腿摆角收敛
@@ -748,10 +750,10 @@ static void FivelinkInit(chassis_move_t *chassis_move_init, fp32 l1, fp32 l2)
     {
 //        ChassisMotoSend(chassis_move_init);
 			//关节电机偏置
-				chassis_move_init->Left_leg.phi1_bias	 =  5.34298944f;
+				chassis_move_init->Left_leg.phi1_bias	 =  5.31933817f;
         chassis_move_init->Right_leg.phi1_bias =  0.55318293f;
         chassis_move_init->Left_leg.phi4_bias	 = -1.35246408f;
-        chassis_move_init->Right_leg.phi4_bias =  2.73466535f;
+        chassis_move_init->Right_leg.phi4_bias =  2.71788089f;
         vTaskDelay(1);
     }
 }
@@ -1256,8 +1258,11 @@ void GroundAngleCal(chassis_move_t *chassis_move_data)
 		
 		chassis_move_data->cen_length_offset = Wheel_Distance * chassis_move_data->yaw_dot * chassis_move_data->chassis_KF.xhat.pData[1] / 9.8f;
 		abs_limit(&chassis_move_data->cen_length_offset,0.25f);
-		chassis_move_data->L_length_offset += chassis_move_data->cen_length_offset * 0.5f;
-		chassis_move_data->R_length_offset -= chassis_move_data->cen_length_offset * 0.5f;
+		if(chassis_ctrl_data.chassis_follow_mode != CHASSIS_ROTATING)
+		{
+			chassis_move_data->L_length_offset += chassis_move_data->cen_length_offset * 0.5f;
+			chassis_move_data->R_length_offset -= chassis_move_data->cen_length_offset * 0.5f;
+		}
 
     if (chassis_move_data->chassis_mode != CHASSIS_JOINT_POWER)
     {
@@ -1625,7 +1630,7 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		fp32 L_joint_x_torque=0,R_joint_x_torque=0;
 //		fp32 L_wheel_x_torque = 0,R_wheel_x_torque = 0,L_wheel_yaw_torque = 0,R_wheel_yaw_torque = 0;//轮无关平衡力矩
 		L_wheel_psi_torque=0, L_joint_psi_torque=0, R_wheel_psi_torque=0, R_joint_psi_torque=0;
-		fp32 L_joint_yaw_torque = 0,  R_joint_yaw_torque = 0;
+//		fp32 L_joint_yaw_torque = 0,  R_joint_yaw_torque = 0;
 		fp32 yaw_speed_limit;
 		
 		L_wheel_x_torque = 0;
@@ -1733,7 +1738,8 @@ void Chassis_setmode(chassis_ctrl_t * chassis_ctrl_data)
         chassis_ctrl_data->v_set = -chassis_ctrl_data->v_set;
     }
 		chassis_ctrl_data->dire_err = angle_err_1;
-	
+		
+		chassis_ctrl_data->last_chassis_follow_mode = chassis_ctrl_data->chassis_follow_mode;
 		if(chassis_ctrl_data->v_set == 0 && chassis_ctrl_data->wz_set == 0)
 		{
 				chassis_ctrl_data->chassis_follow_mode = CHASSIS_STOP;
@@ -1743,8 +1749,12 @@ void Chassis_setmode(chassis_ctrl_t * chassis_ctrl_data)
 				chassis_ctrl_data->chassis_follow_mode = CHASSIS_ROTATING;
 		}
 		else chassis_ctrl_data->chassis_follow_mode = CHASSIS_MOVING;
-
 		
+		//小陀螺结束清除位移环
+		if(chassis_ctrl_data->last_chassis_follow_mode == CHASSIS_ROTATING && chassis_ctrl_data->chassis_follow_mode != CHASSIS_ROTATING)
+		{
+			 x_pos = chassis_move.chassis_KF.xhat.pData[0];
+		}
 
 }
 

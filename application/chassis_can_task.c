@@ -19,6 +19,7 @@ extern fp32 L_wheel_x_torque, R_wheel_x_torque, L_wheel_yaw_torque, R_wheel_yaw_
 
 uint16_t send_cnt = 0;	//can发送延时
 uint8_t send_flag = 0;	//发送数据标志，0发轮毂，1发关节12，2发关节34
+uint8_t shrink_flag = 0;	//joint_stop模式下先缓冲后收腿切换标志位,0缓冲1收腿
 
 void chassis_can_task(void const *pvParameters)
 {
@@ -88,26 +89,28 @@ void ChassisMotoSend(chassis_move_t *chassis_move)
 					send_flag = 0;
 				}
 				send_cnt = 0;
+				shrink_flag = 0;
 //				CAN_cmd_joint( -chassis_move->Left_leg.R_torque, -chassis_move->Left_leg.L_torque, -chassis_move->Right_leg.L_torque , -chassis_move->Right_leg.R_torque);
 //				CAN_cmd_joint(give_ele[0], give_ele[1], give_ele[2], give_ele[3]);
 			}
 			else if (chassis_move->chassis_mode == CHASSIS_JOINT_STOP )
 			{
-				if(chassis_move->length > 0.11f)
+				if(chassis_move->length > 0.11f && shrink_flag == 0)
 				{
 					if(send_flag == 1)
 					{
-						CAN_cmd_joint_1( 2.5f*chassis_move->Left_leg.motor_rx[1].speed, 2.5f*chassis_move->Left_leg.motor_rx[0].speed);
+						CAN_cmd_joint_1( 5.0f*chassis_move->Left_leg.motor_rx[1].speed, 5.0f*chassis_move->Left_leg.motor_rx[0].speed);
 						send_flag = 2;
 					}
 					else if(send_flag == 2)
 					{
-						CAN_cmd_joint_2( 2.5f*chassis_move->Right_leg.motor_rx[1].speed, 2.5f*chassis_move->Right_leg.motor_rx[0].speed);
+						CAN_cmd_joint_2( 5.0f*chassis_move->Right_leg.motor_rx[1].speed, 5.0f*chassis_move->Right_leg.motor_rx[0].speed);
 						send_flag = 0;
 					}
 				}
 				else
 				{
+					shrink_flag = 1;
 					if(send_flag == 1)
 					{
 						CAN_cmd_joint_1(SAFE_Torque, -SAFE_Torque);

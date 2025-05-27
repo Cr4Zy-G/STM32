@@ -93,6 +93,7 @@ typedef struct
 	uint8_t dance_flag;						//ÓéÀÖÌøÎè±êÖ¾Î»
 
 	chassis_follow_mode_e chassis_follow_mode;
+	chassis_follow_mode_e last_chassis_follow_mode;
 		
 } chassis_ctrl_t;
 

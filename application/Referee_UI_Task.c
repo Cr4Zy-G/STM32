@@ -20,9 +20,9 @@ void UI_task(void const* argument)
 	while(1)
 	{
 		//nuc_ui.ui_start_flag = 1;
-		if(nuc_ui.ui_start_flag == 0)
+		if(nuc_ui.ui_start == 0)
 			init = 0;
-		if(1)//nuc_ui.ui_start_flag == 1 && init == 0)//nuc_ui.ui_start_flag == 1 && init == 0
+		if(nuc_ui.ui_start == 1 && init == 0)//nuc_ui.ui_start_flag == 1 && init == 0)//nuc_ui.ui_start_flag == 1 && init == 0
 		{
 			ui_self_id = Robot_Status.robot_id;
 			vTaskDelay(100);
@@ -52,6 +52,12 @@ void UI_task(void const* argument)
 			_ui_update_g_update_0(cap_angle, motor_measure_gimbal[0].ecd, nuc_ui.gimbal_6020_INS_angle, Projectile_Allowance.projectile_allowance_17mm, nuc_ui.CHASSIS_V_KEY_SEN, nuc_ui.Autoaim_Config);
 			
 			vTaskDelay(20);
+			
+			if(nuc_ui.ui_start == 2)
+			{
+				
+				init = 0;
+			}
 		}
 		
 	}

@@ -1255,7 +1255,7 @@ void GroundAngleCal(chassis_move_t *chassis_move_data)
     }
 		
 		chassis_move_data->cen_length_offset = Wheel_Distance * chassis_move_data->yaw_dot * chassis_move_data->chassis_KF.xhat.pData[1] / 9.8f;
-		abs_limit(&chassis_move_data->cen_length_offset,0.2f);
+		abs_limit(&chassis_move_data->cen_length_offset,0.25f);
 		chassis_move_data->L_length_offset += chassis_move_data->cen_length_offset * 0.5f;
 		chassis_move_data->R_length_offset -= chassis_move_data->cen_length_offset * 0.5f;
 
@@ -1647,9 +1647,9 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		float yaw_dot_pos_error = chassis_move_LQR->yaw_dot - yaw_dot_pos;
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
 	
-		abs_limit(&speed_error, 1.2f);	//阶跃程度
+		abs_limit(&speed_error, 1.4f);	//阶跃程度
 		
-		abs_limit(&yaw_dot_pos_error, 1.00f);
+		abs_limit(&yaw_dot_pos_error, 1.0f);
 
 		
 		L_wheel_x_torque = -(K11*(chassis_move_LQR->chassis_KF.xhat.pData[0]-x_pos) + K12*speed_error);

@@ -162,7 +162,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 			case 0x301:
 			{
 				lost_count[CAN_MCU_UP] = 0;
-				nuc_ui.ui_start 		=	rx_data[0] & (0x01 << 0) ? 1 : 0;
+				//nuc_ui.ui_start 		=	rx_data[0] & (0x01 << 0) ? 1 : 0;
 				nuc_ui.auto_aim 		=	rx_data[0] & (0x01 << 1) ? 1 : 0;
 				nuc_ui.fric_state_ui 	=	rx_data[0] & (0x01 << 2) ? 1 : 0;
 				nuc_ui.Autoaim_Config	=	rx_data[0] & (0x01 << 3) ? 1 : 0;
@@ -178,7 +178,8 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 				}
 				else
 					second_jump = 0;
-				memcpy((uint8_t*)&nuc_ui.target_number,			rx_data + 3,	sizeof(uint8_t));
+				//memcpy((uint8_t*)&nuc_ui.target_number,			rx_data + 3,	sizeof(uint8_t));
+				memcpy((uint8_t*)&nuc_ui.ui_start,			rx_data + 3,	sizeof(uint8_t));
 				memcpy((uint8_t*)&nuc_ui.CHASSIS_V_KEY_SEN,			rx_data + 4,	sizeof(float));
 				
 				if(nuc_ui.ui_start == 1)

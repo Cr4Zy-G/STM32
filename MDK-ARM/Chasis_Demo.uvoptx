@@ -430,6 +430,11 @@
           <WinNumber>1</WinNumber>
           <ItemText>Robot_Status,0x0A</ItemText>
         </Ww>
+        <Ww>
+          <count>56</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>init</ItemText>
+        </Ww>
       </WatchWindow1>
       <WatchWindow2>
         <Ww>

@@ -17,6 +17,7 @@ extern uint8_t stop_flag;
 void gimbal_task(void const* argument)
 {
 	uint8_t i;
+	abc=1;
 	while(1)
 	{
 		for(i = 0; i < 7; i++ )
@@ -93,8 +94,6 @@ void GimCanUpdate(uint16_t can_id)
 			chassis_tx_data.self_angle = Robot_Pos.angle;
 			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.self_angle,						sizeof(float));
 		
-			if(stop_flag == 1)
-				abc = 1;
 			gimbal_can_send_data[4] = stop_flag;
 			gimbal_can_send_data[5] = Game_Status.game_progress;
 			break;

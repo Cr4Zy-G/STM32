@@ -41,6 +41,18 @@ void ChassisMotoSend(chassis_move_t *chassis_move)
 {
 //	CAN_cmd_joint(give_ele[0],give_ele[1],give_ele[2],give_ele[3]);
 		//电机反馈失能信号时发送使能指令，同时避免系统尝试发送底盘控制信号导致can2丢包
+	if(chassis_ctrl_data.reset_flag == 1)	//软重启
+	{
+		CAN_cmd_joint_1(0, 0);
+		vTaskDelay(1);
+		CAN_cmd_joint_2(0, 0);
+		vTaskDelay(1);
+		CAN_cmd_chassis(0, 0);
+		vTaskDelay(10);
+		__set_FAULTMASK(1);
+		NVIC_SystemReset();
+		
+	}
 		if(send_cnt >= 1 && send_flag != 0)	//发送间隔到达1ms且为发送关节电机模式时
 		{
 			if(chassis_move->Left_leg.motor_rx[1].err == 0)

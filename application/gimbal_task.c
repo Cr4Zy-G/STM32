@@ -72,85 +72,22 @@ void GimCanUpdate(uint16_t can_id)
 			
 			last_HP = Robot_Status.current_HP;
 			break;
+
 		case 0x401:
-			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.chassis_accel[0],			sizeof(float));
-			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.chassis_accel[1],			sizeof(float));
-			break;
-		case 0x402:
-			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.chassis_accel[2],			sizeof(float));
-			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.chassis_gyro[0],				sizeof(float));
-			break;
-		case 0x403:
-			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.chassis_gyro[1],				sizeof(float));
-			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.chassis_gyro[2],				sizeof(float));
-			break;
-		case 0x404:
 			chassis_tx_data.self_x = Robot_Pos.x;
 			chassis_tx_data.self_y = Robot_Pos.y;
-			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.self_x,								sizeof(float));
-			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.self_y,								sizeof(float));
+			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.self_x,												sizeof(float));
+			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.self_y,												sizeof(float));
 			break;
-		case 0x405:
+		case 0x402:
 			chassis_tx_data.self_angle = Robot_Pos.angle;
-			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.self_angle,						sizeof(float));
+			chassis_tx_data.shooter_17mm_1_barrel_heat = Power_Heat_Data.shooter_17mm_1_barrel_heat;
+			gimbal_can_send_data[0] = stop_flag;
+			gimbal_can_send_data[1] = Game_Status.game_progress;
+			memcpy(gimbal_can_send_data + 2,	(uint8_t*)&chassis_tx_data.shooter_17mm_1_barrel_heat,		sizeof(uint16_t));
+			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.self_angle,										sizeof(float));
 		
-			gimbal_can_send_data[4] = stop_flag;
-			gimbal_can_send_data[5] = Game_Status.game_progress;
-			break;
-		case 0x406:
-			if(Robot_Status.robot_id < 100)//ºì·½
-			{
-				chassis_tx_data.enemy_state[0].id = Robot_ID_Blue_Hero;
-				chassis_tx_data.enemy_state[0].hp = Game_Robot_HP.blue_1_robot_HP;		
-				chassis_tx_data.enemy_state[0].position_x = Map_Robot_Data.hero_position_x;
-				chassis_tx_data.enemy_state[0].position_y = Map_Robot_Data.hero_position_y;
-				chassis_tx_data.enemy_state[1].id = Robot_ID_Blue_Engineer;
-				chassis_tx_data.enemy_state[1].hp = Game_Robot_HP.blue_2_robot_HP;	
-				chassis_tx_data.enemy_state[1].position_x = Map_Robot_Data.engineer_position_x;
-				chassis_tx_data.enemy_state[1].position_y = Map_Robot_Data.engineer_position_y;
-				chassis_tx_data.enemy_state[2].id = Robot_ID_Blue_Infantry3;
-				chassis_tx_data.enemy_state[2].hp = Game_Robot_HP.blue_3_robot_HP;	
-				chassis_tx_data.enemy_state[2].position_x = Map_Robot_Data.infantry_3_position_x;
-				chassis_tx_data.enemy_state[2].position_y = Map_Robot_Data.infantry_3_position_y;
-				chassis_tx_data.enemy_state[3].id = Robot_ID_Blue_Infantry4;
-				chassis_tx_data.enemy_state[3].hp = Game_Robot_HP.blue_4_robot_HP;	
-				chassis_tx_data.enemy_state[3].position_x = Map_Robot_Data.infantry_4_position_x;
-				chassis_tx_data.enemy_state[3].position_y = Map_Robot_Data.infantry_4_position_y;
-				chassis_tx_data.enemy_state[4].id = Robot_ID_Blue_Sentry;
-				chassis_tx_data.enemy_state[4].hp = Game_Robot_HP.blue_7_robot_HP;
-				chassis_tx_data.enemy_state[4].position_x = Map_Robot_Data.sentry_position_x;
-				chassis_tx_data.enemy_state[4].position_y = Map_Robot_Data.sentry_position_y;
-			}
-			else//À¶·½
-			{
-				chassis_tx_data.enemy_state[0].id = Robot_ID_Red_Hero;
-				chassis_tx_data.enemy_state[0].hp = Game_Robot_HP.red_1_robot_HP;		
-				chassis_tx_data.enemy_state[0].position_x = Map_Robot_Data.hero_position_x;
-				chassis_tx_data.enemy_state[0].position_y = Map_Robot_Data.hero_position_y;
-				chassis_tx_data.enemy_state[1].id = Robot_ID_Red_Engineer;
-				chassis_tx_data.enemy_state[1].hp = Game_Robot_HP.red_2_robot_HP;	
-				chassis_tx_data.enemy_state[1].position_x = Map_Robot_Data.engineer_position_x;
-				chassis_tx_data.enemy_state[1].position_y = Map_Robot_Data.engineer_position_y;
-				chassis_tx_data.enemy_state[2].id = Robot_ID_Red_Infantry3;
-				chassis_tx_data.enemy_state[2].hp = Game_Robot_HP.red_3_robot_HP;	
-				chassis_tx_data.enemy_state[2].position_x = Map_Robot_Data.infantry_3_position_x;
-				chassis_tx_data.enemy_state[2].position_y = Map_Robot_Data.infantry_3_position_y;
-				chassis_tx_data.enemy_state[3].id = Robot_ID_Red_Infantry4;
-				chassis_tx_data.enemy_state[3].hp = Game_Robot_HP.red_4_robot_HP;	
-				chassis_tx_data.enemy_state[3].position_x = Map_Robot_Data.infantry_4_position_x;
-				chassis_tx_data.enemy_state[3].position_y = Map_Robot_Data.infantry_4_position_y;
-				chassis_tx_data.enemy_state[4].id = Robot_ID_Red_Sentry;
-				chassis_tx_data.enemy_state[4].hp = Game_Robot_HP.red_7_robot_HP;
-				chassis_tx_data.enemy_state[4].position_x = Map_Robot_Data.sentry_position_x;
-				chassis_tx_data.enemy_state[4].position_y = Map_Robot_Data.sentry_position_y;
-			}
-			chassis_tx_data.robot_id = Robot_Status.robot_id;
-			memcpy(gimbal_can_send_data,			(uint8_t*)&chassis_tx_data.enemy_state[enemy_i].id,					sizeof(uint8_t));
-			memcpy(gimbal_can_send_data + 1,	(uint8_t*)&chassis_tx_data.enemy_state[enemy_i].hp,					sizeof(uint16_t));
-			memcpy(gimbal_can_send_data + 3,	(uint8_t*)&chassis_tx_data.enemy_state[enemy_i].position_x,	sizeof(uint16_t));
-			memcpy(gimbal_can_send_data + 5,	(uint8_t*)&chassis_tx_data.enemy_state[enemy_i].position_y,	sizeof(uint16_t));
-			memcpy(gimbal_can_send_data + 7,	(uint8_t*)&chassis_tx_data.robot_id,												sizeof(uint8_t));
-			enemy_i++;if(enemy_i > 4) enemy_i = 0;
+
 			break;
 		default:
 			break;

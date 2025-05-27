@@ -162,36 +162,24 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 			case 0x301:
 			{
 				lost_count[CAN_MCU_UP] = 0;
-				//nuc_ui.ui_start 		=	rx_data[0] & (0x01 << 0) ? 1 : 0;
-				nuc_ui.auto_aim 		=	rx_data[0] & (0x01 << 1) ? 1 : 0;
-				nuc_ui.fric_state_ui 	=	rx_data[0] & (0x01 << 2) ? 1 : 0;
-				nuc_ui.Autoaim_Config	=	rx_data[0] & (0x01 << 3) ? 1 : 0;
-				nuc_ui.success			=	rx_data[0] & (0x01 << 4) ? 1 : 0;
-				
-				memcpy((uint8_t*)&chassis_ctrl_data.length,		rx_data + 1,	sizeof(uint8_t));
-//				chassis_ctrl_data.length = 20.0f;
-				memcpy((uint8_t*)&chassis_ctrl_data.jump_mode,	rx_data + 2,	sizeof(uint8_t));
+
+				memcpy((uint8_t*)&chassis_ctrl_data.length,			rx_data		,		sizeof(uint8_t));
+				memcpy((uint8_t*)&chassis_ctrl_data.jump_mode,	rx_data + 1,	sizeof(uint8_t));
+				memcpy((uint8_t*)&nuc_ui.ui_start,							rx_data + 2,	sizeof(uint8_t));
+				memcpy((uint8_t*)&nuc_ui.CHASSIS_V_KEY_SEN,			rx_data + 3,	sizeof(float));
 				if(chassis_ctrl_data.jump_mode == 3)
 				{
 					chassis_ctrl_data.jump_mode = 1;
 					second_jump = 1;
 				}
 				else
-					second_jump = 0;
-				//memcpy((uint8_t*)&nuc_ui.target_number,			rx_data + 3,	sizeof(uint8_t));
-				memcpy((uint8_t*)&nuc_ui.ui_start,			rx_data + 3,	sizeof(uint8_t));
-				memcpy((uint8_t*)&nuc_ui.CHASSIS_V_KEY_SEN,			rx_data + 4,	sizeof(float));
-				
-				if(nuc_ui.ui_start == 1)
-					nuc_ui.ui_start_flag = 1;
-				
+					second_jump = 0;								
 				break;
 			}
 			case 0x302:
 				lost_count[CAN_MCU_UP] = 0;
 				
-				memcpy((uint8_t*)&nuc_ui.distance,				rx_data,		sizeof(float));
-				memcpy((uint8_t*)&nuc_ui.gimbal_6020_INS_angle,	rx_data + 4,	sizeof(float));
+				memcpy((uint8_t*)&nuc_ui.gimbal_6020_INS_angle,	rx_data + 0,	sizeof(float));
 				break;
 
 			case 0x141:

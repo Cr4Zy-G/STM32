@@ -95,7 +95,7 @@
 
 #define Y_POS_PID_KP 500.0f
 #define Y_POS_PID_KI 2.5f
-#define Y_POS_PID_KD 60.0f
+#define Y_POS_PID_KD 100.0f
 #define Y_POS_PID_MAX_OUT 80.0f
 #define Y_POS_PID_MAX_IOUT 10.0f
 
@@ -273,6 +273,7 @@ typedef struct
 	enemy_state_t enemy_state[5];
 	uint16_t shooter_barrel_heat_limit;
 	uint16_t shooter_barrel_cooling_value;
+	uint16_t shooter_17mm_1_barrel_heat;
 } chassis_tx_data_t;
 	
 void ChassisCtrlSet(chassis_move_t *chassis_move_ctrl, chassis_ctrl_t* chassis_ctrl_data);

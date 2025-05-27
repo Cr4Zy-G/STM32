@@ -1306,7 +1306,7 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
         stop_flag = 1;
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_READY && chassis_jump_mode->length <= 0.17f && (Tof_data.dis <= 40 && Tof_data.dis >= 30))
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_READY && chassis_jump_mode->length <= 0.17f && (Tof_data.dis <= 45 && Tof_data.dis >= 30))
     {
 			if(second_jump_cnt == 0)
 				second_jump_cnt = 1;
@@ -1327,12 +1327,12 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
 				second_jump_cnt = 0;
     }
-		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && second_jump_cnt >= 320 && second_jump == 1)//second_jump_cnt >= 320
+		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && second_jump_cnt >= 330 && second_jump == 1)//second_jump_cnt >= 320
 		{
 			  chassis_jump_mode->jump_mode = JUMP_STRETCH_2;
 				second_jump_cnt = 0;
 		}
-		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_STRETCH_2 && chassis_jump_mode->length >= 0.22f)
+		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_STRETCH_2 && chassis_jump_mode->length >= 0.24f)
     {
         chassis_jump_mode->jump_mode = JUMP_SHRINK_2;//Shrink leg
     }
@@ -1370,22 +1370,22 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 					chassis_move.MaxSpeed = 3.0f;
 				}
 				//根据支持力判断离地状态
-				if (chassis_jump_mode->L_supporting_force < 15.0f && chassis_jump_mode->R_supporting_force < 15.0f)
+				if (chassis_jump_mode->L_supporting_force < 30.0f && chassis_jump_mode->R_supporting_force < 30.0f)
         {
            chassis_move.lqr_mode = LQR_LIFTOFF;
 					if(chassis_move.lqr_mode_last == LQR_NORMAL) buffer_flag = 1;
         }
-				else if (chassis_jump_mode->L_supporting_force < 15.0f && chassis_jump_mode->R_supporting_force >= 15.0f)
+				else if (chassis_jump_mode->L_supporting_force < 30.0f && chassis_jump_mode->R_supporting_force >= 30.0f)
 				{
 					chassis_move.lqr_mode = LQR_LEFT_LIFTOFF;
 					if(chassis_move.lqr_mode_last == LQR_NORMAL) buffer_flag = 3;
 				}
-				else if (chassis_jump_mode->L_supporting_force >= 15.0f && chassis_jump_mode->R_supporting_force < 15.0f)
+				else if (chassis_jump_mode->L_supporting_force >= 30.0f && chassis_jump_mode->R_supporting_force < 30.0f)
 				{
 					chassis_move.lqr_mode = LQR_RIGHT_LIFTOFF;
 					if(chassis_move.lqr_mode_last == LQR_NORMAL) buffer_flag = 4;
 				}
-				else if(chassis_jump_mode->L_supporting_force > 15.0f && chassis_jump_mode->R_supporting_force > 15.0f)
+				else if(chassis_jump_mode->L_supporting_force > 30.0f && chassis_jump_mode->R_supporting_force > 30.0f)
 				{
 					chassis_move.lqr_mode = LQR_NORMAL;
 					
@@ -1395,10 +1395,10 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				if(buffer_flag == 1)	//离地
 				{
 					L_y_pos_speed_pid.kp = Y_POS_PID_KP;
-					L_y_pos_speed_pid.kd = -60.0;
+					L_y_pos_speed_pid.kd = -200.0;
 					L_y_pos_speed_pid.ki = 0.0f;
 					R_y_pos_speed_pid.kp = Y_POS_PID_KP;
-					R_y_pos_speed_pid.kd = -60.0;
+					R_y_pos_speed_pid.kd = -200.0;
 					R_y_pos_speed_pid.ki = 0.0f;
 					L_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 					R_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
@@ -1428,7 +1428,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				else if(buffer_flag == 3)	//左腿离地
 				{
 					L_y_pos_speed_pid.kp = Y_POS_PID_KP;
-					L_y_pos_speed_pid.kd = -50.0;
+					L_y_pos_speed_pid.kd = -200.0;
 					L_y_pos_speed_pid.ki = 0.0f;
 					R_y_pos_speed_pid.kp = Y_POS_PID_KP;
 					R_y_pos_speed_pid.kd = -Y_POS_PID_KD;
@@ -1442,7 +1442,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 					L_y_pos_speed_pid.kd = -Y_POS_PID_KD;
 					L_y_pos_speed_pid.ki = 0.0f;
 					R_y_pos_speed_pid.kp = Y_POS_PID_KP;
-					R_y_pos_speed_pid.kd = -50.0;
+					R_y_pos_speed_pid.kd = -200.0;
 					R_y_pos_speed_pid.ki = 0.0f;
 					L_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 					R_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;

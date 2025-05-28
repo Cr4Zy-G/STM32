@@ -144,19 +144,23 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 						chassis_ctrl_data.wz_set += 0.66f * 12.0f;
 				}
 				//根据超电容量进行限速
-//				if(cap.capacitance < 0.6f && cap.capacitance > 0.25f)
-//				{
-//					//容量为25%时速度期望值为原定40%
-//					chassis_ctrl_data.vx_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
-//					chassis_ctrl_data.vy_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
-//					chassis_ctrl_data.wz_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
-//				}
-//				else if(cap.capacitance <= 0.25f)
-//				{
-//					chassis_ctrl_data.vx_set = 0.0f;
-//					chassis_ctrl_data.vy_set = 0.0f;
-//					chassis_ctrl_data.wz_set = 0.0f;
-//				}
+//				if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
+//					cap.capacitance = 0.5f;
+				if(cap.capacitance < 0.6f && cap.capacitance > 0.25f)
+				{
+					//容量为25%时速度期望值为原定40%
+					chassis_ctrl_data.vx_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
+					chassis_ctrl_data.vy_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
+					chassis_ctrl_data.wz_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
+				}
+				else if(cap.capacitance <= 0.25f)
+				{
+					chassis_ctrl_data.vx_set = 0.0f;
+					chassis_ctrl_data.vy_set = 0.0f;
+					chassis_ctrl_data.wz_set = 0.0f;
+				}
+				if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
+					cap.capacitance = 0.5f;
 				break;
             }
 			case 0x301:

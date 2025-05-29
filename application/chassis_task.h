@@ -95,7 +95,7 @@
 
 #define Y_POS_PID_KP 500.0f
 #define Y_POS_PID_KI 2.5f
-#define Y_POS_PID_KD 100.0f
+#define Y_POS_PID_KD 140.0f
 #define Y_POS_PID_MAX_OUT 80.0f
 #define Y_POS_PID_MAX_IOUT 10.0f
 

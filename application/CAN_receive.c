@@ -133,9 +133,9 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 				//根据功率限制改变小陀螺转速（后续可通过键盘控制吃超电提高转速）
 				if(Robot_Status.chassis_power_limit >= 40.0f && Robot_Status.chassis_power_limit <= 125.0f)
 				{
-					chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * (9.0f + 0.1466667f * (Robot_Status.chassis_power_limit - 45.0f));// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
+					chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * (9.0f + 0.12f * (Robot_Status.chassis_power_limit - 45.0f));// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
 				  if(chassis_ctrl_data.RotateFlag)
-						chassis_ctrl_data.wz_set += 0.66f *  (9.0f + 0.1466667f * (Robot_Status.chassis_power_limit - 45.0f));
+						chassis_ctrl_data.wz_set += 0.66f *  (9.0f + 0.12f * (Robot_Status.chassis_power_limit - 45.0f));
 				}
 				else
 				{
@@ -144,8 +144,6 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 						chassis_ctrl_data.wz_set += 0.66f * 12.0f;
 				}
 				//根据超电容量进行限速
-//				if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
-//					cap.capacitance = 0.5f;
 				if(cap.capacitance < 0.6f && cap.capacitance > 0.25f)
 				{
 					//容量为25%时速度期望值为原定40%
@@ -159,8 +157,8 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 					chassis_ctrl_data.vy_set = 0.0f;
 					chassis_ctrl_data.wz_set = 0.0f;
 				}
-				if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
-					cap.capacitance = 0.5f;
+//				if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
+//					cap.capacitance = 0.5f;
 				break;
             }
 			case 0x301:
@@ -171,13 +169,15 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 				memcpy((uint8_t*)&chassis_ctrl_data.jump_mode,	rx_data + 1,	sizeof(uint8_t));
 				memcpy((uint8_t*)&nuc_ui.ui_start,							rx_data + 2,	sizeof(uint8_t));
 				memcpy((uint8_t*)&nuc_ui.CHASSIS_V_KEY_SEN,			rx_data + 3,	sizeof(float));
+				memcpy((uint8_t*)&chassis_ctrl_data.cap_switch,						rx_data + 7,	sizeof(uint8_t));
 				if(chassis_ctrl_data.jump_mode == 3)
 				{
 					chassis_ctrl_data.jump_mode = 1;
 					second_jump = 1;
 				}
 				else
-					second_jump = 0;								
+					second_jump = 0;			
+				
 				break;
 			}
 			case 0x302:

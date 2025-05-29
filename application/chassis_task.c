@@ -1395,10 +1395,10 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				if(buffer_flag == 1)	//燭華
 				{
 					L_y_pos_speed_pid.kp = Y_POS_PID_KP;
-					L_y_pos_speed_pid.kd = -200.0;
+					L_y_pos_speed_pid.kd = -300.0;
 					L_y_pos_speed_pid.ki = 0.0f;
 					R_y_pos_speed_pid.kp = Y_POS_PID_KP;
-					R_y_pos_speed_pid.kd = -200.0;
+					R_y_pos_speed_pid.kd = -300.0;
 					R_y_pos_speed_pid.ki = 0.0f;
 					L_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 					R_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
@@ -1428,7 +1428,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				else if(buffer_flag == 3)	//酘虯燭華
 				{
 					L_y_pos_speed_pid.kp = Y_POS_PID_KP;
-					L_y_pos_speed_pid.kd = -200.0;
+					L_y_pos_speed_pid.kd = -300.0;
 					L_y_pos_speed_pid.ki = 0.0f;
 					R_y_pos_speed_pid.kp = Y_POS_PID_KP;
 					R_y_pos_speed_pid.kd = -Y_POS_PID_KD;
@@ -1442,7 +1442,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 					L_y_pos_speed_pid.kd = -Y_POS_PID_KD;
 					L_y_pos_speed_pid.ki = 0.0f;
 					R_y_pos_speed_pid.kp = Y_POS_PID_KP;
-					R_y_pos_speed_pid.kd = -200.0;
+					R_y_pos_speed_pid.kd = -300.0;
 					R_y_pos_speed_pid.ki = 0.0f;
 					L_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 					R_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
@@ -1653,6 +1653,8 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
 	
 		abs_limit(&speed_error, 1.4f);	//論埲最僅
+		if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
+			abs_limit(&speed_error, 0.7f);
 		
 		abs_limit(&yaw_dot_pos_error, 1.0f);
 

@@ -91,7 +91,7 @@ typedef struct
 	uint8_t get_save;						  //从云台获取自救标志位，1为启动
 	uint8_t tan_flag;						  //探头标志位,1左 2右
 	uint8_t dance_flag;						//娱乐跳舞标志位
-
+	uint8_t cap_switch;
 	chassis_follow_mode_e chassis_follow_mode;
 	chassis_follow_mode_e last_chassis_follow_mode;
 		

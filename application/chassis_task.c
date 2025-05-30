@@ -87,6 +87,8 @@ uint8_t success = 0;
 uint16_t safe_cnt,wait_cnt,wait_time;
 uint8_t second_jump = 0;
 uint16_t second_jump_cnt = 0;
+uint8_t cap_flag = 0;	//根据超电容量控制加速度，0阶跃1斜坡
+uint16_t yaw_limit_cnt = 0;//yaw轴从移动旋转到原地旋转切换延时
 
 fp32 vx_set_channel, last_vx_channel;  //remote_control
 fp32 x_pos = 0.0f, v_set = 0.0f; 			
@@ -1653,8 +1655,17 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
 	
 		abs_limit(&speed_error, 1.4f);	//阶跃程度
-		if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
+		if(cap.capacitance <= 0.20f && cap_flag == 0) 
+		{
+			cap_flag = 1;	
+		}
+		else if(cap_flag == 1 && cap.capacitance > 0.40f)
+			cap_flag = 0;
+		if(cap_flag == 1)
 			abs_limit(&speed_error, 0.7f);
+		
+		if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
+			abs_limit(&speed_error, 0.8f);
 		
 		abs_limit(&yaw_dot_pos_error, 1.0f);
 
@@ -1847,6 +1858,14 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
 					chassis_ctrl_data->wz_set *= 0.85f;
 					chassis_ctrl_data->v_set *= 1.2f;
 				}
+//				if(chassis_ctrl_data->RotateFlag == 0)
+//				{
+//					chassis_ctrl_data->wz_set *= 0.85f;
+//				}
+//				if(chassis_ctrl_data->v_set != 0 && chassis_ctrl_data->RotateFlag == 1)
+//				{
+//						chassis_ctrl_data->v_set *= 1.2f;
+//				}
 				yaw_dot_pos = chassis_ctrl_data->wz_set;
 				fp32 cosf32 = arm_cos_f32((chassis_ctrl_data->dire_err-100) * ANGLE_TO_RAD);
         chassis_ctrl_data->v_set *= cosf32;

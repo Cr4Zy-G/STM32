@@ -3,7 +3,7 @@
 <title>Static Call Graph - [Chasis_Demo\Chasis_Demo.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image Chasis_Demo\Chasis_Demo.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Thu May 29 15:48:32 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Fri May 30 19:25:04 2025
 <BR><P>
 <H3>Maximum Stack Usage =        392 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -712,8 +712,8 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__hardfp_asinf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_angle
-<LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AHRS_init
+<BR>[Called By]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AHRS_init
+<LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_angle
 </UL>
 
 <P><STRONG><a name="[94]"></a>AHRS_atan2f</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, ahrs_middleware.o(.text.AHRS_atan2f))
@@ -721,8 +721,8 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__hardfp_atan2f
 </UL>
-<BR>[Called By]<UL><LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_angle
-<LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AHRS_init
+<BR>[Called By]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AHRS_init
+<LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_angle
 </UL>
 
 <P><STRONG><a name="[96]"></a>AHRS_cosf</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, ahrs_middleware.o(.text.AHRS_cosf))
@@ -1264,7 +1264,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_CAN_IRQHandler
 </UL>
 
-<P><STRONG><a name="[d8]"></a>HAL_CAN_RxFifo0MsgPendingCallback</STRONG> (Thumb, 1160 bytes, Stack size 56 bytes, can_receive.o(.text.HAL_CAN_RxFifo0MsgPendingCallback))
+<P><STRONG><a name="[d8]"></a>HAL_CAN_RxFifo0MsgPendingCallback</STRONG> (Thumb, 1048 bytes, Stack size 56 bytes, can_receive.o(.text.HAL_CAN_RxFifo0MsgPendingCallback))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = HAL_CAN_RxFifo0MsgPendingCallback &rArr; DM_ExtractData
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_ExtractData
@@ -2045,8 +2045,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 304 + Unknown Stack Size
 <LI>Call Chain = INS_task &rArr; AHRS_update &rArr; accel_comple_filter &rArr; accel_update_kp_ki &rArr; AHRS_invSqrt &rArr; __hardfp_sqrtf &rArr; __set_errno
 </UL>
-<BR>[Calls]<UL><LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_angle
-<LI><a href="#[150]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AHRS_update
+<BR>[Calls]<UL><LI><a href="#[150]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AHRS_update
 <LI><a href="#[14f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;imu_pwm_set
 <LI><a href="#[14d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BMI088_temperature_read_over
 <LI><a href="#[14c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BMI088_accel_read_over
@@ -2064,6 +2063,7 @@ Global Symbols
 <LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_SPI_Init
 <LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 <LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
+<LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_angle
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> freertos.o(.text.MX_FREERTOS_Init)
 </UL>
@@ -2116,7 +2116,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SelfCheck_Task
 </UL>
 
-<P><STRONG><a name="[15e]"></a>LQRCalc</STRONG> (Thumb, 1832 bytes, Stack size 72 bytes, chassis_task.o(.text.LQRCalc))
+<P><STRONG><a name="[15e]"></a>LQRCalc</STRONG> (Thumb, 1924 bytes, Stack size 72 bytes, chassis_task.o(.text.LQRCalc))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
 <LI>Call Chain = LQRCalc &rArr; ModelPredictCalc &rArr; arm_mat_mult_f32
 </UL>

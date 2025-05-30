@@ -561,10 +561,10 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 //				K21=  4.1920f,K22=  6.7990f,K23=  3.7130f,K24=  2.7452f,K25=-14.1840f,K26= -1.7993f,K27=  -6.2955f,K28= - 1.6697f,K29= -16.0311f,K210=  -2.0534f;
 //				K31= -8.6183f,K32=-11.5068f,K33=-15.3992f,K34=-11.4105f,K35=-57.8699f,K36= -4.5688f,K37=35.8688f,K38= 4.3338f,K39=  -3.3817f,K310=  -0.2462f;
 //				K41= -8.6183f,K42=-11.5068f,K43= -15.3992f,K44= 11.4105f,K45=-57.8699f,K46= -4.5688f,K47=  -3.3817f,K48= - 0.2462f,K49=35.8688f,K410= 4.3338f;
-K11=  7.6111f,K12=  7.6959f,K13= -2.7826f,K14= -2.3901f,K15=-40.6592f,K16= -3.5200f,K17=-25.2865f,K18= -2.2581f,K19=-16.0553f,K110= -0.4000f;
-K21=  7.6111f,K22=  7.6959f,K23=  2.7826f,K24=  2.3901f,K25=-40.6592f,K26= -3.5200f,K27=-16.0553f,K28= -0.4000f,K29=-25.2865f,K210= -2.2581f;
-K31= -6.0892f,K32= -6.0188f,K33=-12.7737f,K34=-11.4634f,K35=-76.4732f,K36= -7.7611f,K37= 13.3550f,K38=  2.2922f,K39=-15.7338f,K310= -0.5203f;
-K41= -6.0892f,K42= -6.0188f,K43= 12.7737f,K44= 11.4634f,K45=-76.4732f,K46= -7.7611f,K47=-15.7338f,K48= -0.5203f,K49= 13.3550f,K410=  2.2922f;
+K11=  5.6787f,K12=  7.2068f,K13= -2.7826f,K14= -2.3901f,K15=-40.0116f,K16= -3.5009f,K17=-24.9214f,K18= -2.2506f,K19=-15.6902f,K110= -0.3925f;
+K21=  5.6787f,K22=  7.2068f,K23=  2.7826f,K24=  2.3901f,K25=-40.0116f,K26= -3.5009f,K27=-15.6902f,K28= -0.3925f,K29=-24.9214f,K210= -2.2506f;
+K31= -4.4967f,K32= -5.6078f,K33=-12.7737f,K34=-11.4634f,K35=-77.0517f,K36= -7.8721f,K37= 13.0240f,K38=  2.2821f,K39=-16.0648f,K310= -0.5304f;
+K41= -4.4967f,K42= -5.6078f,K43= 12.7737f,K44= 11.4634f,K45=-77.0517f,K46= -7.8721f,K47=-16.0648f,K48= -0.5304f,K49= 13.0240f,K410=  2.2821f;
 			}
     }
     else if (chassis_move_LQR->lqr_mode == LQR_LIFTOFF)		//离地模式，仅保持腿摆角收敛
@@ -824,6 +824,8 @@ static void ChassisFeedbackUpdate(chassis_move_t *chassis_move_update)
     chassis_move_update->xb_dot = chassis_move_update->x_dot + 0.5f * (chassis_move_update->Left_leg.length*cosLtheta*chassis_move_update->L_theta_dot + chassis_move_update->Right_leg.length*cosRtheta*chassis_move_update->R_theta_dot) + \
                                   0.5f * (chassis_move_update->Left_leg.length_dot*sinLtheta + chassis_move_update->Right_leg.length_dot*sinRtheta);
 		chassis_move_update->yaw_dot = *(chassis_move_update->chassis_INS_gyro + INS_GYRO_Z_ADDRESS_OFFSET);
+//		chassis_move_update->yaw_dot =	(-arm_sin_f32(chassis_move_update->roll_dot) / arm_cos_f32(chassis_move_update->psi_dot)) * chassis_move_update->psi_dot + arm_cos_f32(chassis_move_update->roll_dot) / arm_cos_f32(chassis_move_update->psi_dot) * chassis_move_update->yaw_dot;
+		
 		chassis_move_update->cen_accel = chassis_move_update->yaw_dot * chassis_move_update->yaw_dot * 0.208f;
 		
     chassis_move_update->chassis_KF.MeasuredVector[0] = chassis_move_update->xb_dot;
@@ -1654,12 +1656,14 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		float yaw_dot_pos_error = chassis_move_LQR->yaw_dot - yaw_dot_pos;
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
 	
-		abs_limit(&speed_error, 1.4f);	//阶跃程度
-		if(cap.capacitance <= 0.20f && cap_flag == 0) 
+		abs_limit(&speed_error, 1.2f);	//阶跃程度
+		if(chassis_ctrl_data.cap_unfreeze == 1)//按下c切换斜坡
+			abs_limit(&speed_error, 0.7f);	
+		if(cap.capacitance <= 0.20f && cap_flag == 0) //超电容量低自动切换斜坡
 		{
 			cap_flag = 1;	
 		}
-		else if(cap_flag == 1 && cap.capacitance > 0.40f)
+		else if(cap_flag == 1 && cap.capacitance > 0.40f)//20~40为缓冲区
 			cap_flag = 0;
 		if(cap_flag == 1)
 			abs_limit(&speed_error, 0.7f);

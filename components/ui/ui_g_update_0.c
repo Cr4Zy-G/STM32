@@ -8,8 +8,8 @@
 #define FRAME_ID 0
 #define GROUP_ID 1
 #define START_ID 0
-#define OBJ_NUM 5
-#define FRAME_OBJ_NUM 5
+#define OBJ_NUM 7
+#define FRAME_OBJ_NUM 7
 
 CAT(ui_, CAT(FRAME_OBJ_NUM, _frame_t)) ui_g_update_0;
 ui_interface_arc_t *ui_g_update_capacitance = (ui_interface_arc_t *)&(ui_g_update_0.data[0]);
@@ -17,6 +17,8 @@ ui_interface_arc_t *ui_g_update_chassis = (ui_interface_arc_t *)&(ui_g_update_0.
 ui_interface_number_t *ui_g_update_pitch_angle = (ui_interface_number_t *)&(ui_g_update_0.data[2]);
 ui_interface_line_t *ui_g_update_pitch_angle_zero = (ui_interface_line_t *)&(ui_g_update_0.data[3]);
 ui_interface_line_t *ui_g_update_bullet = (ui_interface_line_t *)&(ui_g_update_0.data[4]);
+ui_interface_rect_t *ui_g_update_autoaim = (ui_interface_rect_t *)&(ui_g_update_0.data[5]);
+ui_interface_round_t *ui_g_update_buff = (ui_interface_round_t *)&(ui_g_update_0.data[6]);
 
 void _ui_init_g_update_0() {
     for (int i = 0; i < OBJ_NUM; i++) {
@@ -78,12 +80,27 @@ void _ui_init_g_update_0() {
     ui_g_update_bullet->color = 2;
     ui_g_update_bullet->width = 20;
 
-
+	  ui_g_update_autoaim->figure_tpye = 1;
+    ui_g_update_autoaim->layer = 0;
+    ui_g_update_autoaim->start_x = 1070;
+    ui_g_update_autoaim->start_y = 537;
+    ui_g_update_autoaim->color = 2;
+    ui_g_update_autoaim->width = 20;
+    ui_g_update_autoaim->end_x = 1076;
+    ui_g_update_autoaim->end_y = 543;
+		
+		ui_g_update_buff->figure_tpye = 2;
+    ui_g_update_buff->layer = 0;
+    ui_g_update_buff->r = 10;
+    ui_g_update_buff->start_x = 1070;
+    ui_g_update_buff->start_y = 540;
+    ui_g_update_buff->color = 2;
+    ui_g_update_buff->width = 0;//10
     CAT(ui_proc_, CAT(FRAME_OBJ_NUM, _frame))(&ui_g_update_0);
     SEND_MESSAGE((uint8_t *) &ui_g_update_0, sizeof(ui_g_update_0));
 }
 
-void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_angle, uint16_t bullet, float speed_mode, uint8_t autoaim_mode) {
+void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_angle, uint16_t bullet, float speed_mode, uint8_t autoaim_mode, uint8_t auto_aim) {
     for (int i = 0; i < OBJ_NUM; i++) {
         ui_g_update_0.data[i].operate_tpyel = 2;
     }
@@ -107,12 +124,37 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
 	//pitch角度值
 	ui_g_update_pitch_angle->number = pitch_angle * 1000;//(int)(pitch_angle * 1000)
 	//子弹
-	if(bullet > 100) bullet = 100;
-	if(bullet < 0) bullet = 0;
-	ui_g_update_bullet->end_y = 390 + 310 * bullet / 100.0f;
+	if(bullet > 200) bullet = 0;
+	ui_g_update_bullet->end_y = 390 + 300 * bullet / 200.0f;
 	//自瞄模式
-	if(autoaim_mode == 1) ui_g_update_bullet->color = 4;//打符，紫色
-	else ui_g_update_bullet->color = 2;//打车,绿色
+	if(autoaim_mode == 0) 
+	{
+		ui_g_update_autoaim->width = 20;
+		ui_g_update_buff->width = 0;
+	}
+	else if(autoaim_mode == 1)
+	{
+		ui_g_update_autoaim->width = 0;
+		ui_g_update_buff->width = 10;
+		ui_g_update_buff->color = 2;
+	}
+	else if(autoaim_mode == 2)
+	{
+		ui_g_update_autoaim->width = 0;
+		ui_g_update_buff->width = 10;
+		ui_g_update_buff->color = 6;
+	}
+	//自瞄状态
+	if(auto_aim)
+	{
+		ui_g_update_autoaim->color = 5;
+		ui_g_update_buff->color = 5;
+	}
+	else
+	{
+		ui_g_update_autoaim->color = 2;
+		ui_g_update_buff->color = 6;
+	}
 	//地平线
 	float horizon = 540 - 16.5f * pitch_angle;
 	if(horizon > 700) horizon = 700;

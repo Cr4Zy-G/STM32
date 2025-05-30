@@ -170,7 +170,6 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 				memcpy((uint8_t*)&chassis_ctrl_data.jump_mode,	rx_data + 1,	sizeof(uint8_t));
 				memcpy((uint8_t*)&nuc_ui.ui_start,							rx_data + 2,	sizeof(uint8_t));
 				memcpy((uint8_t*)&nuc_ui.CHASSIS_V_KEY_SEN,			rx_data + 3,	sizeof(float));
-				memcpy((uint8_t*)&chassis_ctrl_data.cap_switch,						rx_data + 7,	sizeof(uint8_t));
 				if(chassis_ctrl_data.jump_mode == 3)
 				{
 					chassis_ctrl_data.jump_mode = 1;
@@ -179,12 +178,17 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 				else
 					second_jump = 0;			
 				
+				chassis_ctrl_data.cap_switch			=	rx_data[7] & (0x01 << 0) ? 1 : 0;
+				chassis_ctrl_data.cap_unfreeze		=	rx_data[7] & (0x01 << 1) ? 1 : 0;
+				
 				break;
 			}
 			case 0x302:
 				lost_count[CAN_MCU_UP] = 0;
 				
 				memcpy((uint8_t*)&nuc_ui.gimbal_6020_INS_angle,	rx_data + 0,	sizeof(float));
+				memcpy((uint8_t*)&nuc_ui.auto_aim,							rx_data + 4,	sizeof(uint8_t));
+				memcpy((uint8_t*)&nuc_ui.autoaim_mode,					rx_data + 5,	sizeof(uint8_t));
 				break;
 
 			case 0x141:

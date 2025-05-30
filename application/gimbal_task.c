@@ -65,6 +65,7 @@ void GimCanUpdate(uint16_t can_id)
 			chassis_tx_data.if_attacked = ((attacked_cnt > 0) << 7) | Hurt_Data.armor_id;
 			chassis_tx_data.shooter_barrel_heat_limit = Robot_Status.shooter_barrel_heat_limit;
 			chassis_tx_data.shooter_barrel_cooling_value = Robot_Status.shooter_barrel_cooling_value;
+			chassis_tx_data.robot_id = Robot_Status.robot_id;
 			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.robot_id,											sizeof(uint8_t));
 			memcpy(gimbal_can_send_data + 1,	(uint8_t*)&chassis_tx_data.if_attacked,										sizeof(uint8_t));
 			memcpy(gimbal_can_send_data + 2,	(uint8_t*)&chassis_tx_data.stage_remain_time,							sizeof(uint16_t));

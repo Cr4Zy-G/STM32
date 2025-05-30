@@ -92,6 +92,7 @@ typedef struct
 	uint8_t tan_flag;						  //探头标志位,1左 2右
 	uint8_t dance_flag;						//娱乐跳舞标志位
 	uint8_t cap_switch;
+	uint8_t cap_unfreeze;
 	chassis_follow_mode_e chassis_follow_mode;
 	chassis_follow_mode_e last_chassis_follow_mode;
 		
@@ -121,7 +122,7 @@ typedef struct
 	uint8_t ui_start;
 	uint8_t ui_start_flag;
 	uint8_t auto_aim;
-	
+	uint8_t autoaim_mode;
 }nuc_ui_t;
 
 typedef struct

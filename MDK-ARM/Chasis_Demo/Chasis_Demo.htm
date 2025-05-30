@@ -3,7 +3,7 @@
 <title>Static Call Graph - [Chasis_Demo\Chasis_Demo.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image Chasis_Demo\Chasis_Demo.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Fri May 30 19:25:04 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Sat May 31 03:05:50 2025
 <BR><P>
 <H3>Maximum Stack Usage =        392 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -1148,7 +1148,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_task
 </UL>
 
-<P><STRONG><a name="[cd]"></a>GimCanUpdate</STRONG> (Thumb, 270 bytes, Stack size 16 bytes, gimbal_task.o(.text.GimCanUpdate))
+<P><STRONG><a name="[cd]"></a>GimCanUpdate</STRONG> (Thumb, 276 bytes, Stack size 16 bytes, gimbal_task.o(.text.GimCanUpdate))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = GimCanUpdate
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_accel_data_point
@@ -1264,7 +1264,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_CAN_IRQHandler
 </UL>
 
-<P><STRONG><a name="[d8]"></a>HAL_CAN_RxFifo0MsgPendingCallback</STRONG> (Thumb, 1048 bytes, Stack size 56 bytes, can_receive.o(.text.HAL_CAN_RxFifo0MsgPendingCallback))
+<P><STRONG><a name="[d8]"></a>HAL_CAN_RxFifo0MsgPendingCallback</STRONG> (Thumb, 1068 bytes, Stack size 56 bytes, can_receive.o(.text.HAL_CAN_RxFifo0MsgPendingCallback))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = HAL_CAN_RxFifo0MsgPendingCallback &rArr; DM_ExtractData
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_ExtractData
@@ -2116,7 +2116,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SelfCheck_Task
 </UL>
 
-<P><STRONG><a name="[15e]"></a>LQRCalc</STRONG> (Thumb, 1924 bytes, Stack size 72 bytes, chassis_task.o(.text.LQRCalc))
+<P><STRONG><a name="[15e]"></a>LQRCalc</STRONG> (Thumb, 1948 bytes, Stack size 72 bytes, chassis_task.o(.text.LQRCalc))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
 <LI>Call Chain = LQRCalc &rArr; ModelPredictCalc &rArr; arm_mat_mult_f32
 </UL>
@@ -2580,8 +2580,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_task
 </UL>
 
-<P><STRONG><a name="[65]"></a>UI_task</STRONG> (Thumb, 292 bytes, Stack size 0 bytes, referee_ui_task.o(.text.UI_task))
-<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = UI_task &rArr; vTaskDelay &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
+<P><STRONG><a name="[65]"></a>UI_task</STRONG> (Thumb, 296 bytes, Stack size 8 bytes, referee_ui_task.o(.text.UI_task))
+<BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = UI_task &rArr; vTaskDelay &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
 <BR>[Calls]<UL><LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vTaskDelay
 <LI><a href="#[199]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_update_g_update_0
@@ -2693,20 +2693,20 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UI_task
 </UL>
 
-<P><STRONG><a name="[198]"></a>_ui_init_g_update_0</STRONG> (Thumb, 360 bytes, Stack size 8 bytes, ui_g_update_0.o(.text._ui_init_g_update_0))
+<P><STRONG><a name="[198]"></a>_ui_init_g_update_0</STRONG> (Thumb, 470 bytes, Stack size 8 bytes, ui_g_update_0.o(.text._ui_init_g_update_0))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = _ui_init_g_update_0 &rArr; HAL_UART_Transmit_DMA &rArr; HAL_DMA_Start_IT
 </UL>
 <BR>[Calls]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit_DMA
-<LI><a href="#[1a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_proc_5_frame
+<LI><a href="#[19e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_proc_7_frame
 </UL>
 <BR>[Called By]<UL><LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UI_task
 </UL>
 
-<P><STRONG><a name="[199]"></a>_ui_update_g_update_0</STRONG> (Thumb, 560 bytes, Stack size 16 bytes, ui_g_update_0.o(.text._ui_update_g_update_0))
-<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = _ui_update_g_update_0 &rArr; HAL_UART_Transmit_DMA &rArr; HAL_DMA_Start_IT
+<P><STRONG><a name="[199]"></a>_ui_update_g_update_0</STRONG> (Thumb, 728 bytes, Stack size 24 bytes, ui_g_update_0.o(.text._ui_update_g_update_0))
+<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = _ui_update_g_update_0 &rArr; HAL_UART_Transmit_DMA &rArr; HAL_DMA_Start_IT
 </UL>
 <BR>[Calls]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit_DMA
-<LI><a href="#[1a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_proc_5_frame
+<LI><a href="#[19e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_proc_7_frame
 </UL>
 <BR>[Called By]<UL><LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UI_task
 </UL>
@@ -3184,16 +3184,16 @@ Global Symbols
 <P><STRONG><a name="[1a0]"></a>ui_proc_5_frame</STRONG> (Thumb, 142 bytes, Stack size 8 bytes, ui_interface.o(.text.ui_proc_5_frame))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = ui_proc_5_frame
 </UL>
-<BR>[Called By]<UL><LI><a href="#[199]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_update_g_update_0
-<LI><a href="#[198]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_init_g_update_0
-<LI><a href="#[196]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_init_g_PitchAngle_0
+<BR>[Called By]<UL><LI><a href="#[196]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_init_g_PitchAngle_0
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_init_g_SightBead_1
 </UL>
 
 <P><STRONG><a name="[19e]"></a>ui_proc_7_frame</STRONG> (Thumb, 142 bytes, Stack size 8 bytes, ui_interface.o(.text.ui_proc_7_frame))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = ui_proc_7_frame
 </UL>
-<BR>[Called By]<UL><LI><a href="#[193]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_init_g_SightBead_0
+<BR>[Called By]<UL><LI><a href="#[199]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_update_g_update_0
+<LI><a href="#[198]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_init_g_update_0
+<LI><a href="#[193]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_init_g_SightBead_0
 <LI><a href="#[192]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_ui_init_g_CAP_0
 </UL>
 

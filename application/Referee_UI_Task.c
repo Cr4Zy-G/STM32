@@ -49,9 +49,9 @@ void UI_task(void const* argument)
 			cap_target_angle = 125.0f - cap.capacitance * 70.0f;
 			// --- ÐÂÔö£º»º¶¯×·Öð ---
 			cap_angle += (cap_target_angle - cap_angle) * 0.5f;
-			_ui_update_g_update_0(cap_angle, motor_measure_gimbal[0].ecd, nuc_ui.gimbal_6020_INS_angle, Projectile_Allowance.projectile_allowance_17mm, nuc_ui.CHASSIS_V_KEY_SEN, nuc_ui.Autoaim_Config);
+			_ui_update_g_update_0(cap_angle, motor_measure_gimbal[0].ecd, nuc_ui.gimbal_6020_INS_angle, Projectile_Allowance.projectile_allowance_17mm, nuc_ui.CHASSIS_V_KEY_SEN, nuc_ui.autoaim_mode, nuc_ui.auto_aim);
 			
-			vTaskDelay(20);
+			vTaskDelay(50);
 			
 			if(nuc_ui.ui_start == 2)
 			{

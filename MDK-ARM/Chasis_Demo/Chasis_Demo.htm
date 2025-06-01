@@ -3,7 +3,7 @@
 <title>Static Call Graph - [Chasis_Demo\Chasis_Demo.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image Chasis_Demo\Chasis_Demo.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Sat May 31 03:05:50 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Mon Jun  2 00:40:15 2025
 <BR><P>
 <H3>Maximum Stack Usage =        392 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -896,7 +896,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ChassisMotoSend
 </UL>
 
-<P><STRONG><a name="[b0]"></a>CAN_cmd_joint_1</STRONG> (Thumb, 92 bytes, Stack size 24 bytes, chassis_can_task.o(.text.CAN_cmd_joint_1))
+<P><STRONG><a name="[b0]"></a>CAN_cmd_joint_1</STRONG> (Thumb, 88 bytes, Stack size 24 bytes, chassis_can_task.o(.text.CAN_cmd_joint_1))
 <BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = CAN_cmd_joint_1 &rArr; MIT_CtrlMotor &rArr; HAL_CAN_AddTxMessage
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MIT_CtrlMotor
@@ -904,7 +904,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ChassisMotoSend
 </UL>
 
-<P><STRONG><a name="[b2]"></a>CAN_cmd_joint_2</STRONG> (Thumb, 92 bytes, Stack size 24 bytes, chassis_can_task.o(.text.CAN_cmd_joint_2))
+<P><STRONG><a name="[b2]"></a>CAN_cmd_joint_2</STRONG> (Thumb, 88 bytes, Stack size 24 bytes, chassis_can_task.o(.text.CAN_cmd_joint_2))
 <BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = CAN_cmd_joint_2 &rArr; MIT_CtrlMotor &rArr; HAL_CAN_AddTxMessage
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MIT_CtrlMotor
@@ -942,7 +942,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_task
 </UL>
 
-<P><STRONG><a name="[b8]"></a>ChassisMotoSend</STRONG> (Thumb, 1468 bytes, Stack size 80 bytes, chassis_can_task.o(.text.ChassisMotoSend))
+<P><STRONG><a name="[b8]"></a>ChassisMotoSend</STRONG> (Thumb, 1412 bytes, Stack size 80 bytes, chassis_can_task.o(.text.ChassisMotoSend))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168<LI>Call Chain = ChassisMotoSend &rArr; vTaskDelay &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CAN_cmd_joint_2
@@ -2067,8 +2067,8 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> freertos.o(.text.MX_FREERTOS_Init)
 </UL>
-<P><STRONG><a name="[152]"></a>JumpModeCtrl</STRONG> (Thumb, 1260 bytes, Stack size 16 bytes, chassis_task.o(.text.JumpModeCtrl))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = JumpModeCtrl
+<P><STRONG><a name="[152]"></a>JumpModeCtrl</STRONG> (Thumb, 1352 bytes, Stack size 24 bytes, chassis_task.o(.text.JumpModeCtrl))
+<BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = JumpModeCtrl
 </UL>
 <BR>[Calls]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;speed_feedback_PID_clear
 </UL>
@@ -2861,7 +2861,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> freertos.o(.rodata..L__const.MX_FREERTOS_Init.os_thread_def_ChassisCANTask)
 </UL>
-<P><STRONG><a name="[6b]"></a>chassis_task</STRONG> (Thumb, 5512 bytes, Stack size 56 bytes, chassis_task.o(.text.chassis_task))
+<P><STRONG><a name="[6b]"></a>chassis_task</STRONG> (Thumb, 5508 bytes, Stack size 56 bytes, chassis_task.o(.text.chassis_task))
 <BR><BR>[Stack]<UL><LI>Max Depth = 224 + Unknown Stack Size
 <LI>Call Chain = chassis_task &rArr; LQRCalc &rArr; ModelPredictCalc &rArr; arm_mat_mult_f32
 </UL>

@@ -4,7 +4,7 @@
 #include <string.h>
 #include "dm_motor.h"
 
-#define SAFE_Torque	2
+#define SAFE_Torque	2.0f
 #define MAX_SEND_Torque 30.0f
 
 //功率
@@ -44,11 +44,11 @@ void ChassisMotoSend(chassis_move_t *chassis_move)
 		//电机反馈失能信号时发送使能指令，同时避免系统尝试发送底盘控制信号导致can2丢包
 	if(chassis_ctrl_data.reset_flag == 1)	//软重启
 	{
-		CAN_cmd_joint_1(0, 0);
+		CAN_cmd_joint_1(0.0f, 0.0f);
 		vTaskDelay(1);
-		CAN_cmd_joint_2(0, 0);
+		CAN_cmd_joint_2(0.0f, 0.0f);
 		vTaskDelay(1);
-		CAN_cmd_chassis(0, 0);
+		CAN_cmd_chassis(0.0f, 0.0f);
 		vTaskDelay(10);
 		__set_FAULTMASK(1);
 		NVIC_SystemReset();
@@ -130,12 +130,12 @@ void ChassisMotoSend(chassis_move_t *chassis_move)
 			{
 				if(send_flag == 1)
 				{
-					CAN_cmd_joint_1(0, 0);
+					CAN_cmd_joint_1(0.0f, 0.0f);
 					send_flag = 2;
 				}
 				else if(send_flag == 2)
 				{
-					CAN_cmd_joint_2(0, 0);
+					CAN_cmd_joint_2(0.0f, 0.0f);
 					send_flag = 0;
 				}
 				send_cnt = 0;
@@ -265,13 +265,13 @@ void ChassisMotoSend(chassis_move_t *chassis_move)
 //		CAN_cmd_chassis(run_ele[0], run_ele[1]);		//跑合轮子时使用
 }
 
-void CAN_cmd_joint_1(int16_t send_data1,int16_t send_data2)
+void CAN_cmd_joint_1(float send_data1,float send_data2)
 {
 	MIT_CtrlMotor(&hcan2,0x01,0,0,0,0,send_data1);
 	MIT_CtrlMotor(&hcan2,0x02,0,0,0,0,send_data2);
 }
 
-void CAN_cmd_joint_2(int16_t send_data3,int16_t send_data4)
+void CAN_cmd_joint_2(float send_data3,float send_data4)
 {
 	MIT_CtrlMotor(&hcan2,0x03,0,0,0,0,send_data3);
 	MIT_CtrlMotor(&hcan2,0x04,0,0,0,0,send_data4);

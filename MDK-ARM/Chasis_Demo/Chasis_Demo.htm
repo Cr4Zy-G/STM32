@@ -3,7 +3,7 @@
 <title>Static Call Graph - [Chasis_Demo\Chasis_Demo.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image Chasis_Demo\Chasis_Demo.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Mon Jun  2 00:40:15 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Mon Jun  2 13:36:08 2025
 <BR><P>
 <H3>Maximum Stack Usage =        392 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -2580,7 +2580,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_task
 </UL>
 
-<P><STRONG><a name="[65]"></a>UI_task</STRONG> (Thumb, 296 bytes, Stack size 8 bytes, referee_ui_task.o(.text.UI_task))
+<P><STRONG><a name="[65]"></a>UI_task</STRONG> (Thumb, 308 bytes, Stack size 8 bytes, referee_ui_task.o(.text.UI_task))
 <BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = UI_task &rArr; vTaskDelay &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
 <BR>[Calls]<UL><LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vTaskDelay
@@ -2693,7 +2693,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UI_task
 </UL>
 
-<P><STRONG><a name="[198]"></a>_ui_init_g_update_0</STRONG> (Thumb, 470 bytes, Stack size 8 bytes, ui_g_update_0.o(.text._ui_init_g_update_0))
+<P><STRONG><a name="[198]"></a>_ui_init_g_update_0</STRONG> (Thumb, 454 bytes, Stack size 8 bytes, ui_g_update_0.o(.text._ui_init_g_update_0))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = _ui_init_g_update_0 &rArr; HAL_UART_Transmit_DMA &rArr; HAL_DMA_Start_IT
 </UL>
 <BR>[Calls]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit_DMA
@@ -2702,7 +2702,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UI_task
 </UL>
 
-<P><STRONG><a name="[199]"></a>_ui_update_g_update_0</STRONG> (Thumb, 728 bytes, Stack size 24 bytes, ui_g_update_0.o(.text._ui_update_g_update_0))
+<P><STRONG><a name="[199]"></a>_ui_update_g_update_0</STRONG> (Thumb, 656 bytes, Stack size 24 bytes, ui_g_update_0.o(.text._ui_update_g_update_0))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = _ui_update_g_update_0 &rArr; HAL_UART_Transmit_DMA &rArr; HAL_DMA_Start_IT
 </UL>
 <BR>[Calls]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit_DMA

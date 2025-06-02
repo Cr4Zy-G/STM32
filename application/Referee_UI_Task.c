@@ -15,6 +15,9 @@
 uint8_t init;
 uint32_t cap_angle;
 float cap_target_angle;
+
+extern chassis_move_t chassis_move;
+
 void UI_task(void const* argument)
 {
 	while(1)
@@ -49,7 +52,7 @@ void UI_task(void const* argument)
 			cap_target_angle = 125.0f - cap.capacitance * 70.0f;
 			// --- ÐÂÔö£º»º¶¯×·Öð ---
 			cap_angle += (cap_target_angle - cap_angle) * 0.5f;
-			_ui_update_g_update_0(cap_angle, motor_measure_gimbal[0].ecd, nuc_ui.gimbal_6020_INS_angle, Projectile_Allowance.projectile_allowance_17mm, nuc_ui.CHASSIS_V_KEY_SEN, nuc_ui.autoaim_mode, nuc_ui.auto_aim);
+			_ui_update_g_update_0(cap_angle, motor_measure_gimbal[0].ecd, nuc_ui.gimbal_6020_INS_angle, Projectile_Allowance.projectile_allowance_17mm, nuc_ui.CHASSIS_V_KEY_SEN, nuc_ui.autoaim_mode, nuc_ui.auto_aim, chassis_move.chassis_KF.xhat.pData[1]);
 			
 			vTaskDelay(50);
 			

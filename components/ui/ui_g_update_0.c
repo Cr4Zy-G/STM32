@@ -15,10 +15,12 @@ CAT(ui_, CAT(FRAME_OBJ_NUM, _frame_t)) ui_g_update_0;
 ui_interface_arc_t *ui_g_update_capacitance = (ui_interface_arc_t *)&(ui_g_update_0.data[0]);
 ui_interface_arc_t *ui_g_update_chassis = (ui_interface_arc_t *)&(ui_g_update_0.data[1]);
 ui_interface_number_t *ui_g_update_pitch_angle = (ui_interface_number_t *)&(ui_g_update_0.data[2]);
-ui_interface_line_t *ui_g_update_pitch_angle_zero = (ui_interface_line_t *)&(ui_g_update_0.data[3]);
+ui_interface_number_t *ui_g_update_speed = (ui_interface_number_t *)&(ui_g_update_0.data[3]);
+//ui_interface_line_t *ui_g_update_pitch_angle_zero = (ui_interface_line_t *)&(ui_g_update_0.data[3]);
 ui_interface_line_t *ui_g_update_bullet = (ui_interface_line_t *)&(ui_g_update_0.data[4]);
 ui_interface_rect_t *ui_g_update_autoaim = (ui_interface_rect_t *)&(ui_g_update_0.data[5]);
 ui_interface_round_t *ui_g_update_buff = (ui_interface_round_t *)&(ui_g_update_0.data[6]);
+
 
 void _ui_init_g_update_0() {
     for (int i = 0; i < OBJ_NUM; i++) {
@@ -62,15 +64,24 @@ void _ui_init_g_update_0() {
     ui_g_update_pitch_angle->number = 0;
     ui_g_update_pitch_angle->width = 2;
 	//
-    ui_g_update_pitch_angle_zero->figure_tpye = 0;
-    ui_g_update_pitch_angle_zero->layer = 0;
-    ui_g_update_pitch_angle_zero->start_x = 567;
-    ui_g_update_pitch_angle_zero->start_y = 540;
-    ui_g_update_pitch_angle_zero->end_x = 610;
-    ui_g_update_pitch_angle_zero->end_y = 540;
-    ui_g_update_pitch_angle_zero->color = 6;
-    ui_g_update_pitch_angle_zero->width = 2;
+//    ui_g_update_pitch_angle_zero->figure_tpye = 0;
+//    ui_g_update_pitch_angle_zero->layer = 0;
+//    ui_g_update_pitch_angle_zero->start_x = 567;
+//    ui_g_update_pitch_angle_zero->start_y = 540;
+//    ui_g_update_pitch_angle_zero->end_x = 610;
+//    ui_g_update_pitch_angle_zero->end_y = 540;
+//    ui_g_update_pitch_angle_zero->color = 6;
+//    ui_g_update_pitch_angle_zero->width = 2;
 
+    ui_g_update_speed->figure_tpye = 5;
+    ui_g_update_speed->layer = 1;
+    ui_g_update_speed->font_size = 20;
+    ui_g_update_speed->start_x = 129;
+    ui_g_update_speed->start_y = 781;
+    ui_g_update_speed->color = 8;
+    ui_g_update_speed->number = 0;
+    ui_g_update_speed->width = 2;
+		
     ui_g_update_bullet->figure_tpye = 0;
     ui_g_update_bullet->layer = 0;
     ui_g_update_bullet->start_x = 620;
@@ -100,7 +111,7 @@ void _ui_init_g_update_0() {
     SEND_MESSAGE((uint8_t *) &ui_g_update_0, sizeof(ui_g_update_0));
 }
 
-void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_angle, uint16_t bullet, float speed_mode, uint8_t autoaim_mode, uint8_t auto_aim) {
+void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_angle, uint16_t bullet, float speed_mode, uint8_t autoaim_mode, uint8_t auto_aim, float speed) {
     for (int i = 0; i < OBJ_NUM; i++) {
         ui_g_update_0.data[i].operate_tpyel = 2;
     }
@@ -156,11 +167,14 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
 		ui_g_update_buff->color = 6;
 	}
 	//地平线
-	float horizon = 540 - 16.5f * pitch_angle;
-	if(horizon > 700) horizon = 700;
-	if(horizon < 380) horizon = 380;
-	ui_g_update_pitch_angle_zero->start_y = horizon;
-	ui_g_update_pitch_angle_zero->end_y = horizon;
+//	float horizon = 540 - 16.5f * pitch_angle;
+//	if(horizon > 700) horizon = 700;
+//	if(horizon < 380) horizon = 380;
+//	ui_g_update_pitch_angle_zero->start_y = horizon;
+//	ui_g_update_pitch_angle_zero->end_y = horizon;
+	
+	//速度
+	ui_g_update_speed->number = speed * 1000;
 	//(int)?
 	
     CAT(ui_proc_, CAT(FRAME_OBJ_NUM, _frame))(&ui_g_update_0);

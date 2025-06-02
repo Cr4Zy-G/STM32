@@ -88,7 +88,7 @@ void GimCanUpdate(uint16_t can_id)
 			gimbal_can_send_data[1] = Game_Status.game_progress;
 			memcpy(gimbal_can_send_data + 2,	(uint8_t*)&chassis_tx_data.shooter_17mm_1_barrel_heat,		sizeof(uint16_t));
 			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.self_angle,										sizeof(float));
-		
+			//chassis_move.chassis_KF.xhat.pData[1]Îªµ×ÅÌËÙ¶È
 
 			break;
 		default:

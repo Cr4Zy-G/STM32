@@ -95,7 +95,7 @@ typedef struct
 	uint8_t cap_unfreeze;
 	chassis_follow_mode_e chassis_follow_mode;
 	chassis_follow_mode_e last_chassis_follow_mode;
-		
+	uint8_t rotate_length_flag;		//南工小鹰版小陀螺
 } chassis_ctrl_t;
 
 typedef struct

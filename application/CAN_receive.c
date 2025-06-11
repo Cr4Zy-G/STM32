@@ -186,9 +186,10 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 			case 0x302:
 				lost_count[CAN_MCU_UP] = 0;
 				
-				memcpy((uint8_t*)&nuc_ui.gimbal_6020_INS_angle,	rx_data + 0,	sizeof(float));
-				memcpy((uint8_t*)&nuc_ui.auto_aim,							rx_data + 4,	sizeof(uint8_t));
-				memcpy((uint8_t*)&nuc_ui.autoaim_mode,					rx_data + 5,	sizeof(uint8_t));
+				memcpy((uint8_t*)&nuc_ui.gimbal_6020_INS_angle,						rx_data + 0,	sizeof(float));
+				memcpy((uint8_t*)&nuc_ui.auto_aim,												rx_data + 4,	sizeof(uint8_t));
+				memcpy((uint8_t*)&nuc_ui.autoaim_mode,										rx_data + 5,	sizeof(uint8_t));
+				memcpy((uint8_t*)&chassis_ctrl_data.rotate_length_flag,		rx_data + 6,	sizeof(uint8_t));
 				break;
 
 			case 0x141:
@@ -333,6 +334,18 @@ void CAN_cmd_joint(int16_t send_data1,int16_t send_data2,int16_t send_data3,int1
 	MIT_CtrlMotor(&hcan2,0x03,0,0,0,0,send_data3);
 	MIT_CtrlMotor(&hcan2,0x04,0,0,0,0,send_data4);
 	vTaskDelay(1);
+}
+
+void CAN_cmd_joint_1(float send_data1,float send_data2)
+{
+	MIT_CtrlMotor(&hcan2,0x01,0,0,0,0,send_data1);
+	MIT_CtrlMotor(&hcan2,0x02,0,0,0,0,send_data2);
+}
+
+void CAN_cmd_joint_2(float send_data3,float send_data4)
+{
+	MIT_CtrlMotor(&hcan2,0x03,0,0,0,0,send_data3);
+	MIT_CtrlMotor(&hcan2,0x04,0,0,0,0,send_data4);
 }
 
 const motor_measure_chassis_t *get_chassis_motor_measure_point(uint8_t i)

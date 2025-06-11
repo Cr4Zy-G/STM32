@@ -30,7 +30,6 @@
 #include "detect_task.h"
 #include "calibrate_task.h"
 #include "chassis_task.h"
-#include "chassis_can_task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -170,8 +169,6 @@ void MX_FREERTOS_Init(void) {
 	osThreadDef(ChassisTask, chassis_task, osPriorityAboveNormal, 0, 512);
 	chassisTaskHandle = osThreadCreate(osThread(ChassisTask), NULL);
 	
-	osThreadDef(ChassisCANTask, chassis_can_task, osPriorityHigh, 0, 128);
-	chassisTaskHandle = osThreadCreate(osThread(ChassisCANTask), NULL);
 
 //	osThreadDef(DETECT, detect_task, osPriorityNormal, 0, 256);
 //	detect_handle = osThreadCreate(osThread(DETECT), NULL);

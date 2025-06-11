@@ -18,7 +18,6 @@
 "chasis_demo\stm32f4xx_hal_timebase_tim.o"
 "chasis_demo\system_stm32f4xx.o"
 "chasis_demo\chassis_task.o"
-"chasis_demo\chassis_can_task.o"
 "chasis_demo\remote_control.o"
 "chasis_demo\can_receive.o"
 "chasis_demo\fivelink.o"

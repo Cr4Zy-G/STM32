@@ -21,17 +21,17 @@ uint16_t send_cnt = 0;	//can发送延时
 uint8_t send_flag = 0;	//发送数据标志，0发轮毂，1发关节12，2发关节34
 uint8_t shrink_flag = 0;	//joint_stop模式下先缓冲后收腿切换标志位,0缓冲1收腿
 
-void chassis_can_task(void const *pvParameters)
-{
-    vTaskDelay(CHASSIS_TASK_INIT_TIME);
-		while(1)
-		{
-			if(send_cnt < 1)
-				send_cnt ++;
-      ChassisMotoSend(&chassis_move);
-      vTaskDelay(1);  //Chassis control frequency is 1kHz
-		}
-}
+//void chassis_can_task(void const *pvParameters)
+//{
+//    vTaskDelay(CHASSIS_TASK_INIT_TIME);
+//		while(1)
+//		{
+//			if(send_cnt < 1)
+//				send_cnt ++;
+//      ChassisMotoSend(&chassis_move);
+//      vTaskDelay(1);  //Chassis control frequency is 1kHz
+//		}
+//}
 
 /**
   * @brief        Joint motor torque value USART sending

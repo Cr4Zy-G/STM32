@@ -79,6 +79,10 @@
 #define Gravity_offset	110.0f
 //驱动轮质量
 #define Wheel_Mass	0.215f
+//收腿力矩
+#define SAFE_Torque	2.0f
+//最大发送力矩
+#define MAX_SEND_Torque 30.0f
 
 //chassi forward, back, left, right key
 //底盘前后左右控制按键
@@ -286,7 +290,7 @@ void BodyFrameToEarthFrame(const float *vecBF, float *vecEF, const float *q);
 void EarthFrameToBodyFrame(const float *vecEF, float *vecBF, const float *q);
 void ChassisSupportiveCal(chassis_move_t *chassis_move_data);
 void GroundAngleCal(chassis_move_t* chassis_move_data);
-//void ChassisMotoSend(chassis_move_t* chassis_move);
+void ChassisMotoSend(chassis_move_t* chassis_move);
 void ChassisSafeDetect(chassis_move_t *chassis_move_check);
 static void JumpSetMode(chassis_move_t *chassis_jump_mode);
 void JumpModeCtrl(chassis_move_t *chassis_jump_mode);
@@ -298,6 +302,8 @@ static void FivelinkReInit(chassis_move_t* chassis_move_init);
 void Chassis_setmode(chassis_ctrl_t * chassis_ctrl_data);
 void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t * chassis_ctrl_data);
 void ModelPredictGetState(chassis_move_t* chassis_get_state, model_predict_t* mp_state);
+void CAN_cmd_joint_1(float send_data1,float send_data2);
+void CAN_cmd_joint_2(float send_data3,float send_data4);
 
 //extern part
 extern chassis_move_t chassis_move;

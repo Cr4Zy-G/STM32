@@ -121,7 +121,7 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
 	if(cap_angle < 55) cap_angle = 55;
 	ui_g_update_capacitance->start_angle = cap_angle;
 	ui_g_update_capacitance->end_angle = 125;
-	if(chassis_ctrl_data.cap_switch == 1) ui_g_update_capacitance->color = 0;
+	if(chassis_ctrl_data.lqr_switch == 1) ui_g_update_capacitance->color = 0;
 	else ui_g_update_capacitance->color = 6;
 	//╣велн╩жц
 	float dif = ((motor_ecd - 32768 - YAW_ECD_ZEROPOINT_BACK) / 65535.0f) * 360 ;//460

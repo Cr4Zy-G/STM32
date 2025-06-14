@@ -237,7 +237,10 @@ void chassis_task(void const *pvParameters)
         else if (chassis_move.chassis_mode == CHASSIS_WHEEL_POWER)     //Only the wheel motor is powerful
         {
             chassis_move.lqr_mode = LQR_NORMAL;
-//						v_set *= 0.5f;
+					
+					if(chassis_ctrl_data.lqr_switch == 0)
+						v_set *= 0.5f;
+					
 						PID_calc(&Creep_speed_pid, chassis_move.xb_dot, v_set);
 						if(chassis_ctrl_data.follow_gimbal == 0)	//非跟头模式清除pid
 							Speed_Feedback_PID_Calc(&Creep_yaw_pid, chassis_ctrl_data.dire_err*ANGLE_TO_RAD, 0, chassis_move.yaw_dot);
@@ -349,7 +352,9 @@ void chassis_task(void const *pvParameters)
         {
 //            Fivelink_VMC_Control(&chassis_move.Left_leg, 0, 0);
 //            Fivelink_VMC_Control(&chassis_move.Right_leg, 0, 0);                                                                              //The expected foot force Fx Fy in vehicle body coordinate system is calculated by VMC data coordinate transformation
-//						v_set *= 0.5f;
+						if(chassis_ctrl_data.lqr_switch == 0)
+							v_set *= 0.5f;
+						
 						PID_calc(&Creep_speed_pid, chassis_move.xb_dot, v_set);
 						if(chassis_ctrl_data.follow_gimbal == 0)	//非跟头模式清除pid
 							Speed_Feedback_PID_Calc(&Creep_yaw_pid, chassis_ctrl_data.dire_err*ANGLE_TO_RAD, 0, chassis_move.yaw_dot);
@@ -573,14 +578,20 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 			}
 			else if(chassis_move_LQR->chassis_mode == CHASSIS_JOINT_POWER)
 			{
-//				K11=  4.1920f,K12=  6.7990f,K13= 3.7130f,K14= -2.7452f,K15=-14.1840f,K16= -1.7993f,K17= -16.0311f,K18= - 2.0534f,K19=  -6.2955f,K110=  -1.6697f;
-//				K21=  4.1920f,K22=  6.7990f,K23=  3.7130f,K24=  2.7452f,K25=-14.1840f,K26= -1.7993f,K27=  -6.2955f,K28= - 1.6697f,K29= -16.0311f,K210=  -2.0534f;
-//				K31= -8.6183f,K32=-11.5068f,K33=-15.3992f,K34=-11.4105f,K35=-57.8699f,K36= -4.5688f,K37=35.8688f,K38= 4.3338f,K39=  -3.3817f,K310=  -0.2462f;
-//				K41= -8.6183f,K42=-11.5068f,K43= -15.3992f,K44= 11.4105f,K45=-57.8699f,K46= -4.5688f,K47=  -3.3817f,K48= - 0.2462f,K49=35.8688f,K410= 4.3338f;
-K11=  6.7168f,K12=  7.4721f,K13= -2.7826f,K14= -2.3901f,K15=-40.3516f,K16= -3.5153f,K17=-25.1219f,K18= -2.2550f,K19=-15.8907f,K110= -0.3968f;
-K21=  6.7168f,K22=  7.4721f,K23=  2.7826f,K24=  2.3901f,K25=-40.3516f,K26= -3.5153f,K27=-15.8907f,K28= -0.3968f,K29=-25.1219f,K210= -2.2550f;
-K31= -5.3378f,K32= -5.8183f,K33=-12.7737f,K34=-11.4634f,K35=-76.7836f,K36= -7.8607f,K37= 13.1820f,K38=  2.2855f,K39=-15.9068f,K310= -0.5270f;
-K41= -5.3378f,K42= -5.8183f,K43= 12.7737f,K44= 11.4634f,K45=-76.7836f,K46= -7.8607f,K47=-15.9068f,K48= -0.5270f,K49= 13.1820f,K410=  2.2855f;
+				if(chassis_ctrl_data.lqr_switch == 1)	//爬坡挡位
+				{
+					K11=  7.1795f,K12=  7.5892f,K13= -2.7826f,K14= -2.3901f,K15=-40.5009f,K16= -3.5217f,K17=-25.2099f,K18= -2.2569f,K19=-15.9787f,K110= -0.3988f;
+					K21=  7.1795f,K22=  7.5892f,K23=  2.7826f,K24=  2.3901f,K25=-40.5009f,K26= -3.5217f,K27=-15.9787f,K28= -0.3988f,K29=-25.2099f,K210= -2.2569f;
+					K31= -5.7145f,K32= -5.9116f,K33=-12.7737f,K34=-11.4634f,K35=-76.6656f,K36= -7.8557f,K37= 13.2515f,K38=  2.2870f,K39=-15.8373f,K310= -0.5254f;
+					K41= -5.7145f,K42= -5.9116f,K43= 12.7737f,K44= 11.4634f,K45=-76.6656f,K46= -7.8557f,K47=-15.8373f,K48= -0.5254f,K49= 13.2515f,K410=  2.2870f;
+				}
+				else	//正常挡位
+				{
+					K11=  6.0091f,K12=  7.2916f,K13= -2.7826f,K14= -2.3901f,K15=-40.1205f,K16= -3.5055f,K17=-24.9857f,K18= -2.2520f,K19=-15.7545f,K110= -0.3939f;
+					K21=  6.0091f,K22=  7.2916f,K23=  2.7826f,K24=  2.3901f,K25=-40.1205f,K26= -3.5055f,K27=-15.7545f,K28= -0.3939f,K29=-24.9857f,K210= -2.2520f;
+					K31= -4.7637f,K32= -5.6750f,K33=-12.7737f,K34=-11.4634f,K35=-76.9659f,K36= -7.8684f,K37= 13.0746f,K38=  2.2832f,K39=-16.0142f,K310= -0.5293f;
+					K41= -4.7637f,K42= -5.6750f,K43= 12.7737f,K44= 11.4634f,K45=-76.9659f,K46= -7.8684f,K47=-16.0142f,K48= -0.5293f,K49= 13.0746f,K410=  2.2832f;
+				}
 			}
     }
     else if (chassis_move_LQR->lqr_mode == LQR_LIFTOFF)		//离地模式，仅保持腿摆角收敛
@@ -598,23 +609,23 @@ K41= -5.3378f,K42= -5.8183f,K43= 12.7737f,K44= 11.4634f,K45=-76.7836f,K46= -7.86
 			K41=  0.0f,K42= 0.0f,K43= 0.0f,K44= 0.0f,K45=-66.2418f,K46= -7.2518f,K47=-15.6870f,K48= -0.4971f,K49= 13.4018f,K410=  2.3154f;
 	 }
 	 else if(chassis_move_LQR->chassis_mode == LQR_LEFT_LIFTOFF)
-	{
+ 	 {
 			K11=  0.0f,K12= 0.0f,K13=  0.0f,K14=  0.0f,K15=  0.0f,K16=  0.0f,K17=  0.0f,    K18=  0.0f,   K19= 0.0f,    K110=  0.0f;
 			K21=  0.0f,K22= 0.0f,K23=  0.0f,K24=  0.0f,K25=  0.0f,K26=  0.0f,K27=  0.0f,    K28=  0.0f,   K29= 0.0f,    K210=  0.0f;
 			K31=  0.0f,K32= 0.0f,K33=  0.0f,K34=  0.0f,K35=  0.0f,K36=  0.0f,K37=  0.0f,		K38=  0.0f,		K39= 0.0f,		K310=  0.0f;
 			K41=  0.0f,K42= 0.0f,K43=  0.0f,K44=  0.0f,K45=  0.0f,K46=  0.0f,K47=-15.6870f,	K48= -0.4971f,K49= 13.4018f,K410=  2.3154f;
-	}
-	else if(chassis_move_LQR->chassis_mode == LQR_RIGHT_LIFTOFF)
-	{
+	 }
+	 else if(chassis_move_LQR->chassis_mode == LQR_RIGHT_LIFTOFF)
+	 {
 			K11=  0.0f,K12= 0.0f,K13=  0.0f,K14=  0.0f,K15=  0.0f,K16=  0.0f,K17=  0.0f,    K18=  0.0f,   K19= 0.0f,    K110=  0.0f;
 			K21=  0.0f,K22= 0.0f,K23=  0.0f,K24=  0.0f,K25=  0.0f,K26=  0.0f,K27=  0.0f,    K28=  0.0f,   K29= 0.0f,    K210=  0.0f;
 			K31=  0.0f,K32= 0.0f,K33=  0.0f,K34=  0.0f,K35=  0.0f,K36=  0.0f,K37= 13.4018f, K38=  2.3154f,K39=-15.6870f,K310= -0.4971f;
 			K41=  0.0f,K42= 0.0f,K43=  0.0f,K44=  0.0f,K45=  0.0f,K46=  0.0f,K47=  0.0f,		K48=  0.0f,		K49= 0.0f,		K410=  0.0f;
-	}
-	else if(chassis_move_LQR->lqr_mode == LQR_theta)		//保持车体姿态和腿摆角收敛
+	 }
+	 else if(chassis_move_LQR->lqr_mode == LQR_theta)		//保持车体姿态和腿摆角收敛
 	 {
-			K11=  0.0f,K12= 0.0f,K13= 0.0f,K14= 0.0f,K15=      0.0f,K16=     0.0f,K17=      0.0f,K18=     0.0f,K19=      0.0f,K110=     0.0f;
-			K21=  0.0f,K22= 0.0f,K23= 0.0f,K24= 0.0f,K25=      0.0f,K26=     0.0f,K27=      0.0f,K28=     0.0f,K29=      0.0f,K210=     0.0f;
+			K11=  0.0f,K12= 0.0f,K13= 0.0f,K14= 0.0f,K15= 0.0f,K16= 0.0f,K17=     0.0f,K18=     0.0f,K19=     0.0f,K110=     0.0f;
+			K21=  0.0f,K22= 0.0f,K23= 0.0f,K24= 0.0f,K25= 0.0f,K26= 0.0f,K27=     0.0f,K28=     0.0f,K29=     0.0f,K210=     0.0f;
 			K31=  0.0f,K32= 0.0f,K33= 0.0f,K34= 0.0f,K35= 0.0f,K36= 0.0f,K37= 13.4018f,K38=  2.3154f,K39=-15.6870f,K310= -0.4971f;
 			K41=  0.0f,K42= 0.0f,K43= 0.0f,K44= 0.0f,K45= 0.0f,K46= 0.0f,K47=-15.6870f,K48= -0.4971f,K49= 13.4018f,K410=  2.3154f;
 	 }
@@ -766,7 +777,6 @@ static void FivelinkInit(chassis_move_t *chassis_move_init, fp32 l1, fp32 l2)
 
     for (int i = 0; i < 1000; i++)
     {
-//        ChassisMotoSend(chassis_move_init);
 			//关节电机偏置
 				chassis_move_init->Left_leg.phi1_bias	 =  5.31933817f;
         chassis_move_init->Right_leg.phi1_bias =  0.55318293f;
@@ -1847,11 +1857,11 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		}
 		
 		
-		if(chassis_ctrl_LQR->chassis_follow_mode != CHASSIS_ROTATING)
-		{
+//		if(chassis_ctrl_LQR->chassis_follow_mode != CHASSIS_ROTATING)
+//		{
 //			abs_limit(&L_joint_yaw_torque, 2.5f);
 //			abs_limit(&R_joint_yaw_torque, 2.5f);
-		}
+//		}
 		
 		chassis_move_LQR->Twl =  L_wheel_x_torque + L_wheel_yaw_torque + L_wheel_thetal_torque + L_wheel_psi_torque;
 		chassis_move_LQR->Twr =  R_wheel_x_torque + R_wheel_yaw_torque + R_wheel_thetal_torque + R_wheel_psi_torque;

@@ -178,7 +178,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 				else
 					second_jump = 0;			
 				
-				chassis_ctrl_data.cap_switch			=	rx_data[7] & (0x01 << 0) ? 1 : 0;
+				chassis_ctrl_data.lqr_switch			=	rx_data[7] & (0x01 << 0) ? 1 : 0;
 				chassis_ctrl_data.cap_unfreeze		=	rx_data[7] & (0x01 << 1) ? 1 : 0;
 				
 				break;

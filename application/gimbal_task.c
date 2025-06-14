@@ -102,9 +102,7 @@ void CapacitanceCanTransmit(void)
 	CAN_TxHeaderTypeDef Capacitance_TxdHeader;
 	uint8_t Capacitance_Given[8];
 	uint32_t send_mail_box;
-	uint16_t power_send =  Robot_Status.chassis_power_limit - 7;
-	if(chassis_ctrl_data.cap_switch == 1)
-		power_send += 80;	
+	uint16_t power_send =  Robot_Status.chassis_power_limit - 7;	
 	Capacitance_TxdHeader.StdId = 0x140;
 	Capacitance_TxdHeader.IDE = CAN_ID_STD;
 	Capacitance_TxdHeader.RTR = CAN_RTR_DATA;

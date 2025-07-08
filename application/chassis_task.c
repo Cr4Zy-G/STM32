@@ -1453,7 +1453,7 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
         stop_flag = 1;
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_READY && chassis_jump_mode->length <= 0.17f && (Tof_data.dis <= 45 && Tof_data.dis >= 30))
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_READY && chassis_jump_mode->length <= 0.17f && (Tof_data.dis <= 47 && Tof_data.dis >= 32))
     {
 			if(second_jump_cnt == 0)
 				second_jump_cnt = 1;
@@ -1474,7 +1474,7 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
 				second_jump_cnt = 0;
     }
-		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && second_jump_cnt >= 350 && second_jump == 1)//second_jump_cnt >= 320
+		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && second_jump_cnt >= 370 && second_jump == 1)//second_jump_cnt >= 320
 		{
 			  chassis_jump_mode->jump_mode = JUMP_STRETCH_2;
 				second_jump_cnt = 0;
@@ -1701,14 +1701,14 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
     }
 		else if (chassis_jump_mode->jump_mode == JUMP_STRETCH_2)	//¶þ´ÎÆðÌø
     {
-				v_set = -1.5f;
+				v_set = chassis_move.chassis_KF.xhat.pData[1];
         y_pos = 0.37f;
         speed_feedback_PID_clear(&L_y_pos_speed_pid);
         speed_feedback_PID_clear(&R_y_pos_speed_pid);
-        L_y_pos_speed_pid.kp = 1800.0f;//2600.0f
+        L_y_pos_speed_pid.kp = 1700.0f;//2600.0f
         L_y_pos_speed_pid.kd = -65.0f;
         L_y_pos_speed_pid.ki = 0.0f;
-        R_y_pos_speed_pid.kp = 1800.0f;
+        R_y_pos_speed_pid.kp = 1700.0f;
         R_y_pos_speed_pid.kd = -65.0f;
         L_y_pos_speed_pid.ki = 0.0f;
 
@@ -1731,10 +1731,10 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
         speed_feedback_PID_clear(&L_y_pos_speed_pid);
         speed_feedback_PID_clear(&R_y_pos_speed_pid);
         L_y_pos_speed_pid.kp = 1100.0f;
-        L_y_pos_speed_pid.kd = -30.0f;
+        L_y_pos_speed_pid.kd = -35.0f;
         L_y_pos_speed_pid.ki = 0.0f;
         R_y_pos_speed_pid.kp = 1100.0f;
-        R_y_pos_speed_pid.kd = -30.0f;
+        R_y_pos_speed_pid.kd = -35.0f;
         L_y_pos_speed_pid.ki = 0.0f;
 
         R_y_pos_speed_pid.max_out = 400.0f;

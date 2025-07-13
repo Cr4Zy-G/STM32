@@ -3606,7 +3606,7 @@
       <ActiveTab>2</ActiveTab>
       <Doc>
         <Name>..\application\gimbal_task.c</Name>
-        <ColumnNumber>44</ColumnNumber>
+        <ColumnNumber>50</ColumnNumber>
         <TopLine>46</TopLine>
         <CurrentLine>64</CurrentLine>
         <Folding>1</Folding>
@@ -3624,9 +3624,9 @@
       </Doc>
       <Doc>
         <Name>..\application\chassis_task.h</Name>
-        <ColumnNumber>27</ColumnNumber>
+        <ColumnNumber>34</ColumnNumber>
         <TopLine>118</TopLine>
-        <CurrentLine>131</CurrentLine>
+        <CurrentLine>148</CurrentLine>
         <Folding>1</Folding>
         <ContractedFolders></ContractedFolders>
         <PaneID>0</PaneID>

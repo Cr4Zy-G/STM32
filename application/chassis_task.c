@@ -1439,7 +1439,7 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
         chassis_jump_mode->jump_mode = JUMP_STOP;
         stop_flag = 0;
     }
-    else if (chassis_ctrl_data.jump_mode == 1 && chassis_jump_mode->last_jump_mode == JUMP_STOP)
+    else if (chassis_ctrl_data.jump_mode == 1 && chassis_jump_mode->last_jump_mode == JUMP_STOP && second_jump_cnt == 0)
     {
         chassis_jump_mode->jump_mode = JUMP_CONSTANT;
     }
@@ -1453,7 +1453,7 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
         stop_flag = 1;
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_READY && chassis_jump_mode->length <= 0.17f && (Tof_data.dis <= 47 && Tof_data.dis >= 32))
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_READY && chassis_jump_mode->length <= 0.17f && (Tof_data.dis <= 45 && Tof_data.dis >= 30))
     {
 			if(second_jump_cnt == 0)
 				second_jump_cnt = 1;
@@ -1467,14 +1467,21 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
     {
         chassis_jump_mode->jump_mode = JUMP_LANDING;//Jump-landing stage
     }
-    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && (chassis_jump_mode->L_supporting_force > 25.0f || chassis_jump_mode->R_supporting_force > 25.0f) && second_jump == 0)
+    else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && (chassis_jump_mode->L_supporting_force > 30.0f || chassis_jump_mode->R_supporting_force > 30.0f))
     {
         chassis_jump_mode->jump_mode = JUMP_STOP;
-        stop_flag = 1;
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
-				second_jump_cnt = 0;
+				if(second_jump == 0)
+				{
+					second_jump_cnt = 0;
+					stop_flag = 1;
+				}
+				else if(second_jump == 1)
+				{
+					v_set = -1.6f;
+				}
     }
-		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING && second_jump_cnt >= 370 && second_jump == 1)//second_jump_cnt >= 320
+		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_STOP && second_jump_cnt >= 400 && second_jump == 1)//second_jump_cnt >= 320
 		{
 			  chassis_jump_mode->jump_mode = JUMP_STRETCH_2;
 				second_jump_cnt = 0;
@@ -1487,7 +1494,7 @@ static void JumpSetMode(chassis_move_t *chassis_jump_mode)
     {
         chassis_jump_mode->jump_mode = JUMP_LANDING_2;//Jump-landing stage
     }
-		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING_2 && (chassis_jump_mode->L_supporting_force > 25.0f || chassis_jump_mode->R_supporting_force > 25.0f))
+		else if ((chassis_ctrl_data.jump_mode == 1) && chassis_jump_mode->last_jump_mode == JUMP_LANDING_2 && (chassis_jump_mode->L_supporting_force > 30.0f || chassis_jump_mode->R_supporting_force > 30.0f))
     {
         chassis_jump_mode->jump_mode = JUMP_STOP;
         stop_flag = 1;
@@ -1514,6 +1521,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				}
 				else if(chassis_ctrl_data.LeapFlag != 0)	//飞坡
 				{
+					chassis_move.MaxSpeed = NORMAL_MAX_CHASSIS_SPEED_X;
 					chassis_move.MaxSpeed = 3.0f;
 				}
 				//根据支持力判断离地状态
@@ -1650,7 +1658,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
         //theta_pos= -chassis_move.psi;
         L_thetal_pos = 0.0f;
 				R_thetal_pos = 0.0f;
-			if(chassis_jump_mode->length < 20.0f)
+			if(chassis_jump_mode->length < 0.3f)
         chassis_jump_mode->lqr_mode = LQR_NORMAL;    //stretch only  control theta
 			else
 				chassis_jump_mode->lqr_mode = LQR_LIFTOFF;
@@ -1699,17 +1707,34 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 //        x_pos=chassis_move.chassis_KF.xhat.pData[0]+0.15f;
         x_pos = chassis_move.chassis_KF.xhat.pData[0];
     }
+		else if(chassis_jump_mode->jump_mode == JUMP_READY_2)
+		{
+				v_set = -1.6f;
+        y_pos = 0.2f;
+				x_pos = chassis_move.chassis_KF.xhat.pData[0];
+				L_y_pos_speed_pid.kp = Y_POS_PID_KP;
+				L_y_pos_speed_pid.kd = -Y_POS_PID_KD;
+				L_y_pos_speed_pid.ki = Y_POS_PID_KI;
+				R_y_pos_speed_pid.kp = Y_POS_PID_KP;
+				R_y_pos_speed_pid.kd = -Y_POS_PID_KD;
+				R_y_pos_speed_pid.ki = Y_POS_PID_KI;
+				L_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
+				R_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
+				L_thetal_pos = 0.0f;
+				R_thetal_pos = 0.0f;
+				chassis_jump_mode->lqr_mode = LQR_NORMAL;
+		}
 		else if (chassis_jump_mode->jump_mode == JUMP_STRETCH_2)	//二次起跳
     {
 				v_set = chassis_move.chassis_KF.xhat.pData[1];
         y_pos = 0.37f;
         speed_feedback_PID_clear(&L_y_pos_speed_pid);
         speed_feedback_PID_clear(&R_y_pos_speed_pid);
-        L_y_pos_speed_pid.kp = 1700.0f;//2600.0f
-        L_y_pos_speed_pid.kd = -65.0f;
+        L_y_pos_speed_pid.kp = 1800.0f;//2600.0f
+        L_y_pos_speed_pid.kd = -70.0f;
         L_y_pos_speed_pid.ki = 0.0f;
-        R_y_pos_speed_pid.kp = 1700.0f;
-        R_y_pos_speed_pid.kd = -65.0f;
+        R_y_pos_speed_pid.kp = 1800.0f;
+        R_y_pos_speed_pid.kd = -70.0f;
         L_y_pos_speed_pid.ki = 0.0f;
 
         R_y_pos_speed_pid.max_out = 550.0f;//500.0f
@@ -1718,10 +1743,10 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
         //theta_pos= -chassis_move.psi;
         L_thetal_pos = 0.0f;
 				R_thetal_pos = 0.0f;
-			if(chassis_jump_mode->length < 20.0f)
-        chassis_jump_mode->lqr_mode = LQR_NORMAL;    //stretch only  control theta
-			else
-				chassis_jump_mode->lqr_mode = LQR_LIFTOFF;
+				if(chassis_jump_mode->length < 0.24f)
+					chassis_jump_mode->lqr_mode = LQR_NORMAL;    //stretch only  control theta
+				else
+					chassis_jump_mode->lqr_mode = LQR_LIFTOFF;
         x_pos = chassis_move.chassis_KF.xhat.pData[0];
 
     }
@@ -1798,8 +1823,10 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 //			yaw_pos_error = 0.0f;
 		float yaw_dot_pos_error = chassis_move_LQR->yaw_dot - yaw_dot_pos;
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
-	
-		abs_limit(&speed_error, 1.4f);	//阶跃程度
+		if(chassis_ctrl_data.LeapFlag != 0)//飞坡
+			abs_limit(&speed_error, 1.0f);
+		else
+			abs_limit(&speed_error, 1.4f);	//阶跃程度
 		if(chassis_ctrl_data.cap_unfreeze == 1)//按下c切换斜坡
 			abs_limit(&speed_error, 0.7f);	
 		if(cap.capacitance <= 0.20f && cap_flag == 0) //超电容量低自动切换斜坡

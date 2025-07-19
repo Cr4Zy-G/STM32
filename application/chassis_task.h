@@ -184,6 +184,7 @@ typedef enum
     JUMP_STRETCH,   //跳跃阻抗，快速伸腿
     JUMP_SHRINK,		//收腿阻抗，空中收腿以提升跳跃高度
 		JUMP_CONSTANT,	//跳跃准备，设定前进速度
+		JUMP_READY_2,		//第二次准备
 		JUMP_STRETCH_2,	//第二次伸腿
 		JUMP_SHRINK_2,	//第二次收腿
 		JUMP_LANDING_2,	//第二次着陆

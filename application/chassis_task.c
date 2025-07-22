@@ -578,12 +578,12 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 			}
 			else if(chassis_move_LQR->chassis_mode == CHASSIS_JOINT_POWER)
 			{
-				if(chassis_ctrl_data.lqr_switch == 1)	//爬坡挡位
+				if(chassis_ctrl_data.lqr_switch == 1 || chassis_ctrl_data.LeapFlag != 0)	//低挡位
 				{
-					K11=  7.1795f,K12=  7.5892f,K13= -2.7826f,K14= -2.3901f,K15=-40.5009f,K16= -3.5217f,K17=-25.2099f,K18= -2.2569f,K19=-15.9787f,K110= -0.3988f;
-					K21=  7.1795f,K22=  7.5892f,K23=  2.7826f,K24=  2.3901f,K25=-40.5009f,K26= -3.5217f,K27=-15.9787f,K28= -0.3988f,K29=-25.2099f,K210= -2.2569f;
-					K31= -5.7145f,K32= -5.9116f,K33=-12.7737f,K34=-11.4634f,K35=-76.6656f,K36= -7.8557f,K37= 13.2515f,K38=  2.2870f,K39=-15.8373f,K310= -0.5254f;
-					K41= -5.7145f,K42= -5.9116f,K43= 12.7737f,K44= 11.4634f,K45=-76.6656f,K46= -7.8557f,K47=-15.8373f,K48= -0.5254f,K49= 13.2515f,K410=  2.2870f;
+					K11=  5.3326f,K12=  6.6127f,K13= -2.7826f,K14= -2.3901f,K15=-39.1560f,K16= -3.4646f,K17=-24.4252f,K18= -2.2399f,K19=-15.1940f,K110= -0.3818f;
+					K21=  5.3326f,K22=  6.6127f,K23=  2.7826f,K24=  2.3901f,K25=-39.1560f,K26= -3.4646f,K27=-15.1940f,K28= -0.3818f,K29=-24.4252f,K210= -2.2399f;
+					K31= -4.1773f,K32= -5.0913f,K33=-12.7737f,K34=-11.4634f,K35=-77.7171f,K36= -7.9005f,K37= 12.6386f,K38=  2.2734f,K39=-16.4502f,K310= -0.5391f;
+					K41= -4.1773f,K42= -5.0913f,K43= 12.7737f,K44= 11.4634f,K45=-77.7171f,K46= -7.9005f,K47=-16.4502f,K48= -0.5391f,K49= 12.6386f,K410=  2.2734f;
 				}
 				else	//正常挡位
 				{
@@ -1187,44 +1187,6 @@ if(chassis_ctrl_data.reset_flag == 1)	//软重启
 			}
 		}
 
-//if(chassis_move->Left_leg.motor_rx[1].err == 0)
-//		{
-//			CANx_SendStdData(&hcan2,0x01,Data_Enable,8);
-//			vTaskDelay(1);
-//		}
-//		else if(chassis_move->Left_leg.motor_rx[0].err == 0)
-//		{
-//			CANx_SendStdData(&hcan2,0x02,Data_Enable,8);
-//			vTaskDelay(1);
-//		}
-//		else if(chassis_move->Right_leg.motor_rx[1].err == 0)
-//		{
-//			CANx_SendStdData(&hcan2,0x03,Data_Enable,8);
-//			vTaskDelay(1);
-//		}
-//		else if(chassis_move->Right_leg.motor_rx[0].err == 0)
-//		{
-//			CANx_SendStdData(&hcan2,0x04,Data_Enable,8);
-//			vTaskDelay(1);
-//		}
-//		else if (chassis_move->chassis_mode == CHASSIS_JOINT_POWER || chassis_move->chassis_mode == CHASSIS_REINIT || chassis_move->chassis_mode == CHASSIS_SAVE)
-//    {
-//				CAN_cmd_joint( -chassis_move->Left_leg.R_torque, -chassis_move->Left_leg.L_torque, -chassis_move->Right_leg.L_torque , -chassis_move->Right_leg.R_torque);
-////			CAN_cmd_joint(give_ele[0], give_ele[1], give_ele[2], give_ele[3]);
-//		}
-//    else if (chassis_move->chassis_mode == CHASSIS_JOINT_STOP )
-//    {
-//				CAN_cmd_joint(2.5f*chassis_move->Left_leg.motor_rx[1].speed, 2.5f*chassis_move->Left_leg.motor_rx[0].speed, 2.5f*chassis_move->Right_leg.motor_rx[1].speed, 2.5f*chassis_move->Right_leg.motor_rx[0].speed);		
-////			CAN_cmd_joint(0, 0, 0, 0);
-//    }
-//		else if(chassis_move->chassis_mode == CHASSIS_ZERO_FORCE)
-//		{
-//			CAN_cmd_joint(0, 0, 0, 0);
-//		}
-//    else if (chassis_move->chassis_mode == CHASSIS_SAFE || chassis_move->chassis_mode == CHASSIS_WHEEL_POWER)
-//    {
-//       CAN_cmd_joint(0, 0, 0, 0);	
-//    }
 		
 		//功率控制
 		if(Ppre > Pmax)
@@ -1521,7 +1483,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				}
 				else if(chassis_ctrl_data.LeapFlag != 0)	//飞坡
 				{
-					chassis_move.MaxSpeed = NORMAL_MAX_CHASSIS_SPEED_X;
+//					chassis_move.MaxSpeed = NORMAL_MAX_CHASSIS_SPEED_X;
 					chassis_move.MaxSpeed = 3.0f;
 				}
 				//根据支持力判断离地状态
@@ -1824,7 +1786,7 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		float yaw_dot_pos_error = chassis_move_LQR->yaw_dot - yaw_dot_pos;
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
 		if(chassis_ctrl_data.LeapFlag != 0)//飞坡
-			abs_limit(&speed_error, 1.0f);
+			abs_limit(&speed_error, 0.8f);
 		else
 			abs_limit(&speed_error, 1.4f);	//阶跃程度
 		if(chassis_ctrl_data.cap_unfreeze == 1)//按下c切换斜坡

@@ -1572,11 +1572,11 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 			
 //				if(chassis_jump_mode->chassis_KF.xhat.pData[1] > 0.5f)
 //					y_pos = 0.14f;
-//			if(abs(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_FRONT) < 1000)
-//			{
+			if(abs(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_BACK) < 1000)
+			{
         v_set = -2.0f;	//ÖúÅÜËÙ¶È
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
-//			}
+			}
     }
     else if (chassis_jump_mode->jump_mode == JUMP_READY) //ÊÕÍÈ
     {
@@ -1912,43 +1912,58 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
 	
 		if(fabs(chassis_ctrl_data->vy_set) >= 0.2 && chassis_move_follow->chassis_mode != CHASSIS_ZERO_FORCE)
 		{					
-				chassis_ctrl_data->chassis_side = 1;						
+				chassis_ctrl_data->chassis_side = 1;
 		}
 		else if(chassis_ctrl_data->vx_set != 0)
 		{
 				chassis_ctrl_data->chassis_side = 0;
 		}
 		chassis_ctrl_data->chassis_side_last = chassis_ctrl_data->chassis_side;
-		if (chassis_ctrl_data->chassis_follow_mode == CHASSIS_STOP)  //
+		if (chassis_ctrl_data->chassis_follow_mode == CHASSIS_STOP)  
     {
-			   if (chassis_ctrl_data->chassis_side == 0)
+				if(chassis_move_follow->jump_mode == JUMP_CONSTANT)
+				{
+					 float angle_err1 = (YAW_ECD_ZEROPOINT_BACK - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
+           if (angle_err1 > 180)
+           {
+               angle_err1 -= 360;
+           }
+           else if (angle_err1 < -180)
+           {
+               angle_err1 += 360;
+           }
+					 chassis_ctrl_data->chassis_side = 0;
+					 Speed_Feedback_PID_Calc(&yaw_speed_pid, angle_err1*ANGLE_TO_RAD, 0, chassis_move_follow->yaw_dot);
+           yaw_dot_pos = yaw_speed_pid.out;
+           if(fabs(yaw_dot_pos)>YAW_DOT_POS_DEADBAND)yaw_pos = chassis_move.yaw;
+				}
+			  else if (chassis_ctrl_data->chassis_side == 0)
         {
-            float angle_err1 = (YAW_ECD_ZEROPOINT_FRONT - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
-            if (angle_err1 > 180)
-            {
-                angle_err1 -= 360;
-            }
-            else if (angle_err1 < -180)
-            {
-                angle_err1 += 360;
-            }
-            float angle_err2 =(YAW_ECD_ZEROPOINT_FRONT + 32768 - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
-            if (angle_err2 > 180)
-            {
-                angle_err2 -= 360;
-            }
-            else if (angle_err2 < -180)
-            {
-                angle_err2 += 360;
-            }
-            if (fabs(angle_err2) < fabs(angle_err1))
-            {
-                angle_err1 = angle_err2;
-            }
-            Speed_Feedback_PID_Calc(&yaw_speed_pid, angle_err1*ANGLE_TO_RAD, 0, chassis_move_follow->yaw_dot);
-            yaw_dot_pos = yaw_speed_pid.out;
-            if(fabs(yaw_dot_pos)>YAW_DOT_POS_DEADBAND)yaw_pos = chassis_move.yaw;
-
+           float angle_err1 = (YAW_ECD_ZEROPOINT_FRONT - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
+           if (angle_err1 > 180)
+           {
+               angle_err1 -= 360;
+           }
+           else if (angle_err1 < -180)
+           {
+               angle_err1 += 360;
+           }
+           float angle_err2 =(YAW_ECD_ZEROPOINT_BACK - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
+           if (angle_err2 > 180)
+           {
+               angle_err2 -= 360;
+           }
+           else if (angle_err2 < -180)
+           {
+               angle_err2 += 360;
+           }
+           if (fabs(angle_err2) < fabs(angle_err1))
+           {
+               angle_err1 = angle_err2;
+           }
+           Speed_Feedback_PID_Calc(&yaw_speed_pid, angle_err1*ANGLE_TO_RAD, 0, chassis_move_follow->yaw_dot);
+           yaw_dot_pos = yaw_speed_pid.out;
+           if(fabs(yaw_dot_pos)>YAW_DOT_POS_DEADBAND)yaw_pos = chassis_move.yaw;
         }
         else if (chassis_ctrl_data->chassis_side == 1)
         {
@@ -1961,7 +1976,7 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
             {
                 angle_err1 += 360;
             }
-            float angle_err2 = (YAW_ECD_ZEROPOINT_LEFT + 32768 - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
+            float angle_err2 = (YAW_ECD_ZEROPOINT_RIGHT - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
 
             if (angle_err2 > 180)
             {

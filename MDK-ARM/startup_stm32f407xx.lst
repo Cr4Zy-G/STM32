@@ -468,7 +468,7 @@ ARM Macro Assembler    Page 8
   173 00000000                 IMPORT           __main
   174 00000000         
   175 00000000         
-  176 00000000 4809    M       LDR              R0, =SystemInit
+  176 00000000 4809            LDR              R0, =SystemInit
   177 00000002 4780            BLX              R0
   178 00000004 4809            LDR              R0, =__main
   179 00000006 4700            BX               R0
@@ -1460,14 +1460,6 @@ Symbol: I2C3_EV_IRQHandler
       At line 151 in file startup_stm32f407xx.s
       At line 300 in file startup_stm32f407xx.s
 
-M 00000000
-
-Symbol: M
-   Definitions
-      At line 176 in file startup_stm32f407xx.s
-   Uses
-      None
-Comment: M unused
 MemManage_Handler 0000000C
 
 Symbol: MemManage_Handler
@@ -1484,12 +1476,6 @@ Symbol: NMI_Handler
       At line 184 in file startup_stm32f407xx.s
    Uses
       At line 63 in file startup_stm32f407xx.s
-
-
-
-ARM Macro Assembler    Page 9 Alphabetic symbol ordering
-Relocatable symbols
-
       At line 185 in file startup_stm32f407xx.s
 
 OTG_FS_IRQHandler 0000001A
@@ -1498,6 +1484,12 @@ Symbol: OTG_FS_IRQHandler
    Definitions
       At line 377 in file startup_stm32f407xx.s
    Uses
+
+
+
+ARM Macro Assembler    Page 9 Alphabetic symbol ordering
+Relocatable symbols
+
       At line 146 in file startup_stm32f407xx.s
       At line 295 in file startup_stm32f407xx.s
 
@@ -1549,12 +1541,6 @@ Symbol: OTG_HS_WKUP_IRQHandler
 PVD_IRQHandler 0000001A
 
 Symbol: PVD_IRQHandler
-
-
-
-ARM Macro Assembler    Page 10 Alphabetic symbol ordering
-Relocatable symbols
-
    Definitions
       At line 311 in file startup_stm32f407xx.s
    Uses
@@ -1562,6 +1548,12 @@ Relocatable symbols
       At line 229 in file startup_stm32f407xx.s
 
 PendSV_Handler 00000016
+
+
+
+
+ARM Macro Assembler    Page 10 Alphabetic symbol ordering
+Relocatable symbols
 
 Symbol: PendSV_Handler
    Definitions
@@ -1615,12 +1607,6 @@ Symbol: SDIO_IRQHandler
       At line 128 in file startup_stm32f407xx.s
       At line 277 in file startup_stm32f407xx.s
 
-
-
-ARM Macro Assembler    Page 11 Alphabetic symbol ordering
-Relocatable symbols
-
-
 SPI1_IRQHandler 0000001A
 
 Symbol: SPI1_IRQHandler
@@ -1628,6 +1614,12 @@ Symbol: SPI1_IRQHandler
       At line 345 in file startup_stm32f407xx.s
    Uses
       At line 114 in file startup_stm32f407xx.s
+
+
+
+ARM Macro Assembler    Page 11 Alphabetic symbol ordering
+Relocatable symbols
+
       At line 263 in file startup_stm32f407xx.s
 
 SPI2_IRQHandler 0000001A
@@ -1679,12 +1671,6 @@ TIM1_BRK_TIM9_IRQHandler 0000001A
 
 Symbol: TIM1_BRK_TIM9_IRQHandler
    Definitions
-
-
-
-ARM Macro Assembler    Page 12 Alphabetic symbol ordering
-Relocatable symbols
-
       At line 334 in file startup_stm32f407xx.s
    Uses
       At line 103 in file startup_stm32f407xx.s
@@ -1693,6 +1679,12 @@ Relocatable symbols
 TIM1_CC_IRQHandler 0000001A
 
 Symbol: TIM1_CC_IRQHandler
+
+
+
+ARM Macro Assembler    Page 12 Alphabetic symbol ordering
+Relocatable symbols
+
    Definitions
       At line 337 in file startup_stm32f407xx.s
    Uses
@@ -1744,12 +1736,6 @@ Symbol: TIM4_IRQHandler
       At line 109 in file startup_stm32f407xx.s
       At line 258 in file startup_stm32f407xx.s
 
-
-
-
-ARM Macro Assembler    Page 13 Alphabetic symbol ordering
-Relocatable symbols
-
 TIM5_IRQHandler 0000001A
 
 Symbol: TIM5_IRQHandler
@@ -1758,6 +1744,12 @@ Symbol: TIM5_IRQHandler
    Uses
       At line 129 in file startup_stm32f407xx.s
       At line 278 in file startup_stm32f407xx.s
+
+
+
+ARM Macro Assembler    Page 13 Alphabetic symbol ordering
+Relocatable symbols
+
 
 TIM6_DAC_IRQHandler 0000001A
 
@@ -1809,12 +1801,6 @@ TIM8_UP_TIM13_IRQHandler 0000001A
 Symbol: TIM8_UP_TIM13_IRQHandler
    Definitions
       At line 354 in file startup_stm32f407xx.s
-
-
-
-ARM Macro Assembler    Page 14 Alphabetic symbol ordering
-Relocatable symbols
-
    Uses
       At line 123 in file startup_stm32f407xx.s
       At line 272 in file startup_stm32f407xx.s
@@ -1823,6 +1809,12 @@ UART4_IRQHandler 0000001A
 
 Symbol: UART4_IRQHandler
    Definitions
+
+
+
+ARM Macro Assembler    Page 14 Alphabetic symbol ordering
+Relocatable symbols
+
       At line 362 in file startup_stm32f407xx.s
    Uses
       At line 131 in file startup_stm32f407xx.s
@@ -1875,18 +1867,18 @@ Symbol: USART6_IRQHandler
 
 UsageFault_Handler 00000010
 
-
-
-ARM Macro Assembler    Page 15 Alphabetic symbol ordering
-Relocatable symbols
-
-
 Symbol: UsageFault_Handler
    Definitions
       At line 204 in file startup_stm32f407xx.s
    Uses
       At line 67 in file startup_stm32f407xx.s
       At line 205 in file startup_stm32f407xx.s
+
+
+
+
+ARM Macro Assembler    Page 15 Alphabetic symbol ordering
+Relocatable symbols
 
 WWDG_IRQHandler 0000001A
 
@@ -1905,7 +1897,7 @@ Symbol: __user_initial_stackheap
    Uses
       At line 410 in file startup_stm32f407xx.s
 Comment: __user_initial_stackheap used once
-95 symbols
+94 symbols
 
 
 
@@ -1970,4 +1962,4 @@ Symbol: __use_two_region_memory
       None
 Comment: __use_two_region_memory unused
 3 symbols
-449 symbols in table
+448 symbols in table

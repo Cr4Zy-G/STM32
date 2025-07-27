@@ -1017,11 +1017,11 @@ void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 	}
 	
 //底盘电机丢失进入无力模式，清除位移环
-	if(chassis_move.chassis_mode == CHASSIS_JOINT_POWER && (lost_count[CAN_M3508_CHASSIS_WHEEL_1] >= 10 || lost_count[CAN_M3508_CHASSIS_WHEEL_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10))
-	{
-		chassis_move_check->chassis_mode = CHASSIS_ZERO_FORCE;
-		 x_pos = chassis_move.chassis_KF.xhat.pData[0];
-	}
+//	if(chassis_move.chassis_mode == CHASSIS_JOINT_POWER && (lost_count[CAN_M3508_CHASSIS_WHEEL_1] >= 10 || lost_count[CAN_M3508_CHASSIS_WHEEL_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10))
+//	{
+//		chassis_move_check->chassis_mode = CHASSIS_ZERO_FORCE;
+//		 x_pos = chassis_move.chassis_KF.xhat.pData[0];
+//	}
 
 }
 
@@ -1921,9 +1921,10 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
 		chassis_ctrl_data->chassis_side_last = chassis_ctrl_data->chassis_side;
 		if (chassis_ctrl_data->chassis_follow_mode == CHASSIS_STOP)  
     {
+			  float angle_err1,angle_err2;
 				if(chassis_move_follow->jump_mode == JUMP_CONSTANT)
 				{
-					 float angle_err1 = (YAW_ECD_ZEROPOINT_BACK - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
+					 angle_err1 = (YAW_ECD_ZEROPOINT_BACK - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
            if (angle_err1 > 180)
            {
                angle_err1 -= 360;
@@ -1933,13 +1934,10 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
                angle_err1 += 360;
            }
 					 chassis_ctrl_data->chassis_side = 0;
-					 Speed_Feedback_PID_Calc(&yaw_speed_pid, angle_err1*ANGLE_TO_RAD, 0, chassis_move_follow->yaw_dot);
-           yaw_dot_pos = yaw_speed_pid.out;
-           if(fabs(yaw_dot_pos)>YAW_DOT_POS_DEADBAND)yaw_pos = chassis_move.yaw;
 				}
 			  else if (chassis_ctrl_data->chassis_side == 0)
         {
-           float angle_err1 = (YAW_ECD_ZEROPOINT_FRONT - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
+           angle_err1 = (YAW_ECD_ZEROPOINT_FRONT - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
            if (angle_err1 > 180)
            {
                angle_err1 -= 360;
@@ -1948,7 +1946,7 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
            {
                angle_err1 += 360;
            }
-           float angle_err2 =(YAW_ECD_ZEROPOINT_BACK - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
+           angle_err2 =(YAW_ECD_ZEROPOINT_BACK - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
            if (angle_err2 > 180)
            {
                angle_err2 -= 360;
@@ -1961,13 +1959,10 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
            {
                angle_err1 = angle_err2;
            }
-           Speed_Feedback_PID_Calc(&yaw_speed_pid, angle_err1*ANGLE_TO_RAD, 0, chassis_move_follow->yaw_dot);
-           yaw_dot_pos = yaw_speed_pid.out;
-           if(fabs(yaw_dot_pos)>YAW_DOT_POS_DEADBAND)yaw_pos = chassis_move.yaw;
         }
         else if (chassis_ctrl_data->chassis_side == 1)
         {
-            float angle_err1 = (YAW_ECD_ZEROPOINT_LEFT - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
+            angle_err1 = (YAW_ECD_ZEROPOINT_LEFT - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
             if (angle_err1 > 180)
             {
                 angle_err1 -= 360;
@@ -1976,7 +1971,7 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
             {
                 angle_err1 += 360;
             }
-            float angle_err2 = (YAW_ECD_ZEROPOINT_RIGHT - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
+            angle_err2 = (YAW_ECD_ZEROPOINT_RIGHT - motor_measure_gimbal[0].ecd) / 182.0416666666667f;
 
             if (angle_err2 > 180)
             {
@@ -1990,10 +1985,11 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
             {
                 angle_err1 = angle_err2;
             }
-            Speed_Feedback_PID_Calc(&yaw_speed_pid, angle_err1*ANGLE_TO_RAD, 0, chassis_move_follow->yaw_dot);
-            yaw_dot_pos = yaw_speed_pid.out;
-            if(fabs(yaw_dot_pos)>YAW_DOT_POS_DEADBAND)yaw_pos = chassis_move.yaw;
+            
         }
+				Speed_Feedback_PID_Calc(&yaw_speed_pid, angle_err1*ANGLE_TO_RAD, 0, chassis_move_follow->yaw_dot);
+        yaw_dot_pos = yaw_speed_pid.out;
+        if(fabs(yaw_dot_pos)>YAW_DOT_POS_DEADBAND)yaw_pos = chassis_move.yaw;
     }
     else if (chassis_ctrl_data->chassis_follow_mode == CHASSIS_MOVING)
     {

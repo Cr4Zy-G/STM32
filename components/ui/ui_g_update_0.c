@@ -126,8 +126,15 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
 	//底盘位置
 	float dif = ((motor_ecd - 32768 - YAW_ECD_ZEROPOINT_BACK) / 65535.0f) * 360 ;//460
 	if(dif > 360) dif -= 360;
+	//if(dif < 0) dif += 360;
 	ui_g_update_chassis->start_angle = dif;
-    ui_g_update_chassis->end_angle = 50 + dif;
+  ui_g_update_chassis->end_angle = 50 + dif;
+//	float dif = (motor_ecd - YAW_ECD_ZEROPOINT_BACK) / 65535.0f * 360.0f;
+//	if(dif < 0) dif += 360.0f;
+//	if(dif < 0) dif = 0;
+//	if(dif > 360.0f) dif = 360.0f;
+	ui_g_update_chassis->start_angle = dif;
+	ui_g_update_chassis->end_angle = 50 + dif;
 	//速度档位
 	if(speed_mode == 0.8f) 		ui_g_update_chassis->color = 1;//黄色
 	else if(speed_mode == 0.5f) ui_g_update_chassis->color = 8;//白色

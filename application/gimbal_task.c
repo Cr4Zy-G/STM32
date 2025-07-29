@@ -90,6 +90,10 @@ void GimCanUpdate(uint16_t can_id)
 			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.self_angle,										sizeof(float));
 			//chassis_move.chassis_KF.xhat.pData[1]Îªµ×ÅÌËÙ¶È
 
+		case 0x403:
+			if(Robot_Status.robot_level > 2) chassis_tx_data.burst_fire = 1;
+			else chassis_tx_data.burst_fire = 0;
+			memcpy(gimbal_can_send_data + 0,	(uint8_t*)&chassis_tx_data.burst_fire,										sizeof(uint8_t));
 			break;
 		default:
 			break;

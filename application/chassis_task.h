@@ -147,10 +147,10 @@
 //yaw轴死区
 #define YAW_DOT_POS_DEADBAND 0.20f
 
-#define YAW_ECD_ZEROPOINT_FRONT (42859 + 32768)
-#define YAW_ECD_ZEROPOINT_LEFT  (42859 + 16384)
-#define YAW_ECD_ZEROPOINT_BACK  (42859)
-#define YAW_ECD_ZEROPOINT_RIGHT (42859 - 16384)
+#define YAW_ECD_ZEROPOINT_FRONT (7427 + 32768)
+#define YAW_ECD_ZEROPOINT_LEFT  (7427 + 16384)
+#define YAW_ECD_ZEROPOINT_BACK  (7427)
+#define YAW_ECD_ZEROPOINT_RIGHT (7427 - 16384)
 
 #define t  0.001f
 #define t2 0.000001f
@@ -268,6 +268,9 @@ typedef struct
 {
 	uint8_t robot_id;
 	uint8_t heat_flag;				//bit1:是否存在冷却增益，bit0:是否接近超热量
+	uint8_t robot_level;
+	
+	uint8_t burst_fire;
 	uint8_t if_attacked;			//bit7:过去1s内是否被弹丸攻击，bit1~0:被击装甲id
 	uint16_t stage_remain_time;
 	const float *chassis_accel;

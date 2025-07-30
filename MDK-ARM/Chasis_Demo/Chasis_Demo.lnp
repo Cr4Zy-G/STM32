@@ -101,6 +101,7 @@
 "chasis_demo\ui_g_update_0.o"
 "chasis_demo\ui_interface.o"
 "chasis_demo\ui_g_resurrection.o"
+"chasis_demo\ui_g_auto_aim.o"
 "chasis_demo\basicmathfunctions.o"
 "chasis_demo\basicmathfunctionsf16.o"
 "chasis_demo\bayesfunctions.o"

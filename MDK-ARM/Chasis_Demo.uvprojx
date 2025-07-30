@@ -2923,6 +2923,16 @@
               <FileType>1</FileType>
               <FilePath>..\components\ui\ui_g_resurrection.c</FilePath>
             </File>
+            <File>
+              <FileName>ui_g_auto_aim.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\components\ui\ui_g_auto_aim.c</FilePath>
+            </File>
+            <File>
+              <FileName>ui_g_auto_aim.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\components\ui\ui_g_auto_aim.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

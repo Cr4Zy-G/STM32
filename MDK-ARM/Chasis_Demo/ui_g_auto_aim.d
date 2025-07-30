@@ -1,5 +1,5 @@
 chasis_demo/ui_g_auto_aim.o: ..\components\ui\ui_g_auto_aim.c \
-  ..\components\ui\ui_g_SightBead_1.h ..\components\ui\ui_interface.h \
+  ..\components\ui\ui_g_auto_aim.h ..\components\ui\ui_interface.h \
   E:\Keil5\ARM\ARMCLANG\include\stdio.h ..\components\ui\ui_types.h \
   E:\Keil5\ARM\ARMCLANG\include\stdint.h ..\Inc\usart.h ..\Inc\main.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h \

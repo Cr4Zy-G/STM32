@@ -2918,6 +2918,11 @@
               <FileType>1</FileType>
               <FilePath>..\components\ui\ui_interface.c</FilePath>
             </File>
+            <File>
+              <FileName>ui_g_resurrection.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\components\ui\ui_g_resurrection.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

@@ -85,8 +85,16 @@ _ui_update_g_Bullet_0()
 #define ui_remove_g_Bullet() \
 _ui_remove_g_Bullet_0()
     
+#include "ui_g_resurrection.h"
 
+#define ui_init_g_resurrection() \
+_ui_init_g_resurrection_0()
 
+#define ui_update_g_resurrection() \
+_ui_update_g_resurrection_0()
+
+#define ui_remove_g_resurrection() \
+_ui_remove_g_resurrection_0()
 #ifdef __cplusplus
 }
 #endif

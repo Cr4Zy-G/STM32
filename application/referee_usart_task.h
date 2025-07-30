@@ -38,34 +38,42 @@ extern uint8_t Referee_FIFO_Buffer[REFEREE_FIFO_BUF_LENGTH];
 /* protocol解析包结构体 */
 extern unpack_data_t Referee_Unpack_OBJ;
 
+//typedef struct
+//{
+//	uint8_t updata_flag,updata_flag1;
+//	
+//	uint8_t chassis_state;
+//	uint8_t aim_mode;
+//	uint8_t chassis_mode;
+//	
+//	uint16_t spd_lim,pwr_lim;
+//	
+
+//	_Bool gim_pwr;
+//	_Bool lock_state;
+//	_Bool magz_state;
+//	
+//	_Bool if_single;
+//	_Bool if_boost;
+//	_Bool if_leap;
+//	
+//} State_mach_t;
+
+///* 动态UI数据变量 */
+//extern uint8_t UI_AutoAim_Flag; //是否开启自瞄标志位
+//extern float   UI_Kalman_Speed; //卡尔曼预测速度
+//extern float   UI_Gimbal_Pitch; //云台Pitch轴角度
+//extern float   UI_Gimbal_Yaw;   //云台Yaw轴角度
+//extern uint8_t UI_Capacitance;  //电容剩余容量
+//extern uint8_t UI_fric_is_on;   //摩擦轮是否开启
+
 typedef struct
 {
-	uint8_t updata_flag,updata_flag1;
-	
-	uint8_t chassis_state;
-	uint8_t aim_mode;
-	uint8_t chassis_mode;
-	
-	uint16_t spd_lim,pwr_lim;
-	
+	uint16_t enemy_1_robot_hp;
+	uint16_t enemy_3_robot_hp;
+	uint16_t enemy_4_robot_hp;
+} enemy_hp_t;
 
-	_Bool gim_pwr;
-	_Bool lock_state;
-	_Bool magz_state;
-	
-	_Bool if_single;
-	_Bool if_boost;
-	_Bool if_leap;
-	
-} State_mach_t;
-
-/* 动态UI数据变量 */
-extern uint8_t UI_AutoAim_Flag; //是否开启自瞄标志位
-extern float   UI_Kalman_Speed; //卡尔曼预测速度
-extern float   UI_Gimbal_Pitch; //云台Pitch轴角度
-extern float   UI_Gimbal_Yaw;   //云台Yaw轴角度
-extern uint8_t UI_Capacitance;  //电容剩余容量
-extern uint8_t UI_fric_is_on;   //摩擦轮是否开启
 
 void Referee_IRQHandler(void);
 void UI_init(void);

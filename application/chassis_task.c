@@ -111,6 +111,7 @@ uint16_t save_cnt = 0;		//自救收腿时间
 int trans_joint_cnt = 0;	//转变到轮腿模式过渡计数值
 uint16_t rotate_cnt = 0;	//小陀螺伸缩腿计时
 fp32 rotate_offset = 0.0f;//补偿腿长，为区分上下幅度
+uint8_t rotate_brake_flag = 0;
 
 uint16_t send_cnt = 0;	//can发送延时
 uint8_t send_flag = 0;	//发送数据标志，0发轮毂，1发关节12，2发关节34
@@ -223,6 +224,7 @@ void chassis_task(void const *pvParameters)
             speed_feedback_PID_clear(&L_y_pos_speed_pid);
             speed_feedback_PID_clear(&R_y_pos_speed_pid);
             chassis_move.lqr_mode = LQR_NORMAL;
+						stop_flag = 1;
 
             chassis_move.Twl = 0;chassis_move.Twr = 0;
 						if(chassis_ctrl_data.get_save != 0 && fabs(chassis_move.psi) > 1.30f)
@@ -276,15 +278,15 @@ void chassis_task(void const *pvParameters)
             Speed_Feedback_PID_Calc(&L_y_pos_speed_pid, chassis_move.Left_leg.length, (y_pos + chassis_move.L_length_offset), chassis_move.Left_leg.length_dot);
             Speed_Feedback_PID_Calc(&R_y_pos_speed_pid, chassis_move.Right_leg.length, (y_pos + chassis_move.R_length_offset), chassis_move.Right_leg.length_dot);
 						//小陀螺伸缩腿
-						if(chassis_ctrl_data.rotate_length_flag == 1)
-						{
-							if(arm_sin_f32(rotate_cnt/100.0f) > 0)
-								rotate_offset = 0.4f * arm_sin_f32(rotate_cnt/100.0f);
-							else
-								rotate_offset = 0.1f * arm_sin_f32(rotate_cnt/100.0f);
-							Speed_Feedback_PID_Calc(&L_y_pos_speed_pid, chassis_move.Left_leg.length, (y_pos + chassis_move.L_length_offset + rotate_offset), chassis_move.Left_leg.length_dot);
-							Speed_Feedback_PID_Calc(&R_y_pos_speed_pid, chassis_move.Right_leg.length, (y_pos + chassis_move.R_length_offset + rotate_offset), chassis_move.Right_leg.length_dot);
-						}
+//						if(chassis_ctrl_data.rotate_length_flag == 1)
+//						{
+//							if(arm_sin_f32(rotate_cnt/100.0f) > 0)
+//								rotate_offset = 0.4f * arm_sin_f32(rotate_cnt/100.0f);
+//							else
+//								rotate_offset = 0.1f * arm_sin_f32(rotate_cnt/100.0f);
+//							Speed_Feedback_PID_Calc(&L_y_pos_speed_pid, chassis_move.Left_leg.length, (y_pos + chassis_move.L_length_offset + rotate_offset), chassis_move.Left_leg.length_dot);
+//							Speed_Feedback_PID_Calc(&R_y_pos_speed_pid, chassis_move.Right_leg.length, (y_pos + chassis_move.R_length_offset + rotate_offset), chassis_move.Right_leg.length_dot);
+//						}
 				
 //						if(chassis_ctrl_data.dance_flag == 1)
 //						{
@@ -774,16 +776,22 @@ static void FivelinkInit(chassis_move_t *chassis_move_init, fp32 l1, fp32 l2)
     chassis_move_init->Left_leg.R_torque = 0;
     chassis_move.Twl = 0;
     chassis_move.Twr = 0;
-
-    for (int i = 0; i < 1000; i++)
-    {
+		
+		CANx_SendStdData(&hcan2,0x01,Data_Enable,8);
+		vTaskDelay(1);
+		CANx_SendStdData(&hcan2,0x03,Data_Enable,8);
+		vTaskDelay(1);
+		CANx_SendStdData(&hcan2,0x04,Data_Enable,8);
+		vTaskDelay(1);
+		CANx_SendStdData(&hcan2,0x02,Data_Enable,8);
+		vTaskDelay(1);
+			
+    
 			//关节电机偏置
 				chassis_move_init->Left_leg.phi1_bias	 =  5.31933817f;
         chassis_move_init->Right_leg.phi1_bias =  0.55318293f;
         chassis_move_init->Left_leg.phi4_bias	 = -1.35246408f;
         chassis_move_init->Right_leg.phi4_bias =  2.71788089f;
-        vTaskDelay(1);
-    }
 }
 
 /**
@@ -950,7 +958,7 @@ void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 //	else 
 	if(chassis_move_check->chassis_mode == CHASSIS_JOINT_POWER && trans_joint_cnt >= 500)		//轮腿模式下保护，进入轮腿模式0.5s内不会进入保护
 	{
-		if(fabs(chassis_move_check->psi) >= 0.15f)	//约8°
+		if(fabs(chassis_move_check->psi) >= 0.20f)	//约8°
 		{
 			if(wait_cnt > 100)		//暂入无力0.5s
 			{
@@ -1017,11 +1025,11 @@ void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 	}
 	
 //底盘电机丢失进入无力模式，清除位移环
-//	if(chassis_move.chassis_mode == CHASSIS_JOINT_POWER && (lost_count[CAN_M3508_CHASSIS_WHEEL_1] >= 10 || lost_count[CAN_M3508_CHASSIS_WHEEL_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10))
-//	{
-//		chassis_move_check->chassis_mode = CHASSIS_ZERO_FORCE;
-//		 x_pos = chassis_move.chassis_KF.xhat.pData[0];
-//	}
+	if(chassis_move.chassis_mode == CHASSIS_JOINT_POWER && (lost_count[CAN_M3508_CHASSIS_WHEEL_1] >= 10 || lost_count[CAN_M3508_CHASSIS_WHEEL_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10))
+	{
+		chassis_move_check->chassis_mode = CHASSIS_ZERO_FORCE;
+		 x_pos = chassis_move.chassis_KF.xhat.pData[0];
+	}
 
 }
 
@@ -1091,23 +1099,27 @@ if(chassis_ctrl_data.reset_flag == 1)	//软重启
 			{
 				CANx_SendStdData(&hcan2,0x01,Data_Enable,8);
 				send_cnt = 0;
+				vTaskDelay(1);
 			}
-			else if(chassis_move->Left_leg.motor_rx[0].err == 0)
+			if(chassis_move->Left_leg.motor_rx[0].err == 0)
 			{
 				CANx_SendStdData(&hcan2,0x02,Data_Enable,8);
 				send_cnt = 0;
-			}
-			else if(chassis_move->Right_leg.motor_rx[1].err == 0)
+				vTaskDelay(1);
+			}		
+			if(chassis_move->Right_leg.motor_rx[1].err == 0)
 			{
 				CANx_SendStdData(&hcan2,0x03,Data_Enable,8);
 				send_cnt = 0;
+				vTaskDelay(1);
 			}
-			else if(chassis_move->Right_leg.motor_rx[0].err == 0)
+			if(chassis_move->Right_leg.motor_rx[0].err == 0)
 			{
 				CANx_SendStdData(&hcan2,0x04,Data_Enable,8);
 				send_cnt = 0;
+				vTaskDelay(1);
 			}
-			else if (chassis_move->chassis_mode == CHASSIS_JOINT_POWER || chassis_move->chassis_mode == CHASSIS_REINIT || chassis_move->chassis_mode == CHASSIS_SAVE)
+			if (chassis_move->chassis_mode == CHASSIS_JOINT_POWER || chassis_move->chassis_mode == CHASSIS_REINIT || chassis_move->chassis_mode == CHASSIS_SAVE)
 			{
 				if(send_flag == 1)
 				{
@@ -1777,12 +1789,10 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		else if(angle_err < -PI) yaw_pos -= 2*PI;
 		if(chassis_ctrl_LQR->chassis_follow_mode != CHASSIS_ROTATING)
 		{
-			yaw_speed_limit = 6.0f - fabs(chassis_move_LQR->chassis_KF.xhat.pData[1]) * 1.25f;
+			yaw_speed_limit = 6.0f - fabs(chassis_move_LQR->chassis_KF.xhat.pData[1]) * 1.5f;
 			abs_limit(&yaw_dot_pos, yaw_speed_limit);
 		}
 		float yaw_pos_error = chassis_move_LQR->yaw - yaw_pos;
-//		if(fabs(chassis_move_LQR->yaw - yaw_pos) < 0.03f)
-//			yaw_pos_error = 0.0f;
 		float yaw_dot_pos_error = chassis_move_LQR->yaw_dot - yaw_dot_pos;
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
 		if(chassis_ctrl_data.LeapFlag != 0)//飞坡
@@ -1790,7 +1800,7 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		else
 			abs_limit(&speed_error, 1.4f);	//阶跃程度
 		if(chassis_ctrl_data.cap_unfreeze == 1)//按下c切换斜坡
-			abs_limit(&speed_error, 0.7f);	
+			abs_limit(&speed_error, 0.7f);
 		if(cap.capacitance <= 0.20f && cap_flag == 0) //超电容量低自动切换斜坡
 		{
 			cap_flag = 1;	
@@ -1802,6 +1812,9 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		
 		if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
 			abs_limit(&speed_error, 0.8f);
+		
+		if(rotate_brake_flag)
+			speed_error *= 1.5f;
 		
 		abs_limit(&yaw_dot_pos_error, 1.0f);
 
@@ -1851,6 +1864,8 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 //			abs_limit(&L_joint_yaw_torque, 2.5f);
 //			abs_limit(&R_joint_yaw_torque, 2.5f);
 //		}
+		
+		
 		
 		chassis_move_LQR->Twl =  L_wheel_x_torque + L_wheel_yaw_torque + L_wheel_thetal_torque + L_wheel_psi_torque;
 		chassis_move_LQR->Twr =  R_wheel_x_torque + R_wheel_yaw_torque + R_wheel_thetal_torque + R_wheel_psi_torque;
@@ -2000,7 +2015,14 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
 	    else if (chassis_ctrl_data->chassis_follow_mode == CHASSIS_ROTATING)
     {
 				yaw_pos = chassis_move.yaw;
-				if(chassis_ctrl_data->v_set != 0)
+				float speed_error = chassis_move_follow->chassis_KF.xhat.pData[1]-v_set;
+				rotate_brake_flag = 0;
+				if(fabs(speed_error) > 1.3f)
+				{
+					chassis_ctrl_data->wz_set = 0.0f;
+					rotate_brake_flag = 1;
+				}
+				else if(chassis_ctrl_data->v_set != 0)
 				{
 					rotate_cnt = 0;
 					chassis_ctrl_data->wz_set *= 0.85f;

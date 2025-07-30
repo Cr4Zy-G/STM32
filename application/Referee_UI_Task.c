@@ -18,6 +18,11 @@ float cap_target_angle;
 
 extern chassis_move_t chassis_move;
 
+uint8_t hero_reflag, hero_cnt;
+uint8_t infantry_reflag, infantry_cnt;
+
+enemy_hp_t enemy_hp;
+enemy_hp_t enemy_hp_last;
 void UI_task(void const* argument)
 {
 	while(1)
@@ -44,6 +49,11 @@ void UI_task(void const* argument)
 			vTaskDelay(100);
 			_ui_init_g_update_0();
 			vTaskDelay(100);
+//			_ui_init_g_resurrection_0();
+//			vTaskDelay(100);
+//			_ui_init_g_resurrection_1();
+//			vTaskDelay(100);
+			
 			init = 1;
 		}
 		else if(init == 1)
@@ -61,7 +71,59 @@ void UI_task(void const* argument)
 				
 				init = 0;
 			}
+			
+//			if(hero_reflag == 1) 
+//			{
+//				if(hero_cnt == 0)
+//				{
+//					_ui_init_g_resurrection_0();vTaskDelay(100);	
+//				}
+//				hero_cnt++;
+//				if(hero_cnt > 50)
+//				{
+//					hero_cnt = 0;hero_reflag = 0;_ui_init_g_resurrection_0();vTaskDelay(100);	
+//				}
+//			}
+//			
+//			if(infantry_reflag == 1) 
+//			{
+//				if(infantry_cnt == 0)
+//				{
+//					_ui_init_g_resurrection_1();vTaskDelay(100);	
+//				}
+//				infantry_cnt++;
+//				if(infantry_cnt > 50)
+//				{
+//					infantry_cnt = 0;infantry_reflag = 0;_ui_remove_g_resurrection_1();vTaskDelay(100);
+//				}
+//			}
+			
+			
 		}
+		if(enemy_hp_last.enemy_1_robot_hp == 0 && enemy_hp.enemy_1_robot_hp > 99)
+		{
+				hero_reflag = 1;
+		}
+		else hero_reflag = 0;
+		if(enemy_hp_last.enemy_3_robot_hp == 0 && enemy_hp.enemy_3_robot_hp > 99 || enemy_hp_last.enemy_4_robot_hp == 0 && enemy_hp.enemy_4_robot_hp > 99)
+		{
+				infantry_reflag = 1;
+		}
+		enemy_hp_last = enemy_hp;
+		
+		if(Robot_Status.robot_id > 100)//À¶·½
+		{
+			enemy_hp.enemy_1_robot_hp = Game_Robot_HP.red_1_robot_HP;
+			enemy_hp.enemy_3_robot_hp = Game_Robot_HP.red_3_robot_HP;
+			enemy_hp.enemy_4_robot_hp = Game_Robot_HP.red_4_robot_HP;
+		}
+		else
+		{
+			enemy_hp.enemy_1_robot_hp = Game_Robot_HP.blue_1_robot_HP;
+			enemy_hp.enemy_3_robot_hp = Game_Robot_HP.blue_3_robot_HP;
+			enemy_hp.enemy_4_robot_hp = Game_Robot_HP.blue_4_robot_HP;
+		}
+
 		
 	}
 }

@@ -8,6 +8,9 @@
 
 extern uint8_t dance_flag;
 extern uint8_t second_jump;
+fp32 wzset = 0.0f;
+fp32 gimbal_angle = 0.0f;
+fp32 sin_angle = 0.0f;
 
 #define get_motor_measure(ptr, data)                                   	 \
     {                                                                   												\
@@ -115,52 +118,69 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 
         switch (rx_header.StdId)
         {
-			case 0x300:
-            {
-				lost_count[CAN_MCU_UP] = 0;
-				
-				chassis_ctrl_data.follow_gimbal		=	rx_data[0] & (0x01 << 0) ? 1 : 0;
-				chassis_ctrl_data.StandFlag			=	rx_data[0] & (0x01 << 1) ? 1 : 0;
-				chassis_ctrl_data.LeapFlag			=	rx_data[0] & (0x01 << 2) ? 1 : 0;
-				chassis_ctrl_data.RotateFlag		=	rx_data[0] & (0x01 << 3) ? 1 : 0;
-				chassis_ctrl_data.reset_flag		=	rx_data[0] & (0x01 << 4) ? 1 : 0;
-				chassis_ctrl_data.tan_flag			=	rx_data[0] & (0x01 << 5) ? 1 :	rx_data[0] & (0x01 << 6) ? 2 : 0;
-				chassis_ctrl_data.get_save			=	rx_data[0] & (0x01 << 7) ? 1 : 0;
-				chassis_ctrl_data.mode				=	rx_data[1];
-				
-				chassis_ctrl_data.vx_set = u8Arry2int16(&rx_data[2]) * CHASSIS_VX_RC_SEN;
-				chassis_ctrl_data.vy_set = -u8Arry2int16(rx_data + 4) * CHASSIS_VY_RC_SEN;
-				//根据功率限制改变小陀螺转速（后续可通过键盘控制吃超电提高转速）
-				if(Robot_Status.chassis_power_limit >= 40.0f && Robot_Status.chassis_power_limit <= 125.0f)
-				{
-					chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * (9.0f + 0.12f * (Robot_Status.chassis_power_limit - 45.0f));// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
-				  if(chassis_ctrl_data.RotateFlag)
-						chassis_ctrl_data.wz_set += 0.66f *  (9.0f + 0.12f * (Robot_Status.chassis_power_limit - 45.0f));
-				}
-				else
-				{
-					chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * 12.0f;// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
-					if(chassis_ctrl_data.RotateFlag)
-						chassis_ctrl_data.wz_set += 0.66f * 12.0f;
-				}
-				//根据超电容量进行限速
-//				if(cap.capacitance < 0.6f && cap.capacitance > 0.25f)
-//				{
-//					//容量为25%时速度期望值为原定40%
-//					chassis_ctrl_data.vx_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
-//					chassis_ctrl_data.vy_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
-//					chassis_ctrl_data.wz_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
-//				}
-//				else 
-//					if(cap.capacitance <= 0.25f)
-//				{
-//					chassis_ctrl_data.vx_set = 0.0f;
-//					chassis_ctrl_data.vy_set = 0.0f;
-//					chassis_ctrl_data.wz_set = 0.0f;
-//				}
-//				if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
-//					cap.capacitance = 0.5f;
-				break;
+					case 0x300:
+					{
+						lost_count[CAN_MCU_UP] = 0;
+						
+						chassis_ctrl_data.follow_gimbal		=	rx_data[0] & (0x01 << 0) ? 1 : 0;
+						chassis_ctrl_data.StandFlag			=	rx_data[0] & (0x01 << 1) ? 1 : 0;
+						chassis_ctrl_data.LeapFlag			=	rx_data[0] & (0x01 << 2) ? 1 : 0;
+						chassis_ctrl_data.RotateFlag		=	rx_data[0] & (0x01 << 3) ? 1 : 0;
+						chassis_ctrl_data.reset_flag		=	rx_data[0] & (0x01 << 4) ? 1 : 0;
+						chassis_ctrl_data.tan_flag			=	rx_data[0] & (0x01 << 5) ? 1 :	rx_data[0] & (0x01 << 6) ? 2 : 0;
+						chassis_ctrl_data.get_save			=	rx_data[0] & (0x01 << 7) ? 1 : 0;
+						chassis_ctrl_data.mode				=	rx_data[1];
+						
+						chassis_ctrl_data.vx_set = u8Arry2int16(&rx_data[2]) * CHASSIS_VX_RC_SEN;
+						chassis_ctrl_data.vy_set = -u8Arry2int16(rx_data + 4) * CHASSIS_VY_RC_SEN;
+						//根据功率限制改变小陀螺转速（后续可通过键盘控制吃超电提高转速）
+						gimbal_angle = (float)(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_BACK) / 65536.0f * 360.0f + 45.0f;
+						while(gimbal_angle > 90.0f)
+							gimbal_angle -= 180.0f;
+						while(gimbal_angle <= -90.0f)
+							gimbal_angle += 180.0f;
+						if(Robot_Status.chassis_power_limit >= 40.0f && Robot_Status.chassis_power_limit <= 125.0f)
+						{
+//							chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * (9.0f + 0.12f * (Robot_Status.chassis_power_limit - 45.0f));// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
+							if(u8Arry2int16(rx_data + 6) != 0)
+								chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 7.0f;
+							else
+								chassis_ctrl_data.wz_set = 0.0f;
+							if(chassis_ctrl_data.RotateFlag)
+							{
+								chassis_ctrl_data.wz_set = 12.0f;
+								if(chassis_ctrl_data.rotate_length_flag)
+									chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 7.0f;
+							}
+						}
+						else
+						{
+								chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * 12.0f;// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
+							if(chassis_ctrl_data.RotateFlag)
+							{
+								chassis_ctrl_data.wz_set = 12.0f;
+								if(chassis_ctrl_data.rotate_length_flag)
+									chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 7.0f;
+							}
+						}
+						//根据超电容量进行限速
+		//				if(cap.capacitance < 0.6f && cap.capacitance > 0.25f)
+		//				{
+		//					//容量为25%时速度期望值为原定40%
+		//					chassis_ctrl_data.vx_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
+		//					chassis_ctrl_data.vy_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
+		//					chassis_ctrl_data.wz_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
+		//				}
+		//				else 
+		//					if(cap.capacitance <= 0.25f)
+		//				{
+		//					chassis_ctrl_data.vx_set = 0.0f;
+		//					chassis_ctrl_data.vy_set = 0.0f;
+		//					chassis_ctrl_data.wz_set = 0.0f;
+		//				}
+		//				if(lost_count[CAN_SUPERCAP_CONTROLLER] > 10)
+		//					cap.capacitance = 0.5f;
+						break;
             }
 			case 0x301:
 			{

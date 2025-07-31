@@ -788,10 +788,10 @@ static void FivelinkInit(chassis_move_t *chassis_move_init, fp32 l1, fp32 l2)
 			
     
 			//关节电机偏置
-				chassis_move_init->Left_leg.phi1_bias	 =  5.31933817f;
+				chassis_move_init->Left_leg.phi1_bias	 =  4.93900728f;
         chassis_move_init->Right_leg.phi1_bias =  0.55318293f;
-        chassis_move_init->Left_leg.phi4_bias	 = -1.35246408f;
-        chassis_move_init->Right_leg.phi4_bias =  2.71788089f;
+        chassis_move_init->Left_leg.phi4_bias	 = -1.60500014f;
+        chassis_move_init->Right_leg.phi4_bias =  2.63841343f;
 }
 
 /**

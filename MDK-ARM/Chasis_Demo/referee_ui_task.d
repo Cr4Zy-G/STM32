@@ -97,4 +97,4 @@ chasis_demo/referee_ui_task.o: ..\application\Referee_UI_Task.c \
   ..\components\ui\ui_g_SightBead_1.h ..\components\ui\ui_g_update_0.h \
   ..\components\ui\ui_g_CAP_0.h ..\components\ui\ui_g_Path_Line_0.h \
   ..\components\ui\ui_g_PitchAngle_0.h ..\components\ui\ui_g_Bullet_0.h \
-  ..\components\ui\ui_g_resurrection.h
+  ..\components\ui\ui_g_resurrection.h ..\components\ui\ui_g_auto_aim.h

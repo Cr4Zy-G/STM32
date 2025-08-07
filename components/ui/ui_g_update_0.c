@@ -93,12 +93,12 @@ void _ui_init_g_update_0() {
 
 	  ui_g_update_autoaim->figure_tpye = 1;
     ui_g_update_autoaim->layer = 0;
-    ui_g_update_autoaim->start_x = 683;
-    ui_g_update_autoaim->start_y = 287;
-    ui_g_update_autoaim->color = 5;
-    ui_g_update_autoaim->width = 3;
-    ui_g_update_autoaim->end_x = 1238;
-    ui_g_update_autoaim->end_y = 702;
+    ui_g_update_autoaim->start_x = 1070;
+    ui_g_update_autoaim->start_y = 537;
+    ui_g_update_autoaim->color = 2;
+    ui_g_update_autoaim->width = 20;
+    ui_g_update_autoaim->end_x = 1076;
+    ui_g_update_autoaim->end_y = 543;
 		
 		ui_g_update_buff->figure_tpye = 2;
     ui_g_update_buff->layer = 0;

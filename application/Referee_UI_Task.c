@@ -53,7 +53,8 @@ void UI_task(void const* argument)
 //			vTaskDelay(100);
 //			_ui_init_g_resurrection_1();
 //			vTaskDelay(100);
-			
+			_ui_init_g_auto_aim_0();
+			vTaskDelay(100);
 			init = 1;
 		}
 		else if(init == 1)
@@ -72,31 +73,31 @@ void UI_task(void const* argument)
 				init = 0;
 			}
 			
-//			if(hero_reflag == 1) 
-//			{
-//				if(hero_cnt == 0)
-//				{
-//					_ui_init_g_resurrection_0();vTaskDelay(100);	
-//				}
-//				hero_cnt++;
-//				if(hero_cnt > 50)
-//				{
-//					hero_cnt = 0;hero_reflag = 0;_ui_init_g_resurrection_0();vTaskDelay(100);	
-//				}
-//			}
-//			
-//			if(infantry_reflag == 1) 
-//			{
-//				if(infantry_cnt == 0)
-//				{
-//					_ui_init_g_resurrection_1();vTaskDelay(100);	
-//				}
-//				infantry_cnt++;
-//				if(infantry_cnt > 50)
-//				{
-//					infantry_cnt = 0;infantry_reflag = 0;_ui_remove_g_resurrection_1();vTaskDelay(100);
-//				}
-//			}
+			if(hero_reflag == 1) 
+			{
+				if(hero_cnt == 0)
+				{
+					_ui_init_g_resurrection_0();vTaskDelay(100);	
+				}
+				hero_cnt++;
+				if(hero_cnt > 40)
+				{
+					hero_cnt = 0;hero_reflag = 0;_ui_remove_g_resurrection_0();vTaskDelay(100);	
+				}
+			}
+			
+			if(infantry_reflag == 1) 
+			{
+				if(infantry_cnt == 0)
+				{
+					_ui_init_g_resurrection_1();vTaskDelay(100);	
+				}
+				infantry_cnt++;
+				if(infantry_cnt > 40)
+				{
+					infantry_cnt = 0;infantry_reflag = 0;_ui_remove_g_resurrection_1();vTaskDelay(100);
+				}
+			}
 			
 			
 		}
@@ -104,7 +105,6 @@ void UI_task(void const* argument)
 		{
 				hero_reflag = 1;
 		}
-		else hero_reflag = 0;
 		if(enemy_hp_last.enemy_3_robot_hp == 0 && enemy_hp.enemy_3_robot_hp > 99 || enemy_hp_last.enemy_4_robot_hp == 0 && enemy_hp.enemy_4_robot_hp > 99)
 		{
 				infantry_reflag = 1;

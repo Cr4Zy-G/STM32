@@ -95,6 +95,9 @@ _ui_update_g_resurrection_0()
 
 #define ui_remove_g_resurrection() \
 _ui_remove_g_resurrection_0()
+
+#include "ui_g_auto_aim.h"
+
 #ifdef __cplusplus
 }
 #endif

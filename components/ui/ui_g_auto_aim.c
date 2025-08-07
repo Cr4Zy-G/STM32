@@ -29,7 +29,7 @@ void _ui_init_g_auto_aim_0() {
     ui_g_update_auto_aim->start_x = 683;
     ui_g_update_auto_aim->start_y = 287;
     ui_g_update_auto_aim->color = 5;
-    ui_g_update_auto_aim->width = 3;
+    ui_g_update_auto_aim->width = 1;
     ui_g_update_auto_aim->end_x = 1238;
     ui_g_update_auto_aim->end_y = 702;
 		

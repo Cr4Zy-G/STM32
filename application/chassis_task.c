@@ -102,9 +102,9 @@ fp32 x_dot_last;
 
 
 //娱乐参数
-//fp32 dance_cnt = 0.0f;
-//fp32 dance_length_cnt = 0.0f;
-//fp32 dance_pos = 0.0f;
+fp32 dance_cnt = 0.0f;
+fp32 dance_length_cnt = 0.0f;
+fp32 dance_pos = 0.0f;
 
 uint8_t save_flag = 0;		//自救标志位
 uint16_t save_cnt = 0;		//自救收腿时间
@@ -288,36 +288,36 @@ void chassis_task(void const *pvParameters)
 //							Speed_Feedback_PID_Calc(&R_y_pos_speed_pid, chassis_move.Right_leg.length, (y_pos + chassis_move.R_length_offset + rotate_offset), chassis_move.Right_leg.length_dot);
 //						}
 				
-//						if(chassis_ctrl_data.dance_flag == 1)
-//						{
-//							dance_length_cnt++;
-//							if(dance_length_cnt >= 628)
-//							{
-//								if(dance_pos == 0.0f)
-//								{
-//									dance_pos = 0.05f;
-//								}
-//								else if(dance_pos == 0.05f)
-//								{
-//									dance_pos = 0.0f;
-//								}
-//								dance_length_cnt = 0;
-//							}
-//							
-//							L_ypos = y_pos + 0.1f * arm_sin_f32(dance_cnt/100.0f) + dance_pos;
-//							R_ypos = y_pos - 0.1f * arm_sin_f32(dance_cnt/100.0f) + dance_pos;
-//							dance_cnt ++;
-//							if(dance_cnt == 6280000){dance_cnt = 0;}
-//							
-//							Speed_Feedback_PID_Calc(&L_y_pos_speed_pid, chassis_move.Left_leg.length, (L_ypos + chassis_move.L_length_offset), chassis_move.Left_leg.length_dot);
-////							 Speed_Feedback_PID_Calc(&L_y_pos_speed_pid, chassis_move.Left_leg.length, (y_pos + chassis_move.L_length_offset), chassis_move.Left_leg.length_dot);
-//							Speed_Feedback_PID_Calc(&R_y_pos_speed_pid, chassis_move.Right_leg.length, (R_ypos + chassis_move.R_length_offset), chassis_move.Right_leg.length_dot);
-//						}
-//						else
-//						{
-//							dance_cnt = 0;
-//							dance_length_cnt = 0;
-//						}
+						if(chassis_ctrl_data.dance_flag == 1)
+						{
+							dance_length_cnt++;
+							if(dance_length_cnt >= 628)
+							{
+								if(dance_pos == 0.0f)
+								{
+									dance_pos = 0.05f;
+								}
+								else if(dance_pos == 0.05f)
+								{
+									dance_pos = 0.0f;
+								}
+								dance_length_cnt = 0;
+							}
+							
+							L_ypos = y_pos + 0.1f * arm_sin_f32(dance_cnt/100.0f) + dance_pos;
+							R_ypos = y_pos - 0.1f * arm_sin_f32(dance_cnt/100.0f) + dance_pos;
+							dance_cnt ++;
+							if(dance_cnt == 6280000){dance_cnt = 0;}
+							
+							Speed_Feedback_PID_Calc(&L_y_pos_speed_pid, chassis_move.Left_leg.length, (L_ypos + chassis_move.L_length_offset), chassis_move.Left_leg.length_dot);
+//							 Speed_Feedback_PID_Calc(&L_y_pos_speed_pid, chassis_move.Left_leg.length, (y_pos + chassis_move.L_length_offset), chassis_move.Left_leg.length_dot);
+							Speed_Feedback_PID_Calc(&R_y_pos_speed_pid, chassis_move.Right_leg.length, (R_ypos + chassis_move.R_length_offset), chassis_move.Right_leg.length_dot);
+						}
+						else
+						{
+							dance_cnt = 0;
+							dance_length_cnt = 0;
+						}
 						
 						if(chassis_ctrl_data.tan_flag != 0)	//探头
 						{
@@ -788,7 +788,7 @@ static void FivelinkInit(chassis_move_t *chassis_move_init, fp32 l1, fp32 l2)
 			
     
 			//关节电机偏置
-				chassis_move_init->Left_leg.phi1_bias	 =  4.93900728f;
+				chassis_move_init->Left_leg.phi1_bias	 =  2.22137484f;
         chassis_move_init->Right_leg.phi1_bias =  0.55318293f;
         chassis_move_init->Left_leg.phi4_bias	 = -1.60500014f;
         chassis_move_init->Right_leg.phi4_bias =  2.63841343f;
@@ -2017,7 +2017,7 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
 				yaw_pos = chassis_move.yaw;
 				float speed_error = chassis_move_follow->chassis_KF.xhat.pData[1]-v_set;
 				rotate_brake_flag = 0;
-				if(fabs(speed_error) > 1.3f)
+				if(fabs(chassis_move_follow->chassis_KF.xhat.pData[1]) > 1.3f)
 				{
 					chassis_ctrl_data->wz_set = 0.0f;
 					rotate_brake_flag = 1;

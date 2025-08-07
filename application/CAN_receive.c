@@ -134,35 +134,39 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 						chassis_ctrl_data.vx_set = u8Arry2int16(&rx_data[2]) * CHASSIS_VX_RC_SEN;
 						chassis_ctrl_data.vy_set = -u8Arry2int16(rx_data + 4) * CHASSIS_VY_RC_SEN;
 						//根据功率限制改变小陀螺转速（后续可通过键盘控制吃超电提高转速）
-						gimbal_angle = (float)(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_BACK) / 65536.0f * 360.0f + 45.0f;
-						while(gimbal_angle > 90.0f)
-							gimbal_angle -= 180.0f;
-						while(gimbal_angle <= -90.0f)
-							gimbal_angle += 180.0f;
-						if(Robot_Status.chassis_power_limit >= 40.0f && Robot_Status.chassis_power_limit <= 125.0f)
-						{
-//							chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * (9.0f + 0.12f * (Robot_Status.chassis_power_limit - 45.0f));// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
-							if(u8Arry2int16(rx_data + 6) != 0)
-								chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 7.0f;
-							else
-								chassis_ctrl_data.wz_set = 0.0f;
-							if(chassis_ctrl_data.RotateFlag)
-							{
-								chassis_ctrl_data.wz_set = 12.0f;
-								if(chassis_ctrl_data.rotate_length_flag)
-									chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 7.0f;
-							}
-						}
+						if(u8Arry2int16(rx_data + 6) != 0)
+							chassis_ctrl_data.dance_flag = 1;
 						else
-						{
-								chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * 12.0f;// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
-							if(chassis_ctrl_data.RotateFlag)
-							{
-								chassis_ctrl_data.wz_set = 12.0f;
-								if(chassis_ctrl_data.rotate_length_flag)
-									chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 7.0f;
-							}
-						}
+							chassis_ctrl_data.dance_flag = 0;
+//						gimbal_angle = (float)(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_BACK) / 65536.0f * 360.0f + 45.0f;
+//						while(gimbal_angle > 90.0f)
+//							gimbal_angle -= 180.0f;
+//						while(gimbal_angle <= -90.0f)
+//							gimbal_angle += 180.0f;
+//						if(Robot_Status.chassis_power_limit >= 40.0f && Robot_Status.chassis_power_limit <= 125.0f)
+//						{
+////							chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * (9.0f + 0.12f * (Robot_Status.chassis_power_limit - 45.0f));// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
+//							if(u8Arry2int16(rx_data + 6) != 0)
+//								chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 5.0f;
+//							else
+//								chassis_ctrl_data.wz_set = 0.0f;
+//							if(chassis_ctrl_data.RotateFlag)
+//							{
+//								chassis_ctrl_data.wz_set = 12.0f;
+//								if(chassis_ctrl_data.rotate_length_flag)
+//									chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 5.0f;
+//							}
+//						}
+//						else
+//						{
+//								chassis_ctrl_data.wz_set = 	u8Arry2int16(rx_data + 6) * CHASSIS_WZ_RC_SEN * 12.0f;// + (chassis_ctrl_data.RotateFlag ? 5.0f : 0.0f);
+//							if(chassis_ctrl_data.RotateFlag)
+//							{
+//								chassis_ctrl_data.wz_set = 12.0f;
+//								if(chassis_ctrl_data.rotate_length_flag)
+//									chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 5.0f;
+//							}
+//						}
 						//根据超电容量进行限速
 		//				if(cap.capacitance < 0.6f && cap.capacitance > 0.25f)
 		//				{

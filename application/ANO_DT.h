@@ -10,7 +10,7 @@ typedef struct
     uint8_t  tail[4];
 } Vofa_data_m;
 
-extern void Test_Send_User(int16_t data1, int16_t data2, int16_t data3);	//·¢ËÍÓÃ»§Êı¾İ£¬ÕâÀïÓĞ3¸öÊı¾İ£¬·Ö±ğ¶ÔÓ¦±¾½Ì³Ì3¸öÊı¾İ
+extern void Test_Send_User(int16_t data1, int16_t data2, int16_t data3);	//å‘é€ç”¨æˆ·æ•°æ®ï¼Œè¿™é‡Œæœ‰3ä¸ªæ•°æ®ï¼Œåˆ†åˆ«å¯¹åº”æœ¬æ•™ç¨‹3ä¸ªæ•°æ®
 extern void ANODT_GetByte(uint8_t data);
 extern void scope_task(void const * argument);
 extern void Vofa_Send_Data(Vofa_data_m *Vofa_data, fp32 data1, fp32 data2);

@@ -2,7 +2,7 @@
 ****************************(C) COPYRIGHT 2019 DJI****************************
 * @file       chassis_behaviour.c/h
 * @brief      according to remote control, change the chassis behaviour.
-*             ¸ù¾ÝÒ£¿ØÆ÷µÄÖµ£¬¾ö¶¨µ×ÅÌÐÐÎª¡£
+*             æ ¹æ®é¥æŽ§å™¨çš„å€¼ï¼Œå†³å®šåº•ç›˜è¡Œä¸ºã€‚
 * @note
 * @history
 *  Version    Date            Author          Modification
@@ -46,31 +46,31 @@
       }
 
 
-  Èç¹ûÒªÌí¼ÓÒ»¸öÐÂµÄÐÐÎªÄ£Ê½
-  1.Ê×ÏÈ£¬ÔÚchassis_behaviour.hÎÄ¼þÖÐ£¬ Ìí¼ÓÒ»¸öÐÂÐÐÎªÃû×ÖÔÚ chassis_behaviour_e
+  å¦‚æžœè¦æ·»åŠ ä¸€ä¸ªæ–°çš„è¡Œä¸ºæ¨¡å¼
+  1.é¦–å…ˆï¼Œåœ¨chassis_behaviour.hæ–‡ä»¶ä¸­ï¼Œ æ·»åŠ ä¸€ä¸ªæ–°è¡Œä¸ºåå­—åœ¨ chassis_behaviour_e
   erum
   {
       ...
       ...
-      CHASSIS_XXX_XXX, // ÐÂÌí¼ÓµÄ
+      CHASSIS_XXX_XXX, // æ–°æ·»åŠ çš„
   }chassis_behaviour_e,
 
-  2. ÊµÏÖÒ»¸öÐÂµÄº¯Êý chassis_xxx_xxx_control(fp32 *vx, fp32 *vy, fp32 *wz, chassis_move_t * chassis )
-      "vx,vy,wz" ²ÎÊýÊÇµ×ÅÌÔË¶¯¿ØÖÆÊäÈëÁ¿
-      µÚÒ»¸ö²ÎÊý: 'vx' Í¨³£¿ØÖÆ×ÝÏòÒÆ¶¯,ÕýÖµ Ç°½ø£¬ ¸ºÖµ ºóÍË
-      µÚ¶þ¸ö²ÎÊý: 'vy' Í¨³£¿ØÖÆºáÏòÒÆ¶¯,ÕýÖµ ×óÒÆ, ¸ºÖµ ÓÒÒÆ
-      µÚÈý¸ö²ÎÊý: 'wz' ¿ÉÄÜÊÇ½Ç¶È¿ØÖÆ»òÕßÐý×ªËÙ¶È¿ØÖÆ
-      ÔÚÕâ¸öÐÂµÄº¯Êý, ÄãÄÜ¸ø "vx","vy",and "wz" ¸³ÖµÏëÒªµÄËÙ¶È²ÎÊý
-  3.  ÔÚ"chassis_behaviour_mode_set"Õâ¸öº¯ÊýÖÐ£¬Ìí¼ÓÐÂµÄÂß¼­ÅÐ¶Ï£¬¸øchassis_behaviour_mode¸³Öµ³ÉCHASSIS_XXX_XXX
-      ÔÚº¯Êý×îºó£¬Ìí¼Ó"else if(chassis_behaviour_mode == CHASSIS_XXX_XXX)" ,È»ºóÑ¡ÔñÒ»ÖÖµ×ÅÌ¿ØÖÆÄ£Ê½
-      4ÖÖ:
-      CHASSIS_VECTOR_FOLLOW_GIMBAL_YAW : 'vx' and 'vy'ÊÇËÙ¶È¿ØÖÆ£¬ 'wz'ÊÇ½Ç¶È¿ØÖÆ ÔÆÌ¨ºÍµ×ÅÌµÄÏà¶Ô½Ç¶È
-      Äã¿ÉÒÔÃüÃû³É"xxx_angle_set"¶ø²»ÊÇ'wz'
-      CHASSIS_VECTOR_FOLLOW_CHASSIS_YAW : 'vx' and 'vy'ÊÇËÙ¶È¿ØÖÆ£¬ 'wz'ÊÇ½Ç¶È¿ØÖÆ µ×ÅÌµÄÍÓÂÝÒÇ¼ÆËã³öµÄ¾ø¶Ô½Ç¶È
-      Äã¿ÉÒÔÃüÃû³É"xxx_angle_set"
-      CHASSIS_VECTOR_NO_FOLLOW_YAW : 'vx' and 'vy'ÊÇËÙ¶È¿ØÖÆ£¬ 'wz'ÊÇÐý×ªËÙ¶È¿ØÖÆ
-      CHASSIS_VECTOR_RAW : Ê¹ÓÃ'vx' 'vy' and 'wz'Ö±½ÓÏßÐÔ¼ÆËã³ö³µÂÖµÄµçÁ÷Öµ£¬µçÁ÷Öµ½«Ö±½Ó·¢ËÍµ½can ×ÜÏßÉÏ
-  4.  ÔÚ"chassis_behaviour_control_set" º¯ÊýµÄ×îºó£¬Ìí¼Ó
+  2. å®žçŽ°ä¸€ä¸ªæ–°çš„å‡½æ•° chassis_xxx_xxx_control(fp32 *vx, fp32 *vy, fp32 *wz, chassis_move_t * chassis )
+      "vx,vy,wz" å‚æ•°æ˜¯åº•ç›˜è¿åŠ¨æŽ§åˆ¶è¾“å…¥é‡
+      ç¬¬ä¸€ä¸ªå‚æ•°: 'vx' é€šå¸¸æŽ§åˆ¶çºµå‘ç§»åŠ¨,æ­£å€¼ å‰è¿›ï¼Œ è´Ÿå€¼ åŽé€€
+      ç¬¬äºŒä¸ªå‚æ•°: 'vy' é€šå¸¸æŽ§åˆ¶æ¨ªå‘ç§»åŠ¨,æ­£å€¼ å·¦ç§», è´Ÿå€¼ å³ç§»
+      ç¬¬ä¸‰ä¸ªå‚æ•°: 'wz' å¯èƒ½æ˜¯è§’åº¦æŽ§åˆ¶æˆ–è€…æ—‹è½¬é€Ÿåº¦æŽ§åˆ¶
+      åœ¨è¿™ä¸ªæ–°çš„å‡½æ•°, ä½ èƒ½ç»™ "vx","vy",and "wz" èµ‹å€¼æƒ³è¦çš„é€Ÿåº¦å‚æ•°
+  3.  åœ¨"chassis_behaviour_mode_set"è¿™ä¸ªå‡½æ•°ä¸­ï¼Œæ·»åŠ æ–°çš„é€»è¾‘åˆ¤æ–­ï¼Œç»™chassis_behaviour_modeèµ‹å€¼æˆCHASSIS_XXX_XXX
+      åœ¨å‡½æ•°æœ€åŽï¼Œæ·»åŠ "else if(chassis_behaviour_mode == CHASSIS_XXX_XXX)" ,ç„¶åŽé€‰æ‹©ä¸€ç§åº•ç›˜æŽ§åˆ¶æ¨¡å¼
+      4ç§:
+      CHASSIS_VECTOR_FOLLOW_GIMBAL_YAW : 'vx' and 'vy'æ˜¯é€Ÿåº¦æŽ§åˆ¶ï¼Œ 'wz'æ˜¯è§’åº¦æŽ§åˆ¶ äº‘å°å’Œåº•ç›˜çš„ç›¸å¯¹è§’åº¦
+      ä½ å¯ä»¥å‘½åæˆ"xxx_angle_set"è€Œä¸æ˜¯'wz'
+      CHASSIS_VECTOR_FOLLOW_CHASSIS_YAW : 'vx' and 'vy'æ˜¯é€Ÿåº¦æŽ§åˆ¶ï¼Œ 'wz'æ˜¯è§’åº¦æŽ§åˆ¶ åº•ç›˜çš„é™€èžºä»ªè®¡ç®—å‡ºçš„ç»å¯¹è§’åº¦
+      ä½ å¯ä»¥å‘½åæˆ"xxx_angle_set"
+      CHASSIS_VECTOR_NO_FOLLOW_YAW : 'vx' and 'vy'æ˜¯é€Ÿåº¦æŽ§åˆ¶ï¼Œ 'wz'æ˜¯æ—‹è½¬é€Ÿåº¦æŽ§åˆ¶
+      CHASSIS_VECTOR_RAW : ä½¿ç”¨'vx' 'vy' and 'wz'ç›´æŽ¥çº¿æ€§è®¡ç®—å‡ºè½¦è½®çš„ç”µæµå€¼ï¼Œç”µæµå€¼å°†ç›´æŽ¥å‘é€åˆ°can æ€»çº¿ä¸Š
+  4.  åœ¨"chassis_behaviour_control_set" å‡½æ•°çš„æœ€åŽï¼Œæ·»åŠ 
       else if(chassis_behaviour_mode == CHASSIS_XXX_XXX)
       {
           chassis_xxx_xxx_control(vx_set, vy_set, angle_set, chassis_move_rc_to_vector);
@@ -98,13 +98,13 @@
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌÎÞÁ¦µÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇraw£¬¹Ê¶øÉè¶¨Öµ»áÖ±½Ó·¢ËÍµ½can×ÜÏßÉÏ¹Ê¶ø½«Éè¶¨Öµ¶¼ÉèÖÃÎª0
+  * @brief          åº•ç›˜æ— åŠ›çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯rawï¼Œæ•…è€Œè®¾å®šå€¼ä¼šç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Šæ•…è€Œå°†è®¾å®šå€¼éƒ½è®¾ç½®ä¸º0
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È Éè¶¨Öµ½«Ö±½Ó·¢ËÍµ½can×ÜÏßÉÏ
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È Éè¶¨Öµ½«Ö±½Ó·¢ËÍµ½can×ÜÏßÉÏ
-  * @param[in]      wz_setÐý×ªµÄËÙ¶È Éè¶¨Öµ½«Ö±½Ó·¢ËÍµ½can×ÜÏßÉÏ
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦ è®¾å®šå€¼å°†ç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Š
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦ è®¾å®šå€¼å°†ç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Š
+  * @param[in]      wz_setæ—‹è½¬çš„é€Ÿåº¦ è®¾å®šå€¼å°†ç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Š
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 static void chassis_zero_force_control(fp32 *vx_can_set, fp32 *vy_can_set, fp32 *wz_can_set, chassis_move_t *chassis_move_rc_to_vector);
 
@@ -119,13 +119,13 @@ static void chassis_zero_force_control(fp32 *vx_can_set, fp32 *vy_can_set, fp32 
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ²»ÒÆ¶¯µÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇ²»¸úËæ½Ç¶È£¬
+  * @brief          åº•ç›˜ä¸ç§»åŠ¨çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯ä¸è·Ÿéšè§’åº¦ï¼Œ
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È,ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      wz_setÐý×ªµÄËÙ¶È£¬Ðý×ªËÙ¶ÈÊÇ¿ØÖÆµ×ÅÌµÄµ×ÅÌ½ÇËÙ¶È
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦,æ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      wz_setæ—‹è½¬çš„é€Ÿåº¦ï¼Œæ—‹è½¬é€Ÿåº¦æ˜¯æŽ§åˆ¶åº•ç›˜çš„åº•ç›˜è§’é€Ÿåº¦
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 static void chassis_no_move_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_set, chassis_move_t *chassis_move_rc_to_vector);
 
@@ -139,13 +139,13 @@ static void chassis_no_move_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_set, ch
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ¸úËæÔÆÌ¨µÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇ¸úËæÔÆÌ¨½Ç¶È£¬µ×ÅÌÐý×ªËÙ¶È»á¸ù¾Ý½Ç¶È²î¼ÆËãµ×ÅÌÐý×ªµÄ½ÇËÙ¶È
+  * @brief          åº•ç›˜è·Ÿéšäº‘å°çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯è·Ÿéšäº‘å°è§’åº¦ï¼Œåº•ç›˜æ—‹è½¬é€Ÿåº¦ä¼šæ ¹æ®è§’åº¦å·®è®¡ç®—åº•ç›˜æ—‹è½¬çš„è§’é€Ÿåº¦
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È,ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      angle_setµ×ÅÌÓëÔÆÌ¨¿ØÖÆµ½µÄÏà¶Ô½Ç¶È
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦,æ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      angle_setåº•ç›˜ä¸Žäº‘å°æŽ§åˆ¶åˆ°çš„ç›¸å¯¹è§’åº¦
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 static void chassis_infantry_follow_gimbal_yaw_control(fp32 *vx_set, fp32 *vy_set, fp32 *angle_set, chassis_move_t *chassis_move_rc_to_vector);
 
@@ -159,13 +159,13 @@ static void chassis_infantry_follow_gimbal_yaw_control(fp32 *vx_set, fp32 *vy_se
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ¸úËæµ×ÅÌyawµÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇ¸úËæµ×ÅÌ½Ç¶È£¬µ×ÅÌÐý×ªËÙ¶È»á¸ù¾Ý½Ç¶È²î¼ÆËãµ×ÅÌÐý×ªµÄ½ÇËÙ¶È
+  * @brief          åº•ç›˜è·Ÿéšåº•ç›˜yawçš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯è·Ÿéšåº•ç›˜è§’åº¦ï¼Œåº•ç›˜æ—‹è½¬é€Ÿåº¦ä¼šæ ¹æ®è§’åº¦å·®è®¡ç®—åº•ç›˜æ—‹è½¬çš„è§’é€Ÿåº¦
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È,ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      angle_setµ×ÅÌÉèÖÃµÄyaw£¬·¶Î§ -PIµ½PI
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦,æ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      angle_setåº•ç›˜è®¾ç½®çš„yawï¼ŒèŒƒå›´ -PIåˆ°PI
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 static void chassis_engineer_follow_chassis_yaw_control(fp32 *vx_set, fp32 *vy_set, fp32 *angle_set, chassis_move_t *chassis_move_rc_to_vector);
 
@@ -179,13 +179,13 @@ static void chassis_engineer_follow_chassis_yaw_control(fp32 *vx_set, fp32 *vy_s
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ²»¸úËæ½Ç¶ÈµÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇ²»¸úËæ½Ç¶È£¬µ×ÅÌÐý×ªËÙ¶ÈÓÉ²ÎÊýÖ±½ÓÉè¶¨
+  * @brief          åº•ç›˜ä¸è·Ÿéšè§’åº¦çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯ä¸è·Ÿéšè§’åº¦ï¼Œåº•ç›˜æ—‹è½¬é€Ÿåº¦ç”±å‚æ•°ç›´æŽ¥è®¾å®š
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È,ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      wz_setµ×ÅÌÉèÖÃµÄÐý×ªËÙ¶È,ÕýÖµ ÄæÊ±ÕëÐý×ª£¬¸ºÖµ Ë³Ê±ÕëÐý×ª
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦,æ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      wz_setåº•ç›˜è®¾ç½®çš„æ—‹è½¬é€Ÿåº¦,æ­£å€¼ é€†æ—¶é’ˆæ—‹è½¬ï¼Œè´Ÿå€¼ é¡ºæ—¶é’ˆæ—‹è½¬
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 static void chassis_no_follow_yaw_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_set, chassis_move_t *chassis_move_rc_to_vector);
 
@@ -201,11 +201,11 @@ static void chassis_no_follow_yaw_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_s
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ¿ª»·µÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇrawÔ­Éú×´Ì¬£¬¹Ê¶øÉè¶¨Öµ»áÖ±½Ó·¢ËÍµ½can×ÜÏßÉÏ
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È£¬ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      wz_set Ðý×ªËÙ¶È£¬ ÕýÖµ ÄæÊ±ÕëÐý×ª£¬¸ºÖµ Ë³Ê±ÕëÐý×ª
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
+  * @brief          åº•ç›˜å¼€çŽ¯çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯rawåŽŸç”ŸçŠ¶æ€ï¼Œæ•…è€Œè®¾å®šå€¼ä¼šç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Š
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦ï¼Œæ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      wz_set æ—‹è½¬é€Ÿåº¦ï¼Œ æ­£å€¼ é€†æ—¶é’ˆæ—‹è½¬ï¼Œè´Ÿå€¼ é¡ºæ—¶é’ˆæ—‹è½¬
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
   * @retval         none
   */
 
@@ -217,7 +217,7 @@ static void chassis_revolve_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_set, ch
 
 
 //highlight, the variable chassis behaviour mode
-//ÁôÒâ£¬Õâ¸öµ×ÅÌÐÐÎªÄ£Ê½±äÁ¿
+//ç•™æ„ï¼Œè¿™ä¸ªåº•ç›˜è¡Œä¸ºæ¨¡å¼å˜é‡
 chassis_behaviour_e chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
 
 
@@ -227,8 +227,8 @@ chassis_behaviour_e chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
   * @retval         none
   */
 /**
-  * @brief          Í¨¹ýÂß¼­ÅÐ¶Ï£¬¸³Öµ"chassis_behaviour_mode"³ÉÄÄÖÖÄ£Ê½
-  * @param[in]      chassis_move_mode: µ×ÅÌÊý¾Ý
+  * @brief          é€šè¿‡é€»è¾‘åˆ¤æ–­ï¼Œèµ‹å€¼"chassis_behaviour_mode"æˆå“ªç§æ¨¡å¼
+  * @param[in]      chassis_move_mode: åº•ç›˜æ•°æ®
   * @retval         none
   */
 void chassis_behaviour_mode_set(chassis_move_t *chassis_move_mode)
@@ -238,7 +238,7 @@ void chassis_behaviour_mode_set(chassis_move_t *chassis_move_mode)
         return;
     }
     //remote control  set chassis behaviour mode
-    //Ò£¿ØÆ÷ÉèÖÃÄ£Ê½
+    //é¥æŽ§å™¨è®¾ç½®æ¨¡å¼
     else if (switch_is_down(chassis_move_mode->chassis_RC->rc.s[CHASSIS_MODE_CHANNEL]))
     {
         chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
@@ -255,21 +255,21 @@ void chassis_behaviour_mode_set(chassis_move_t *chassis_move_mode)
 //        chassis_behaviour_mode = CHASSIS_REVOLVE;
 //    }
 //    //when gimbal in some mode, such as init mode, chassis must's move
-//    //µ±ÔÆÌ¨ÔÚÄ³Ð©Ä£Ê½ÏÂ£¬Ïñ³õÊ¼»¯£¬ µ×ÅÌ²»¶¯
+//    //å½“äº‘å°åœ¨æŸäº›æ¨¡å¼ä¸‹ï¼Œåƒåˆå§‹åŒ–ï¼Œ åº•ç›˜ä¸åŠ¨
 //    if (gimbal_cmd_to_chassis_stop())
 //    {
 //        chassis_behaviour_mode = CHASSIS_NO_MOVE;
 //    }
     //add your own logic to enter the new mode
-    //Ìí¼Ó×Ô¼ºµÄÂß¼­ÅÐ¶Ï½øÈëÐÂÄ£Ê½
+    //æ·»åŠ è‡ªå·±çš„é€»è¾‘åˆ¤æ–­è¿›å…¥æ–°æ¨¡å¼
 
     else if (chassis_move_mode->chassis_RC->key.v & REVOLVE_ON_KEY)
     {
-        chassis_behaviour_mode = CHASSIS_REVOLVE;//Ð¡ÍÓÂÝ
+        chassis_behaviour_mode = CHASSIS_REVOLVE;//å°é™€èžº
     }
 
     //accord to beheviour mode, choose chassis control mode
-    //¸ù¾ÝÐÐÎªÄ£Ê½Ñ¡ÔñÒ»¸öµ×ÅÌ¿ØÖÆÄ£Ê½
+    //æ ¹æ®è¡Œä¸ºæ¨¡å¼é€‰æ‹©ä¸€ä¸ªåº•ç›˜æŽ§åˆ¶æ¨¡å¼
     if (chassis_behaviour_mode == CHASSIS_ZERO_FORCE)
     {
         chassis_move_mode->chassis_mode = CHASSIS_VECTOR_RAW;
@@ -312,11 +312,11 @@ void chassis_behaviour_mode_set(chassis_move_t *chassis_move_mode)
   * @retval         none
   */
 /**
-  * @brief          ÉèÖÃ¿ØÖÆÁ¿.¸ù¾Ý²»Í¬µ×ÅÌ¿ØÖÆÄ£Ê½£¬Èý¸ö²ÎÊý»á¿ØÖÆ²»Í¬ÔË¶¯.ÔÚÕâ¸öº¯ÊýÀïÃæ£¬»áµ÷ÓÃ²»Í¬µÄ¿ØÖÆº¯Êý.
-  * @param[out]     vx_set, Í¨³£¿ØÖÆ×ÝÏòÒÆ¶¯.
-  * @param[out]     vy_set, Í¨³£¿ØÖÆºáÏòÒÆ¶¯.
-  * @param[out]     wz_set, Í¨³£¿ØÖÆÐý×ªÔË¶¯.
-  * @param[in]      chassis_move_rc_to_vector,  °üÀ¨µ×ÅÌËùÓÐÐÅÏ¢.
+  * @brief          è®¾ç½®æŽ§åˆ¶é‡.æ ¹æ®ä¸åŒåº•ç›˜æŽ§åˆ¶æ¨¡å¼ï¼Œä¸‰ä¸ªå‚æ•°ä¼šæŽ§åˆ¶ä¸åŒè¿åŠ¨.åœ¨è¿™ä¸ªå‡½æ•°é‡Œé¢ï¼Œä¼šè°ƒç”¨ä¸åŒçš„æŽ§åˆ¶å‡½æ•°.
+  * @param[out]     vx_set, é€šå¸¸æŽ§åˆ¶çºµå‘ç§»åŠ¨.
+  * @param[out]     vy_set, é€šå¸¸æŽ§åˆ¶æ¨ªå‘ç§»åŠ¨.
+  * @param[out]     wz_set, é€šå¸¸æŽ§åˆ¶æ—‹è½¬è¿åŠ¨.
+  * @param[in]      chassis_move_rc_to_vector,  åŒ…æ‹¬åº•ç›˜æ‰€æœ‰ä¿¡æ¯.
   * @retval         none
   */
 
@@ -369,13 +369,13 @@ void chassis_behaviour_control_set(fp32 *vx_set, fp32 *vy_set, fp32 *angle_set, 
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌÎÞÁ¦µÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇraw£¬¹Ê¶øÉè¶¨Öµ»áÖ±½Ó·¢ËÍµ½can×ÜÏßÉÏ¹Ê¶ø½«Éè¶¨Öµ¶¼ÉèÖÃÎª0
+  * @brief          åº•ç›˜æ— åŠ›çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯rawï¼Œæ•…è€Œè®¾å®šå€¼ä¼šç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Šæ•…è€Œå°†è®¾å®šå€¼éƒ½è®¾ç½®ä¸º0
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È Éè¶¨Öµ½«Ö±½Ó·¢ËÍµ½can×ÜÏßÉÏ
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È Éè¶¨Öµ½«Ö±½Ó·¢ËÍµ½can×ÜÏßÉÏ
-  * @param[in]      wz_setÐý×ªµÄËÙ¶È Éè¶¨Öµ½«Ö±½Ó·¢ËÍµ½can×ÜÏßÉÏ
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦ è®¾å®šå€¼å°†ç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Š
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦ è®¾å®šå€¼å°†ç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Š
+  * @param[in]      wz_setæ—‹è½¬çš„é€Ÿåº¦ è®¾å®šå€¼å°†ç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Š
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 
 static void chassis_zero_force_control(fp32 *vx_can_set, fp32 *vy_can_set, fp32 *wz_can_set, chassis_move_t *chassis_move_rc_to_vector)
@@ -400,13 +400,13 @@ static void chassis_zero_force_control(fp32 *vx_can_set, fp32 *vy_can_set, fp32 
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ²»ÒÆ¶¯µÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇ²»¸úËæ½Ç¶È£¬
+  * @brief          åº•ç›˜ä¸ç§»åŠ¨çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯ä¸è·Ÿéšè§’åº¦ï¼Œ
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È,ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      wz_setÐý×ªµÄËÙ¶È£¬Ðý×ªËÙ¶ÈÊÇ¿ØÖÆµ×ÅÌµÄµ×ÅÌ½ÇËÙ¶È
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦,æ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      wz_setæ—‹è½¬çš„é€Ÿåº¦ï¼Œæ—‹è½¬é€Ÿåº¦æ˜¯æŽ§åˆ¶åº•ç›˜çš„åº•ç›˜è§’é€Ÿåº¦
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 
 static void chassis_no_move_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_set, chassis_move_t *chassis_move_rc_to_vector)
@@ -431,13 +431,13 @@ static void chassis_no_move_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_set, ch
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ¸úËæÔÆÌ¨µÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇ¸úËæÔÆÌ¨½Ç¶È£¬µ×ÅÌÐý×ªËÙ¶È»á¸ù¾Ý½Ç¶È²î¼ÆËãµ×ÅÌÐý×ªµÄ½ÇËÙ¶È
+  * @brief          åº•ç›˜è·Ÿéšäº‘å°çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯è·Ÿéšäº‘å°è§’åº¦ï¼Œåº•ç›˜æ—‹è½¬é€Ÿåº¦ä¼šæ ¹æ®è§’åº¦å·®è®¡ç®—åº•ç›˜æ—‹è½¬çš„è§’é€Ÿåº¦
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È,ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      angle_setµ×ÅÌÓëÔÆÌ¨¿ØÖÆµ½µÄÏà¶Ô½Ç¶È
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦,æ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      angle_setåº•ç›˜ä¸Žäº‘å°æŽ§åˆ¶åˆ°çš„ç›¸å¯¹è§’åº¦
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 
 static void chassis_infantry_follow_gimbal_yaw_control(fp32 *vx_set, fp32 *vy_set, fp32 *angle_set, chassis_move_t *chassis_move_rc_to_vector)
@@ -448,25 +448,25 @@ static void chassis_infantry_follow_gimbal_yaw_control(fp32 *vx_set, fp32 *vy_se
     }
 
     //channel value and keyboard value change to speed set-point, in general
-    //Ò£¿ØÆ÷µÄÍ¨µÀÖµÒÔ¼°¼üÅÌ°´¼ü µÃ³ö Ò»°ãÇé¿öÏÂµÄËÙ¶ÈÉè¶¨Öµ
+    //é¥æŽ§å™¨çš„é€šé“å€¼ä»¥åŠé”®ç›˜æŒ‰é”® å¾—å‡º ä¸€èˆ¬æƒ…å†µä¸‹çš„é€Ÿåº¦è®¾å®šå€¼
     chassis_rc_to_control_vector(vx_set, vy_set, chassis_move_rc_to_vector);
 
     //swing angle is generated by sin function, swing_time is the input time of sin
-    //Ò¡°Ú½Ç¶ÈÊÇÀûÓÃsinº¯ÊýÉú³É£¬swing_time ÊÇsinº¯ÊýµÄÊäÈëÖµ
+    //æ‘‡æ‘†è§’åº¦æ˜¯åˆ©ç”¨sinå‡½æ•°ç”Ÿæˆï¼Œswing_time æ˜¯sinå‡½æ•°çš„è¾“å…¥å€¼
     static fp32 swing_time = 0.0f;
 
     static fp32 swing_angle = 0.0f;
     //max_angle is the max angle that chassis will ratate
-    //max_angle ÊÇsinº¯ÊýµÄ·ùÖµ
+    //max_angle æ˜¯sinå‡½æ•°çš„å¹…å€¼
     static fp32 max_angle = SWING_NO_MOVE_ANGLE;
     //swing_time  plus the add_time in one control cycle
-    //swing_time ÔÚÒ»¸ö¿ØÖÆÖÜÆÚÄÚ£¬¼ÓÉÏ add_time
+    //swing_time åœ¨ä¸€ä¸ªæŽ§åˆ¶å‘¨æœŸå†…ï¼ŒåŠ ä¸Š add_time
     static fp32 const add_time = PI * 0.5f * configTICK_RATE_HZ / CHASSIS_CONTROL_TIME_MS;
 
     static uint8_t swing_flag = 0;
 
     //judge if swing
-    //ÅÐ¶ÏÊÇ·ñÒªÒ¡°Ú
+    //åˆ¤æ–­æ˜¯å¦è¦æ‘‡æ‘†
     if (chassis_move_rc_to_vector->chassis_RC->key.v & SWING_KEY)
     {
         if (swing_flag == 0)
@@ -481,7 +481,7 @@ static void chassis_infantry_follow_gimbal_yaw_control(fp32 *vx_set, fp32 *vy_se
     }
 
     //judge if keyboard is controlling the chassis, if yes, reduce the max_angle
-    //ÅÐ¶Ï¼üÅÌÊäÈëÊÇ²»ÊÇÔÚ¿ØÖÆµ×ÅÌÔË¶¯£¬µ×ÅÌÔÚÔË¶¯¼õÐ¡Ò¡°Ú½Ç¶È
+    //åˆ¤æ–­é”®ç›˜è¾“å…¥æ˜¯ä¸æ˜¯åœ¨æŽ§åˆ¶åº•ç›˜è¿åŠ¨ï¼Œåº•ç›˜åœ¨è¿åŠ¨å‡å°æ‘‡æ‘†è§’åº¦
     if (chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_FRONT_KEY || chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_BACK_KEY ||
             chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_LEFT_KEY || chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_RIGHT_KEY)
     {
@@ -503,7 +503,7 @@ static void chassis_infantry_follow_gimbal_yaw_control(fp32 *vx_set, fp32 *vy_se
     }
 
     //swing_time  range [0, 2*PI]
-    //sinº¯Êý²»³¬¹ý2pi
+    //sinå‡½æ•°ä¸è¶…è¿‡2pi
     if (swing_time > 2 * PI)
     {
         swing_time -= 2 * PI;
@@ -523,13 +523,13 @@ static void chassis_infantry_follow_gimbal_yaw_control(fp32 *vx_set, fp32 *vy_se
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ¸úËæµ×ÅÌyawµÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇ¸úËæµ×ÅÌ½Ç¶È£¬µ×ÅÌÐý×ªËÙ¶È»á¸ù¾Ý½Ç¶È²î¼ÆËãµ×ÅÌÐý×ªµÄ½ÇËÙ¶È
+  * @brief          åº•ç›˜è·Ÿéšåº•ç›˜yawçš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯è·Ÿéšåº•ç›˜è§’åº¦ï¼Œåº•ç›˜æ—‹è½¬é€Ÿåº¦ä¼šæ ¹æ®è§’åº¦å·®è®¡ç®—åº•ç›˜æ—‹è½¬çš„è§’é€Ÿåº¦
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È,ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      angle_setµ×ÅÌÉèÖÃµÄyaw£¬·¶Î§ -PIµ½PI
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦,æ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      angle_setåº•ç›˜è®¾ç½®çš„yawï¼ŒèŒƒå›´ -PIåˆ°PI
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 
 static void chassis_engineer_follow_chassis_yaw_control(fp32 *vx_set, fp32 *vy_set, fp32 *angle_set, chassis_move_t *chassis_move_rc_to_vector)
@@ -542,7 +542,7 @@ static void chassis_engineer_follow_chassis_yaw_control(fp32 *vx_set, fp32 *vy_s
     chassis_rc_to_control_vector(vx_set, vy_set, chassis_move_rc_to_vector);
 
 //   *angle_set = rad_format(chassis_move_rc_to_vector->chassis_yaw_set - CHASSIS_ANGLE_Z_RC_SEN * chassis_move_rc_to_vector->chassis_RC->rc.ch[CHASSIS_WZ_CHANNEL]);
-    *angle_set = -CHASSIS_WZ_RC_SEN * chassis_move_rc_to_vector->chassis_RC->rc.ch[CHASSIS_WZ_CHANNEL] - 0.05f * chassis_move_rc_to_vector->chassis_RC->mouse.x; //Ò£¿ØÆ÷ÓëÊó±êÊäÈëÖ®ºÍ
+    *angle_set = -CHASSIS_WZ_RC_SEN * chassis_move_rc_to_vector->chassis_RC->rc.ch[CHASSIS_WZ_CHANNEL] - 0.05f * chassis_move_rc_to_vector->chassis_RC->mouse.x; //é¥æŽ§å™¨ä¸Žé¼ æ ‡è¾“å…¥ä¹‹å’Œ
 }
 
 /**
@@ -555,13 +555,13 @@ static void chassis_engineer_follow_chassis_yaw_control(fp32 *vx_set, fp32 *vy_s
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ²»¸úËæ½Ç¶ÈµÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇ²»¸úËæ½Ç¶È£¬µ×ÅÌÐý×ªËÙ¶ÈÓÉ²ÎÊýÖ±½ÓÉè¶¨
+  * @brief          åº•ç›˜ä¸è·Ÿéšè§’åº¦çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯ä¸è·Ÿéšè§’åº¦ï¼Œåº•ç›˜æ—‹è½¬é€Ÿåº¦ç”±å‚æ•°ç›´æŽ¥è®¾å®š
   * @author         RM
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È,ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      wz_setµ×ÅÌÉèÖÃµÄÐý×ªËÙ¶È,ÕýÖµ ÄæÊ±ÕëÐý×ª£¬¸ºÖµ Ë³Ê±ÕëÐý×ª
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦,æ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      wz_setåº•ç›˜è®¾ç½®çš„æ—‹è½¬é€Ÿåº¦,æ­£å€¼ é€†æ—¶é’ˆæ—‹è½¬ï¼Œè´Ÿå€¼ é¡ºæ—¶é’ˆæ—‹è½¬
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
+  * @retval         è¿”å›žç©º
   */
 
 static void chassis_no_follow_yaw_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_set, chassis_move_t *chassis_move_rc_to_vector)
@@ -585,11 +585,11 @@ static void chassis_no_follow_yaw_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_s
   * @retval         none
   */
 /**
-  * @brief          µ×ÅÌ¿ª»·µÄÐÐÎª×´Ì¬»úÏÂ£¬µ×ÅÌÄ£Ê½ÊÇrawÔ­Éú×´Ì¬£¬¹Ê¶øÉè¶¨Öµ»áÖ±½Ó·¢ËÍµ½can×ÜÏßÉÏ
-  * @param[in]      vx_setÇ°½øµÄËÙ¶È,ÕýÖµ Ç°½øËÙ¶È£¬ ¸ºÖµ ºóÍËËÙ¶È
-  * @param[in]      vy_set×óÓÒµÄËÙ¶È£¬ÕýÖµ ×óÒÆËÙ¶È£¬ ¸ºÖµ ÓÒÒÆËÙ¶È
-  * @param[in]      wz_set Ðý×ªËÙ¶È£¬ ÕýÖµ ÄæÊ±ÕëÐý×ª£¬¸ºÖµ Ë³Ê±ÕëÐý×ª
-  * @param[in]      chassis_move_rc_to_vectorµ×ÅÌÊý¾Ý
+  * @brief          åº•ç›˜å¼€çŽ¯çš„è¡Œä¸ºçŠ¶æ€æœºä¸‹ï¼Œåº•ç›˜æ¨¡å¼æ˜¯rawåŽŸç”ŸçŠ¶æ€ï¼Œæ•…è€Œè®¾å®šå€¼ä¼šç›´æŽ¥å‘é€åˆ°canæ€»çº¿ä¸Š
+  * @param[in]      vx_setå‰è¿›çš„é€Ÿåº¦,æ­£å€¼ å‰è¿›é€Ÿåº¦ï¼Œ è´Ÿå€¼ åŽé€€é€Ÿåº¦
+  * @param[in]      vy_setå·¦å³çš„é€Ÿåº¦ï¼Œæ­£å€¼ å·¦ç§»é€Ÿåº¦ï¼Œ è´Ÿå€¼ å³ç§»é€Ÿåº¦
+  * @param[in]      wz_set æ—‹è½¬é€Ÿåº¦ï¼Œ æ­£å€¼ é€†æ—¶é’ˆæ—‹è½¬ï¼Œè´Ÿå€¼ é¡ºæ—¶é’ˆæ—‹è½¬
+  * @param[in]      chassis_move_rc_to_vectoråº•ç›˜æ•°æ®
   * @retval         none
   */
 
@@ -616,7 +616,7 @@ static void chassis_revolve_control(fp32 *vx_set, fp32 *vy_set, fp32 *wz_set, ch
     chassis_rc_to_control_vector(vx_set, vy_set, chassis_move_rc_to_vector);
 
     //judge if keyboard is controlling the chassis, if yes, reduce the max_wz
-    //ÅÐ¶Ï¼üÅÌÊäÈëÊÇ²»ÊÇÔÚ¿ØÖÆµ×ÅÌÔË¶¯£¬µ×ÅÌÔÚÔË¶¯¼õÐ¡ÍÓÂÝËÙ¶È
+    //åˆ¤æ–­é”®ç›˜è¾“å…¥æ˜¯ä¸æ˜¯åœ¨æŽ§åˆ¶åº•ç›˜è¿åŠ¨ï¼Œåº•ç›˜åœ¨è¿åŠ¨å‡å°é™€èžºé€Ÿåº¦
     if (chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_FRONT_KEY || chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_BACK_KEY ||
             chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_LEFT_KEY || chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_RIGHT_KEY)
     {

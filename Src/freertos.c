@@ -227,20 +227,20 @@ __weak void test_task(void const * argument)
 void CPUTask(void const * argument)
 {
   /* USER CODE BEGIN CPUTask */
-  uint8_t CPU_RunInfo[400];		            //±£´æÈÎÎñÔËĞĞÊ±¼äĞÅÏ¢
+  uint8_t CPU_RunInfo[400];		            //ä¿å­˜ä»»åŠ¡è¿è¡Œæ—¶é—´ä¿¡æ¯
   /* Infinite loop */
   for(;;)
   {
-    memset(CPU_RunInfo,0,400);				//ĞÅÏ¢»º³åÇøÇåÁã
+    memset(CPU_RunInfo,0,400);				//ä¿¡æ¯ç¼“å†²åŒºæ¸…é›¶
     
-    osThreadList(CPU_RunInfo);              //»ñÈ¡ÈÎÎñÔËĞĞÊ±¼äĞÅÏ¢
+    osThreadList(CPU_RunInfo);              //è·å–ä»»åŠ¡è¿è¡Œæ—¶é—´ä¿¡æ¯
     
 //    printf("---------------------------------------------\r\n");
 //    printf("Task      Task_Status Priority  Remaining_Stack Task_No\r\n");
 //    printf("%s", CPU_RunInfo);
 //    printf("---------------------------------------------\r\n");
 
-    memset(CPU_RunInfo,0,400);				//ĞÅÏ¢»º³åÇøÇåÁã
+    memset(CPU_RunInfo,0,400);				//ä¿¡æ¯ç¼“å†²åŒºæ¸…é›¶
     
     vTaskGetRunTimeStats((char *)&CPU_RunInfo);
     

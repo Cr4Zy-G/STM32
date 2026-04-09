@@ -5,14 +5,14 @@
 #include "bsp_adc.h"
 #include "chassis_task.h"
 
-//device_state_flagÎª16Î»ÕûĞÍ£¬ÆäÖĞµÄ¸÷¸ö¶ş½øÖÆÎ»¾ù±íÊ¾¶ÔÓ¦ÍâÉèµÄ×´Ì¬£¬1±íÊ¾Í¨ĞÅÕı³££¬0±íÊ¾Í¨ĞÅÒì³£
+//device_state_flagä¸º16ä½æ•´å‹ï¼Œå…¶ä¸­çš„å„ä¸ªäºŒè¿›åˆ¶ä½å‡è¡¨ç¤ºå¯¹åº”å¤–è®¾çš„çŠ¶æ€ï¼Œ1è¡¨ç¤ºé€šä¿¡æ­£å¸¸ï¼Œ0è¡¨ç¤ºé€šä¿¡å¼‚å¸¸
 uint16_t device_state_flag = 0x0000;
-//lost_timeoutµÄ¸÷¸ö×Ö½ÚÎª¶ÔÓ¦ÍâÉèÍ¨ĞÅ¶ÏÁª¼ÆÊıÖµ£¬´ïµ½DEVICE_TIMEOUT_LIMITÊ±±ãÈÏÎªÆä³öÏÖÒì³£
+//lost_timeoutçš„å„ä¸ªå­—èŠ‚ä¸ºå¯¹åº”å¤–è®¾é€šä¿¡æ–­è”è®¡æ•°å€¼ï¼Œè¾¾åˆ°DEVICE_TIMEOUT_LIMITæ—¶ä¾¿è®¤ä¸ºå…¶å‡ºç°å¼‚å¸¸
 uint8_t lost_count[16] = {DEVICE_TIMEOUT_LIMIT};
 
-//µç³ØµçÑ¹
+//ç”µæ± ç”µå‹
 fp32 voltage = 0.0f;
-//·äÃùÆ÷¼ÆÊıÆ÷
+//èœ‚é¸£å™¨è®¡æ•°å™¨
 uint16_t warning_cnt = 0;
 
 void SelfCheck_Task(void const* argument)
@@ -25,14 +25,14 @@ void SelfCheck_Task(void const* argument)
 //				Low_Voltage_Warning();
 				Device_State_Update();
 				LED_State_Update();
-				vTaskDelay(99);					//¿¼ÂÇµ½ÆäËü´úÂëÏûºÄµÄÊ±ÖÓÖÜÆÚ
+				vTaskDelay(99);					//è€ƒè™‘åˆ°å…¶å®ƒä»£ç æ¶ˆè€—çš„æ—¶é’Ÿå‘¨æœŸ
 		}
 }
 
 /**
-  * @brief				¶ÁÈ¡ÍâÉè×´Ì¬£¨º¯Êı°æ±¾£©
-	* @param[in]		id:ÍâÉè±àºÅ
-	* @retval				device_state:ÍâÉè×´Ì¬£¬1±íÊ¾Í¨ĞÅÕı³££¬0±íÊ¾Í¨ĞÅÒì³£
+  * @brief				è¯»å–å¤–è®¾çŠ¶æ€ï¼ˆå‡½æ•°ç‰ˆæœ¬ï¼‰
+	* @param[in]		id:å¤–è®¾ç¼–å·
+	* @retval				device_state:å¤–è®¾çŠ¶æ€ï¼Œ1è¡¨ç¤ºé€šä¿¡æ­£å¸¸ï¼Œ0è¡¨ç¤ºé€šä¿¡å¼‚å¸¸
   */
 device_state Device_State_Read(device_id id)
 {
@@ -40,7 +40,7 @@ device_state Device_State_Read(device_id id)
 }
 
 /**
-  * @brief				ÍâÉè×´Ì¬¸üĞÂ
+  * @brief				å¤–è®¾çŠ¶æ€æ›´æ–°
 	* @param				none
   * @retval				none
   */
@@ -61,7 +61,7 @@ void Device_State_Update(void)
 }
 
 /**
-  * @brief				µÍµçÑ¹±¨¾¯
+  * @brief				ä½ç”µå‹æŠ¥è­¦
 	* @param				none
   * @retval				none
   */
@@ -88,7 +88,7 @@ void Low_Voltage_Warning(void)
 }
 
 /**
-  * @brief			  ¹Ø½Úµç»ú¹ıÈÈÔ¤¾¯
+  * @brief			  å…³èŠ‚ç”µæœºè¿‡çƒ­é¢„è­¦
 	* @param				none
   * @retval				none
   */
@@ -114,16 +114,16 @@ void High_Temperture_Warning(void)
 }
 
 /**
-  * @brief				ÈıÉ«LED×´Ì¬¸üĞÂ
+  * @brief				ä¸‰è‰²LEDçŠ¶æ€æ›´æ–°
 	* @param				none
   * @retval				none
   */
 void LED_State_Update(void)
 {
 		static uint8_t time = 0;
-		uint8_t red_state = 0, green_state = 0, blue_state = 0;		//0£ºÏ¨Ãğ£¬1~4£ºÉÁË¸:1~4´Î£¬5£º³£ÁÁ
+		uint8_t red_state = 0, green_state = 0, blue_state = 0;		//0ï¼šç†„ç­ï¼Œ1~4ï¼šé—ªçƒ:1~4æ¬¡ï¼Œ5ï¼šå¸¸äº®
 
-		//ºìµÆ×´Ì¬ÉèÖÃ
+		//çº¢ç¯çŠ¶æ€è®¾ç½®
 		if(__DEVICE_STATE_READ(CAN_MCU_UP) == DEVICE_DISORDER)
 			red_state = 5;
 		else if(__DEVICE_STATE_READ(UART_REFEREE) == DEVICE_DISORDER)
@@ -133,7 +133,7 @@ void LED_State_Update(void)
 		else
 			red_state = 0;
 		
-		//ÂÌµÆ×´Ì¬ÉèÖÃ
+		//ç»¿ç¯çŠ¶æ€è®¾ç½®
 		if(__DEVICE_STATE_READ(CAN_MG5010_GIMBAL_YAW) == DEVICE_DISORDER)
 			green_state = 0;
 		else if(__DEVICE_STATE_READ(CAN_M3508_CHASSIS_WHEEL_1) == DEVICE_DISORDER || __DEVICE_STATE_READ(CAN_M3508_CHASSIS_WHEEL_2) == DEVICE_DISORDER)
@@ -145,13 +145,13 @@ void LED_State_Update(void)
 		else
 			green_state = 5;
 		
-		//À¶µÆ×´Ì¬ÉèÖÃ
+		//è“ç¯çŠ¶æ€è®¾ç½®
 		if(__DEVICE_STATE_READ(UART_LASER) == DEVICE_DISORDER)
 			blue_state = 0;
 		else
 			blue_state = 5;
 	
-		//LED×´Ì¬¸üĞÂ
+		//LEDçŠ¶æ€æ›´æ–°
 		switch(time)
 		{
 				case 0:

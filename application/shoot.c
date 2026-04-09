@@ -1,11 +1,11 @@
 /**
   ****************************(C) COPYRIGHT 2019 DJI****************************
   * @file       shoot.c/h
-  * @brief      Éä»÷¹¦ÄÜ.
+  * @brief      å°„å‡»åŠŸèƒ½.
   * @note
   * @history
   *  Version    Date            Author          Modification
-  *  V1.0.0     Dec-26-2018     RM              1. Íê³É
+  *  V1.0.0     Dec-26-2018     RM              1. å®Œæˆ
   *
   @verbatim
   ==============================================================================
@@ -32,16 +32,16 @@
 #include "detect_task.h"
 #include "pid.h"
 
-#define shoot_fric1_on(pwm) fric1_on((pwm)) //Ä¦²ÁÂÖ1pwmºê¶¨Òå
-#define shoot_fric2_on(pwm) fric2_on((pwm)) //Ä¦²ÁÂÖ2pwmºê¶¨Òå
-#define shoot_fric_off()    fric_off()      //¹Ø±ÕÁ½¸öÄ¦²ÁÂÖ
+#define shoot_fric1_on(pwm) fric1_on((pwm)) //æ‘©æ“¦è½®1pwmå®å®šä¹‰
+#define shoot_fric2_on(pwm) fric2_on((pwm)) //æ‘©æ“¦è½®2pwmå®å®šä¹‰
+#define shoot_fric_off()    fric_off()      //å…³é—­ä¸¤ä¸ªæ‘©æ“¦è½®
 
-#define shoot_laser_on()    laser_on()      //¼¤¹â¿ªÆôºê¶¨Òå
-#define shoot_laser_off()   laser_off()     //¼¤¹â¹Ø±Õºê¶¨Òå
+#define shoot_laser_on()    laser_on()      //æ¿€å…‰å¼€å¯å®å®šä¹‰
+#define shoot_laser_off()   laser_off()     //æ¿€å…‰å…³é—­å®å®šä¹‰
 
-#define shoot_cabin_open()  cabin_open()   //µ¯²Õ¿ªÆôºê¶¨Òå
-#define shoot_cabin_close() cabin_close() //µ¯²Õ¹Ø±Õºê¶¨Òå
-//Î¢¶¯¿ª¹ØIO
+#define shoot_cabin_open()  cabin_open()   //å¼¹èˆ±å¼€å¯å®å®šä¹‰
+#define shoot_cabin_close() cabin_close() //å¼¹èˆ±å…³é—­å®å®šä¹‰
+//å¾®åŠ¨å¼€å…³IO
 #define BUTTEN_TRIG_PIN HAL_GPIO_ReadPin(BUTTON_TRIG_GPIO_Port, BUTTON_TRIG_Pin)
 
 
@@ -49,60 +49,60 @@
 
 
 /**
-  * @brief          Éä»÷×´Ì¬»úÉèÖÃ£¬Ò£¿ØÆ÷ÉÏ²¦Ò»´Î¿ªÆô£¬ÔÙÉÏ²¦¹Ø±Õ£¬ÏÂ²¦1´Î·¢Éä1¿Å£¬Ò»Ö±´¦ÔÚÏÂ£¬Ôò³ÖÐø·¢Éä£¬ÓÃÓÚ3min×¼±¸Ê±¼äÇåÀí×Óµ¯
+  * @brief          å°„å‡»çŠ¶æ€æœºè®¾ç½®ï¼Œé¥æŽ§å™¨ä¸Šæ‹¨ä¸€æ¬¡å¼€å¯ï¼Œå†ä¸Šæ‹¨å…³é—­ï¼Œä¸‹æ‹¨1æ¬¡å‘å°„1é¢—ï¼Œä¸€ç›´å¤„åœ¨ä¸‹ï¼Œåˆ™æŒç»­å‘å°„ï¼Œç”¨äºŽ3minå‡†å¤‡æ—¶é—´æ¸…ç†å­å¼¹
   * @param[in]      void
   * @retval         void
   */
 static void shoot_set_mode(void);
 /**
-  * @brief          Éä»÷Êý¾Ý¸üÐÂ
+  * @brief          å°„å‡»æ•°æ®æ›´æ–°
   * @param[in]      void
   * @retval         void
   */
 static void shoot_feedback_update(void);
 
 /**
-  * @brief          ¶Â×ªµ¹×ª´¦Àí
+  * @brief          å µè½¬å€’è½¬å¤„ç†
   * @param[in]      void
   * @retval         void
   */
 static void trigger_motor_turn_back(void);
 
 /**
-  * @brief          Éä»÷¿ØÖÆ£¬¿ØÖÆ²¦µ¯µç»ú½Ç¶È£¬Íê³ÉÒ»´Î·¢Éä
+  * @brief          å°„å‡»æŽ§åˆ¶ï¼ŒæŽ§åˆ¶æ‹¨å¼¹ç”µæœºè§’åº¦ï¼Œå®Œæˆä¸€æ¬¡å‘å°„
   * @param[in]      void
   * @retval         void
   */
 static void shoot_bullet_control(void);
 
 /**
-  * @brief          ¶¯Ì¬ÉäÆµ¿ØÖÆ£¬¸ù¾Ý»úÆ÷ÈËµÈ¼¶ÐÅÏ¢¿ØÖÆÉäÆµ
+  * @brief          åŠ¨æ€å°„é¢‘æŽ§åˆ¶ï¼Œæ ¹æ®æœºå™¨äººç­‰çº§ä¿¡æ¯æŽ§åˆ¶å°„é¢‘
   * @param[in]      void
-  * @retval         ÉäÆµ
+  * @retval         å°„é¢‘
   */
 static float dynamic_shoot_rate(void);
 
-shoot_control_t shoot_control;          //Éä»÷Êý¾Ý
-int8_t trigger_angle[7] = {0, 5, 10, 15, 21, 26, 31}; //²¦µ¯ÂÖ½Ç¶È±í
+shoot_control_t shoot_control;          //å°„å‡»æ•°æ®
+int8_t trigger_angle[7] = {0, 5, 10, 15, 21, 26, 31}; //æ‹¨å¼¹è½®è§’åº¦è¡¨
 float CONTINUE_TRIGGER_SPEED = 7.0f;
 
 /**
-  * @brief          Éä»÷³õÊ¼»¯£¬³õÊ¼»¯PID£¬Ò£¿ØÆ÷Ö¸Õë£¬µç»úÖ¸Õë
+  * @brief          å°„å‡»åˆå§‹åŒ–ï¼Œåˆå§‹åŒ–PIDï¼Œé¥æŽ§å™¨æŒ‡é’ˆï¼Œç”µæœºæŒ‡é’ˆ
   * @param[in]      void
-  * @retval         ·µ»Ø¿Õ
+  * @retval         è¿”å›žç©º
   */
 void shoot_init(void)
 {
 
     static const fp32 Trigger_speed_pid[3] = {TRIGGER_SPEED_PID_KP, TRIGGER_SPEED_PID_KI, TRIGGER_SPEED_PID_KD};
     shoot_control.shoot_mode = SHOOT_STOP;
-    //Ò£¿ØÆ÷Ö¸Õë
+    //é¥æŽ§å™¨æŒ‡é’ˆ
     shoot_control.shoot_rc = get_remote_control_point();
-    //µç»úÖ¸Õë
+    //ç”µæœºæŒ‡é’ˆ
     shoot_control.shoot_motor_measure = get_trigger_motor_measure_point();
-    //³õÊ¼»¯PID
+    //åˆå§‹åŒ–PID
     PID_init(&shoot_control.trigger_motor_pid, PID_POSITION, Trigger_speed_pid, TRIGGER_BULLET_PID_MAX_OUT, TRIGGER_BULLET_PID_MAX_IOUT);
-    //¸üÐÂÊý¾Ý
+    //æ›´æ–°æ•°æ®
     shoot_feedback_update();
     ramp_init(&shoot_control.fric1_ramp, SHOOT_CONTROL_TIME * 0.001f, FRIC_UP, FRIC_OFF);
     ramp_init(&shoot_control.fric2_ramp, SHOOT_CONTROL_TIME * 0.001f, FRIC_UP, FRIC_OFF);
@@ -119,30 +119,30 @@ void shoot_init(void)
 }
 
 /**
-  * @brief          Éä»÷Ñ­»·
+  * @brief          å°„å‡»å¾ªçŽ¯
   * @param[in]      void
-  * @retval         ·µ»Øcan¿ØÖÆÖµ
+  * @retval         è¿”å›žcanæŽ§åˆ¶å€¼
   */
 int16_t shoot_control_loop(void)
 {
 
-    shoot_set_mode();        //ÉèÖÃ×´Ì¬»ú
-    shoot_feedback_update(); //¸üÐÂÊý¾Ý
+    shoot_set_mode();        //è®¾ç½®çŠ¶æ€æœº
+    shoot_feedback_update(); //æ›´æ–°æ•°æ®
 
 
     if (shoot_control.shoot_mode == SHOOT_STOP)
     {
-        //ÉèÖÃ²¦µ¯ÂÖµÄËÙ¶È
+        //è®¾ç½®æ‹¨å¼¹è½®çš„é€Ÿåº¦
         shoot_control.speed_set = 0.0f;
     }
     else if (shoot_control.shoot_mode == SHOOT_READY_FRIC)
     {
-        //ÉèÖÃ²¦µ¯ÂÖµÄËÙ¶È
+        //è®¾ç½®æ‹¨å¼¹è½®çš„é€Ÿåº¦
         shoot_control.speed_set = 0.0f;
     }
-    else if(shoot_control.shoot_mode == SHOOT_BULLET) //°´ÏÂs1ºó²¨µ¯ÂÖ¿ªÊ¼Ðý×ª
+    else if(shoot_control.shoot_mode == SHOOT_BULLET) //æŒ‰ä¸‹s1åŽæ³¢å¼¹è½®å¼€å§‹æ—‹è½¬
     {
-        shoot_bullet_control();//µ¥·¢¿ØÖÆ
+        shoot_bullet_control();//å•å‘æŽ§åˆ¶
         //PID_calc(&shoot_control.trigger_angle_pid, shoot_control.ecd_count, shoot_control.set_angle);
         //shoot_control.trigger_speed_set=shoot_control.trigger_angle_pid.out;
         //shoot_control.trigger_speed_set = TRIGGER_SPEED;
@@ -152,17 +152,17 @@ int16_t shoot_control_loop(void)
     }
     else if (shoot_control.shoot_mode == SHOOT_DONE)
     {
-        //ÉèÖÃ²¦µ¯ÂÖµÄËÙ¶È
+        //è®¾ç½®æ‹¨å¼¹è½®çš„é€Ÿåº¦
         shoot_control.speed_set = 0.0f;
     }
     else if (shoot_control.shoot_mode == SHOOT_READY)
     {
-        //ÉèÖÃ²¦µ¯ÂÖµÄËÙ¶È
+        //è®¾ç½®æ‹¨å¼¹è½®çš„é€Ÿåº¦
         shoot_control.speed_set = 0.0f;
     }
     else if (shoot_control.shoot_mode == SHOOT_CONTINUE_BULLET)
     {
-        //ÉèÖÃ²¦µ¯ÂÖµÄ²¦¶¯ËÙ¶È,²¢¿ªÆô¶Â×ª·´×ª´¦Àí
+        //è®¾ç½®æ‹¨å¼¹è½®çš„æ‹¨åŠ¨é€Ÿåº¦,å¹¶å¼€å¯å µè½¬åè½¬å¤„ç†
         shoot_control.trigger_speed_set = dynamic_shoot_rate();
         trigger_motor_turn_back();
     }
@@ -171,14 +171,14 @@ int16_t shoot_control_loop(void)
     {
         shoot_laser_off();
         shoot_control.given_current = 0;
-        //Ä¦²ÁÂÖÐèÒªÒ»¸ö¸öÐ±²¨¿ªÆô£¬²»ÄÜÍ¬Ê±Ö±½Ó¿ªÆô£¬·ñÔò¿ÉÄÜµç»ú²»×ª
+        //æ‘©æ“¦è½®éœ€è¦ä¸€ä¸ªä¸ªæ–œæ³¢å¼€å¯ï¼Œä¸èƒ½åŒæ—¶ç›´æŽ¥å¼€å¯ï¼Œå¦åˆ™å¯èƒ½ç”µæœºä¸è½¬
         ramp_calc(&shoot_control.fric1_ramp, -SHOOT_FRIC_PWM_ADD_VALUE);
         ramp_calc(&shoot_control.fric2_ramp, -SHOOT_FRIC_PWM_ADD_VALUE);
     }
     else
     {
-        shoot_laser_on(); //¼¤¹â¿ªÆô
-        //¼ÆËã²¦µ¯ÂÖµç»úPID
+        shoot_laser_on(); //æ¿€å…‰å¼€å¯
+        //è®¡ç®—æ‹¨å¼¹è½®ç”µæœºPID
         PID_calc(&shoot_control.trigger_motor_pid, shoot_control.speed, shoot_control.speed_set);
         shoot_control.given_current = (int16_t)(shoot_control.trigger_motor_pid.out);
 
@@ -187,7 +187,7 @@ int16_t shoot_control_loop(void)
             shoot_control.given_current = 0;
         }
 
-        //Ä¦²ÁÂÖÐèÒªÒ»¸ö¸öÐ±²¨¿ªÆô£¬²»ÄÜÍ¬Ê±Ö±½Ó¿ªÆô£¬·ñÔò¿ÉÄÜµç»ú²»×ª
+        //æ‘©æ“¦è½®éœ€è¦ä¸€ä¸ªä¸ªæ–œæ³¢å¼€å¯ï¼Œä¸èƒ½åŒæ—¶ç›´æŽ¥å¼€å¯ï¼Œå¦åˆ™å¯èƒ½ç”µæœºä¸è½¬
         ramp_calc(&shoot_control.fric1_ramp, SHOOT_FRIC_PWM_ADD_VALUE);
         ramp_calc(&shoot_control.fric2_ramp, SHOOT_FRIC_PWM_ADD_VALUE);
 
@@ -201,7 +201,7 @@ int16_t shoot_control_loop(void)
 }
 
 /**
-  * @brief          Éä»÷×´Ì¬»úÉèÖÃ£¬Ò£¿ØÆ÷ÉÏ²¦Ò»´Î¿ªÆô£¬ÔÙÉÏ²¦¹Ø±Õ£¬ÏÂ²¦1´Î·¢Éä1¿Å£¬Ò»Ö±´¦ÔÚÏÂ£¬Ôò³ÖÐø·¢Éä£¬ÓÃÓÚ3min×¼±¸Ê±¼äÇåÀí×Óµ¯
+  * @brief          å°„å‡»çŠ¶æ€æœºè®¾ç½®ï¼Œé¥æŽ§å™¨ä¸Šæ‹¨ä¸€æ¬¡å¼€å¯ï¼Œå†ä¸Šæ‹¨å…³é—­ï¼Œä¸‹æ‹¨1æ¬¡å‘å°„1é¢—ï¼Œä¸€ç›´å¤„åœ¨ä¸‹ï¼Œåˆ™æŒç»­å‘å°„ï¼Œç”¨äºŽ3minå‡†å¤‡æ—¶é—´æ¸…ç†å­å¼¹
   * @param[in]      void
   * @retval         void
   */
@@ -209,7 +209,7 @@ static void shoot_set_mode(void)
 {
     static int8_t last_s = RC_SW_UP;
 
-    //ÉÏ²¦ÅÐ¶Ï£¬ Ò»´Î¿ªÆôÄ¦²ÁÂÖ£¬ÔÙ´Î¹Ø±Õ
+    //ä¸Šæ‹¨åˆ¤æ–­ï¼Œ ä¸€æ¬¡å¼€å¯æ‘©æ“¦è½®ï¼Œå†æ¬¡å…³é—­
     if ((switch_is_up(shoot_control.shoot_rc->rc.s[SHOOT_RC_MODE_CHANNEL]) && !switch_is_up(last_s) && shoot_control.shoot_mode == SHOOT_STOP))
     {
         shoot_control.shoot_mode = SHOOT_READY_FRIC;
@@ -219,12 +219,12 @@ static void shoot_set_mode(void)
         shoot_control.shoot_mode = SHOOT_STOP;
     }
 
-    //´¦ÓÚÖÐµµ£¬ ¿ÉÒÔÊ¹ÓÃ¼üÅÌ¿ªÆôÄ¦²ÁÂÖ
+    //å¤„äºŽä¸­æ¡£ï¼Œ å¯ä»¥ä½¿ç”¨é”®ç›˜å¼€å¯æ‘©æ“¦è½®
     if (switch_is_mid(shoot_control.shoot_rc->rc.s[SHOOT_RC_MODE_CHANNEL]) && (shoot_control.shoot_rc->key.v & SHOOT_ON_KEYBOARD) && shoot_control.shoot_mode == SHOOT_STOP)
     {
         shoot_control.shoot_mode = SHOOT_READY_FRIC;
     }
-    //´¦ÓÚÖÐµµ£¬ ¿ÉÒÔÊ¹ÓÃ¼üÅÌ¹Ø±ÕÄ¦²ÁÂÖ
+    //å¤„äºŽä¸­æ¡£ï¼Œ å¯ä»¥ä½¿ç”¨é”®ç›˜å…³é—­æ‘©æ“¦è½®
     else if (switch_is_mid(shoot_control.shoot_rc->rc.s[SHOOT_RC_MODE_CHANNEL]) && (shoot_control.shoot_rc->key.v & SHOOT_OFF_KEYBOARD) && shoot_control.shoot_mode != SHOOT_STOP)
     {
         shoot_control.shoot_mode = SHOOT_STOP;
@@ -240,7 +240,7 @@ static void shoot_set_mode(void)
     }
     else if(shoot_control.shoot_mode == SHOOT_READY)
     {
-        //ÏÂ²¦Ò»´Î»òÕßÊó±ê°´ÏÂÒ»´Î£¬½øÈëÉä»÷×´Ì¬
+        //ä¸‹æ‹¨ä¸€æ¬¡æˆ–è€…é¼ æ ‡æŒ‰ä¸‹ä¸€æ¬¡ï¼Œè¿›å…¥å°„å‡»çŠ¶æ€
         if ((switch_is_down(shoot_control.shoot_rc->rc.s[SHOOT_RC_MODE_CHANNEL]) && !switch_is_down(last_s)) || (shoot_control.press_l && shoot_control.last_press_l == 0))
         {
             shoot_control.shoot_mode = SHOOT_BULLET;
@@ -249,7 +249,7 @@ static void shoot_set_mode(void)
 
     if(shoot_control.shoot_mode > SHOOT_READY_FRIC)
     {
-        //Êó±ê³¤°´Ò»Ö±½øÈëÉä»÷×´Ì¬ ±£³ÖÁ¬·¢
+        //é¼ æ ‡é•¿æŒ‰ä¸€ç›´è¿›å…¥å°„å‡»çŠ¶æ€ ä¿æŒè¿žå‘
         if ((shoot_control.press_l_time == PRESS_LONG_TIME) || (shoot_control.rc_s_time == RC_S_LONG_TIME))
         {
             shoot_control.shoot_mode = SHOOT_CONTINUE_BULLET;
@@ -268,13 +268,13 @@ static void shoot_set_mode(void)
 //            shoot_control.shoot_mode =SHOOT_READY_BULLET;
 //        }
 //    }
-    //Èç¹ûÔÆÌ¨×´Ì¬ÊÇ ÎÞÁ¦×´Ì¬£¬¾Í¹Ø±ÕÉä»÷
+    //å¦‚æžœäº‘å°çŠ¶æ€æ˜¯ æ— åŠ›çŠ¶æ€ï¼Œå°±å…³é—­å°„å‡»
     if (gimbal_cmd_to_shoot_stop())
     {
         shoot_control.shoot_mode = SHOOT_STOP;
     }
 
-    //Í¨¹ý²¦ÂÖ¿ØÖÆµ¯²Õ¸Ç¿ª¹Ø
+    //é€šè¿‡æ‹¨è½®æŽ§åˆ¶å¼¹èˆ±ç›–å¼€å…³
     if(shoot_control.shoot_rc->rc.ch[4] > 600 || shoot_control.shoot_rc->key.v & KEY_PRESSED_OFFSET_X)
     {
         shoot_cabin_open();
@@ -288,7 +288,7 @@ static void shoot_set_mode(void)
     last_s = shoot_control.shoot_rc->rc.s[SHOOT_RC_MODE_CHANNEL];
 }
 /**
-  * @brief          Éä»÷Êý¾Ý¸üÐÂ
+  * @brief          å°„å‡»æ•°æ®æ›´æ–°
   * @param[in]      void
   * @retval         void
   */
@@ -299,16 +299,16 @@ static void shoot_feedback_update(void)
     static fp32 speed_fliter_2 = 0.0f;
     static fp32 speed_fliter_3 = 0.0f;
 
-    //²¦µ¯ÂÖµç»úËÙ¶ÈÂË²¨Ò»ÏÂ
+    //æ‹¨å¼¹è½®ç”µæœºé€Ÿåº¦æ»¤æ³¢ä¸€ä¸‹
     static const fp32 fliter_num[3] = {1.725709860247969f, -0.75594777109163436f, 0.030237910843665373f};
 
-    //¶þ½×µÍÍ¨ÂË²¨
+    //äºŒé˜¶ä½Žé€šæ»¤æ³¢
     speed_fliter_1 = speed_fliter_2;
     speed_fliter_2 = speed_fliter_3;
     speed_fliter_3 = speed_fliter_2 * fliter_num[0] + speed_fliter_1 * fliter_num[1] + (shoot_control.shoot_motor_measure->speed_rpm * MOTOR_RPM_TO_SPEED) * fliter_num[2];
     shoot_control.speed = speed_fliter_3;
 
-    //µç»úÈ¦ÊýÖØÖÃ£¬ ÒòÎªÊä³öÖáÐý×ªÒ»È¦£¬ µç»úÖáÐý×ª 36È¦£¬½«µç»úÖáÊý¾Ý´¦Àí³ÉÊä³öÖáÊý¾Ý£¬ÓÃÓÚ¿ØÖÆÊä³öÖá½Ç¶È
+    //ç”µæœºåœˆæ•°é‡ç½®ï¼Œ å› ä¸ºè¾“å‡ºè½´æ—‹è½¬ä¸€åœˆï¼Œ ç”µæœºè½´æ—‹è½¬ 36åœˆï¼Œå°†ç”µæœºè½´æ•°æ®å¤„ç†æˆè¾“å‡ºè½´æ•°æ®ï¼Œç”¨äºŽæŽ§åˆ¶è¾“å‡ºè½´è§’åº¦
     if (shoot_control.shoot_motor_measure->ecd - shoot_control.shoot_motor_measure->last_ecd > HALF_ECD_RANGE)
     {
         shoot_control.ecd_count--;
@@ -328,17 +328,17 @@ static void shoot_feedback_update(void)
 //        shoot_control.ecd_count = FULL_COUNT - 1;
 //    }
 
-    //¼ÆËãÊä³öÖá½Ç¶È
+    //è®¡ç®—è¾“å‡ºè½´è§’åº¦
     shoot_control.angle = (shoot_control.ecd_count * ECD_RANGE + shoot_control.shoot_motor_measure->ecd) * MOTOR_ECD_TO_ANGLE;
-    //Î¢¶¯¿ª¹Ø
+    //å¾®åŠ¨å¼€å…³
     shoot_control.key = BUTTEN_TRIG_PIN;
-    //Êó±ê°´¼ü
+    //é¼ æ ‡æŒ‰é”®
     shoot_control.last_press_l = shoot_control.press_l;
     shoot_control.last_press_r = shoot_control.press_r;
     shoot_control.press_l = shoot_control.shoot_rc->mouse.press_l;
     shoot_control.press_r = shoot_control.shoot_rc->mouse.press_r;
 
-    //³¤°´¼ÆÊ±
+    //é•¿æŒ‰è®¡æ—¶
     if (shoot_control.press_l)
     {
         if (shoot_control.press_l_time < PRESS_LONG_TIME)
@@ -351,7 +351,7 @@ static void shoot_feedback_update(void)
         shoot_control.press_l_time = 0;
     }
 
-    //Éä»÷¿ª¹ØÏÂµµÊ±¼ä¼ÆÊ±
+    //å°„å‡»å¼€å…³ä¸‹æ¡£æ—¶é—´è®¡æ—¶
     if (shoot_control.shoot_mode != SHOOT_STOP && switch_is_down(shoot_control.shoot_rc->rc.s[SHOOT_RC_MODE_CHANNEL]))
     {
 
@@ -394,13 +394,13 @@ static void trigger_motor_turn_back(void)
 }
 
 /**
-  * @brief          Éä»÷¿ØÖÆ£¬¿ØÖÆ²¦µ¯µç»ú½Ç¶È£¬Íê³ÉÒ»´Î·¢Éä
+  * @brief          å°„å‡»æŽ§åˆ¶ï¼ŒæŽ§åˆ¶æ‹¨å¼¹ç”µæœºè§’åº¦ï¼Œå®Œæˆä¸€æ¬¡å‘å°„
   * @param[in]      void
   * @retval         void
   */
 static void shoot_bullet_control(void)
 {
-    //Ã¿´Î²¦¶¯ 1/4PIµÄ½Ç¶È
+    //æ¯æ¬¡æ‹¨åŠ¨ 1/4PIçš„è§’åº¦
     if (shoot_control.move_flag == 0)
     {
         shoot_control.set_angle = rad_format(shoot_control.angle + 6);
@@ -408,24 +408,24 @@ static void shoot_bullet_control(void)
         shoot_control.move_flag = 1;
     }
 
-    //µ½´ï½Ç¶ÈÅÐ¶Ï
+    //åˆ°è¾¾è§’åº¦åˆ¤æ–­
     if ((shoot_control.set_angle - shoot_control.ecd_count) > 0)
     {
-        //Ã»µ½´ïÒ»Ö±ÉèÖÃÐý×ªËÙ¶È
+        //æ²¡åˆ°è¾¾ä¸€ç›´è®¾ç½®æ—‹è½¬é€Ÿåº¦
         shoot_control.trigger_speed_set = TRIGGER_SPEED;
         trigger_motor_turn_back();
     }
     else if((shoot_control.set_angle - shoot_control.ecd_count) <= 0)
     {
         shoot_control.move_flag = 0;
-        shoot_control.shoot_mode = SHOOT_DONE;//²¦µ¯ÂÖ×ª¹ý1/4PIµÄ½Ç¶È¼´ÎªÉä»÷Íê³É
+        shoot_control.shoot_mode = SHOOT_DONE;//æ‹¨å¼¹è½®è½¬è¿‡1/4PIçš„è§’åº¦å³ä¸ºå°„å‡»å®Œæˆ
     }
 }
 
 /**
-  * @brief          ¶¯Ì¬ÉäÆµ¿ØÖÆ£¬¸ù¾Ý»úÆ÷ÈËµÈ¼¶ÐÅÏ¢¿ØÖÆÉäÆµÒÔ¼°µ¯ËÙ
+  * @brief          åŠ¨æ€å°„é¢‘æŽ§åˆ¶ï¼Œæ ¹æ®æœºå™¨äººç­‰çº§ä¿¡æ¯æŽ§åˆ¶å°„é¢‘ä»¥åŠå¼¹é€Ÿ
   * @param[in]      void
-  * @retval         ÉäÆµ
+  * @retval         å°„é¢‘
   */
 static float dynamic_shoot_rate(void)
 {

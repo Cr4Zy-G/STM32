@@ -9,20 +9,20 @@ uint8_t Tof_rx[TOF_UART_RX_BUF_LENGTH];
 Tof_usart_t Tof_data;
 
 /******************************************************************************
-º¯ÊýÃû³Æ  Tof_usart_Unpack_Data
-º¯Êý¹¦ÄÜ £º ½«½ÓÊÕµ½Ò»Ö¡Êý¾Ý½øÐÐ½â°ü£¬²¢½«½â°üºóµÄÊý¾Ý´æÈë½á¹¹Ìå±äÁ¿ÖÐ
-²Î    Êý £º ÎÞ
-·µ »Ø Öµ £º ÎÞ
-µ÷ÓÃ·½·¨£ºÔÚÖÐ¶ÏÖÐµ÷ÓÃTof_usart_Unpack_Data;½øÐÐ½â°ü²Ù×÷
-Ö§³ÖÄ£¿é£ºTFMINI-S
+å‡½æ•°åç§°  Tof_usart_Unpack_Data
+å‡½æ•°åŠŸèƒ½ ï¼š å°†æŽ¥æ”¶åˆ°ä¸€å¸§æ•°æ®è¿›è¡Œè§£åŒ…ï¼Œå¹¶å°†è§£åŒ…åŽçš„æ•°æ®å­˜å…¥ç»“æž„ä½“å˜é‡ä¸­
+å‚    æ•° ï¼š æ— 
+è¿” å›ž å€¼ ï¼š æ— 
+è°ƒç”¨æ–¹æ³•ï¼šåœ¨ä¸­æ–­ä¸­è°ƒç”¨Tof_usart_Unpack_Data;è¿›è¡Œè§£åŒ…æ“ä½œ
+æ”¯æŒæ¨¡å—ï¼šTFMINI-S
 *******************************************************************************/
 void Tof_usart_Unpack_Data(uint8_t* usart_rx_buf,Tof_usart_t* Tof)
 {
 	if(usart_rx_buf[0]==0x59&&usart_rx_buf[1]==0x59)
 	{
 			Tof->dis = usart_rx_buf[2]| usart_rx_buf[3] << 8;								
-			Tof->signal_strength = usart_rx_buf[4]| usart_rx_buf[5] << 8;				//´ËÖ¡¾àÀë×´Ì¬Ö¸Ê¾
-			Tof->temp = usart_rx_buf[6] | usart_rx_buf[7] <<8;	//ÎÂ¶È
+			Tof->signal_strength = usart_rx_buf[4]| usart_rx_buf[5] << 8;				//æ­¤å¸§è·ç¦»çŠ¶æ€æŒ‡ç¤º
+			Tof->temp = usart_rx_buf[6] | usart_rx_buf[7] <<8;	//æ¸©åº¦
 			Tof->sum = 	usart_rx_buf[8]; 
 	}
 }
@@ -30,15 +30,15 @@ void Tof_usart_Unpack_Data(uint8_t* usart_rx_buf,Tof_usart_t* Tof)
 void Tof_Usart_Init(uint8_t *rx1_buf, uint8_t *rx2_buf, uint16_t dma_buf_num)
 {
     //enable the DMA transfer for the receiver and tramsmit request
-    //Ê¹ÄÜDMA´®¿Ú½ÓÊÕºÍ·¢ËÍ
+    //ä½¿èƒ½DMAä¸²å£æŽ¥æ”¶å’Œå‘é€
     SET_BIT(huart1.Instance->CR3, USART_CR3_DMAR);
     SET_BIT(huart1.Instance->CR3, USART_CR3_DMAT);
 
     //enalbe idle interrupt
-    //Ê¹ÄÜ¿ÕÏÐÖÐ¶Ï
+    //ä½¿èƒ½ç©ºé—²ä¸­æ–­
     __HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
     //disable DMA
-    //Ê§Ð§DMA
+    //å¤±æ•ˆDMA
     __HAL_DMA_DISABLE(&hdma_usart1_rx);
     
     while(hdma_usart1_rx.Instance->CR & DMA_SxCR_EN){
@@ -48,26 +48,26 @@ void Tof_Usart_Init(uint8_t *rx1_buf, uint8_t *rx2_buf, uint16_t dma_buf_num)
 
     hdma_usart1_rx.Instance->PAR = (uint32_t) & (USART1->DR);
     //memory buffer 1
-    //ÄÚ´æ»º³åÇø1
+    //å†…å­˜ç¼“å†²åŒº1
     hdma_usart1_rx.Instance->M0AR = (uint32_t)(rx1_buf);
     //memory buffer 2
-    //ÄÚ´æ»º³åÇø2
+    //å†…å­˜ç¼“å†²åŒº2
     hdma_usart1_rx.Instance->M1AR = (uint32_t)(rx2_buf);
     //data length
-    //Êý¾Ý³¤¶È
+    //æ•°æ®é•¿åº¦
     __HAL_DMA_SET_COUNTER(&hdma_usart1_rx, dma_buf_num);
 
     //enable double memory buffer
-    //Ê¹ÄÜË«»º³åÇø
+    //ä½¿èƒ½åŒç¼“å†²åŒº
     SET_BIT(hdma_usart1_rx.Instance->CR, DMA_SxCR_DBM);
 
     //enable DMA
-    //Ê¹ÄÜDMA
+    //ä½¿èƒ½DMA
     __HAL_DMA_ENABLE(&hdma_usart1_rx);
 
 
     //disable DMA
-    //Ê§Ð§DMA
+    //å¤±æ•ˆDMA
     __HAL_DMA_DISABLE(&hdma_usart1_tx);
 
     while(hdma_usart1_tx.Instance->CR & DMA_SxCR_EN){

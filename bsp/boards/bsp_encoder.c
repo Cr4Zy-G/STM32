@@ -1,7 +1,7 @@
 //#include "bsp_encoder.h"
 //#include "main.h"
 //extern TIM_HandleTypeDef htim1,htim8;
-//short Encoder_Left,Encoder_Right;             //×óÓÒ±àÂëÆ÷µÄÂö³å¼ÆÊı
+//short Encoder_Left,Encoder_Right;             //å·¦å³ç¼–ç å™¨çš„è„‰å†²è®¡æ•°
 
 //void Read_Encoder(void)
 //{

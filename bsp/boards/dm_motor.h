@@ -4,25 +4,25 @@
 #include "CAN_receive.h"
 
 
-#define Motar_mode 0	//ÉèÖÃÄ£Ê½ÎªºÎÖÖÄ£Ê½£¬Îª0ÎªIMTÄ£Ê½£¬Îª1ÎªÎ»ÖÃËÙ¶ÈÄ£Ê½£¬Îª2ÎªËÙ¶ÈÄ£Ê½
+#define Motar_mode 0	//è®¾ç½®æ¨¡å¼ä¸ºä½•ç§æ¨¡å¼ï¼Œä¸º0ä¸ºIMTæ¨¡å¼ï¼Œä¸º1ä¸ºä½ç½®é€Ÿåº¦æ¨¡å¼ï¼Œä¸º2ä¸ºé€Ÿåº¦æ¨¡å¼
 
-#define P_MIN -12.5		//Î»ÖÃ×îĞ¡Öµ
-#define P_MAX 12.5		//Î»ÖÃ×î´óÖµ
-#define V_MIN -45			//ËÙ¶È×îĞ¡Öµ
-#define V_MAX 45			//ËÙ¶È×î´óÖµ
-#define KP_MIN 0.0		//Kp×îĞ¡Öµ
-#define KP_MAX 500.0	//Kp×î´óÖµ
-#define KD_MIN 0.0		//Kd×îĞ¡Öµ
-#define KD_MAX 5.0		//Kd×î´óÖµ
-#define T_MIN -54.0			//×ª¾Ø×î´óÖµ
-#define T_MAX 54.0			//×ª¾Ø×îĞ¡Öµ
+#define P_MIN -12.5		//ä½ç½®æœ€å°å€¼
+#define P_MAX 12.5		//ä½ç½®æœ€å¤§å€¼
+#define V_MIN -45			//é€Ÿåº¦æœ€å°å€¼
+#define V_MAX 45			//é€Ÿåº¦æœ€å¤§å€¼
+#define KP_MIN 0.0		//Kpæœ€å°å€¼
+#define KP_MAX 500.0	//Kpæœ€å¤§å€¼
+#define KD_MIN 0.0		//Kdæœ€å°å€¼
+#define KD_MAX 5.0		//Kdæœ€å¤§å€¼
+#define T_MIN -54.0			//è½¬çŸ©æœ€å¤§å€¼
+#define T_MAX 54.0			//è½¬çŸ©æœ€å°å€¼
 
 typedef struct
 {
-	int p_int[3],v_int[3],t_int[3];						//ÕâÀï¿É¸ù¾İµç»úÊıÄ¿×ÔĞĞĞŞ¸Ä£¬¶ÁÈ¡Èı¸öµç»úµÄÎ»ÖÃ¡¢ËÙ¶È¡¢×ª¾Ø
-	float position[3],velocity[3],torque[3];	//Èı¸öµç»úµÄÎ»ÖÃ¡¢ËÙ¶È¡¢×ª¾Ø½âÎö´æ´¢
-	uint8_t  Tx_Data[8];												//Êı¾İ·¢ËÍ´æ´¢
-	uint8_t  RxData[8];												//Êı¾İ½ÓÊÕ´æ´¢
+	int p_int[3],v_int[3],t_int[3];						//è¿™é‡Œå¯æ ¹æ®ç”µæœºæ•°ç›®è‡ªè¡Œä¿®æ”¹ï¼Œè¯»å–ä¸‰ä¸ªç”µæœºçš„ä½ç½®ã€é€Ÿåº¦ã€è½¬çŸ©
+	float position[3],velocity[3],torque[3];	//ä¸‰ä¸ªç”µæœºçš„ä½ç½®ã€é€Ÿåº¦ã€è½¬çŸ©è§£æå­˜å‚¨
+	uint8_t  Tx_Data[8];												//æ•°æ®å‘é€å­˜å‚¨
+	uint8_t  RxData[8];												//æ•°æ®æ¥æ”¶å­˜å‚¨
 	CAN_RxHeaderTypeDef Rx_pHeader;
 }CANx_t;
 

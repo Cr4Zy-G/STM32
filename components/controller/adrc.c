@@ -47,7 +47,7 @@ void TD_Cal(TDState_t *state, Fhan_t *para)
 	state->x2 = x2 + fh * state->T;
 }
 
-static void fhan_Init(Fhan_t *fhan)				//fhan()º¯Êý£º×Ô¿¹ÈÅ¼¼ÊõÖÐ£¬ÀëÉ¢ÏµÍ³×îËÙ¿ØÖÆ×ÛºÏº¯ÊýµÄÒ»ÖÖ¼ò»¯
+static void fhan_Init(Fhan_t *fhan)				//fhan()å‡½æ•°ï¼šè‡ªæŠ—æ‰°æŠ€æœ¯ä¸­ï¼Œç¦»æ•£ç³»ç»Ÿæœ€é€ŸæŽ§åˆ¶ç»¼åˆå‡½æ•°çš„ä¸€ç§ç®€åŒ–
 {
 	fhan->T = 0.005;
 	fhan->r = 50;

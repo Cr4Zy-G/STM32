@@ -1,4 +1,4 @@
---cpu=Cortex-M4.fp.sp
+--cpu=Cortex-M4.fp
 "chasis_demo\startup_stm32f407xx.o"
 "chasis_demo\main.o"
 "chasis_demo\gpio.o"

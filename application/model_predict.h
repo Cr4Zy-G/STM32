@@ -10,19 +10,19 @@
 #include "bsp_usart.h"
 #include "cmsis_os.h"
 
-//´´½¨Ò»¸ö¸¡µãĞÍ¾ØÕó
+//åˆ›å»ºä¸€ä¸ªæµ®ç‚¹å‹çŸ©é˜µ
 #define mat arm_matrix_instance_f32
-//³õÊ¼»¯¾ØÕóA£¬Ö¸¶¨ĞĞºÍÁĞ
+//åˆå§‹åŒ–çŸ©é˜µAï¼ŒæŒ‡å®šè¡Œå’Œåˆ—
 #define Matrix_Init arm_mat_init_f32
-// ¼ÆËã¾ØÕóAºÍ¾ØÕóBµÄºÍ
+// è®¡ç®—çŸ©é˜µAå’ŒçŸ©é˜µBçš„å’Œ
 #define Matrix_Add arm_mat_add_f32
-// ¼ÆËã¾ØÕóAºÍ¾ØÕóBµÄ²î
+// è®¡ç®—çŸ©é˜µAå’ŒçŸ©é˜µBçš„å·®
 #define Matrix_Subtract arm_mat_sub_f32
-// ¼ÆËã¾ØÕóAºÍ¾ØÕóBµÄ³Ë»ı
+// è®¡ç®—çŸ©é˜µAå’ŒçŸ©é˜µBçš„ä¹˜ç§¯
 #define Matrix_Multiply arm_mat_mult_f32
-// ¼ÆËã¾ØÕóAµÄ×ªÖÃ
+// è®¡ç®—çŸ©é˜µAçš„è½¬ç½®
 #define Matrix_Transpose arm_mat_trans_f32
- // ¼ÆËã¾ØÕóAµÄÄæ
+ // è®¡ç®—çŸ©é˜µAçš„é€†
 #define Matrix_Inverse arm_mat_inverse_f32
 
 #define user_malloc pvPortMalloc

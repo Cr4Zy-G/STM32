@@ -16,7 +16,7 @@ extern "C" {
  
 #include "main.h"
  
- //系统时钟频率
+ //绯荤粺鏃堕挓棰戠巼
 #define SystemCLK  168000000
 
 /**

@@ -8,12 +8,12 @@
 extern DMA_HandleTypeDef hdma_usart1_tx;
 extern DMA_HandleTypeDef hdma_usart1_rx;
 
-//TFminiÊı¾İ½á¹¹Ìå
+//TFminiæ•°æ®ç»“æ„ä½“
 typedef struct{
-	uint16_t dis;					//½â°üºóµÄ¾àÀëÊı¾İ
-	uint16_t signal_strength;			//½â°üºóµÄ¾àÀë×´Ì¬Ö¸Ê¾
-	uint16_t temp;	//½â°üºóµÄĞÅºÅÇ¿¶È
-	int8_t sum;//ºÍĞ£Ñé
+	uint16_t dis;					//è§£åŒ…åçš„è·ç¦»æ•°æ®
+	uint16_t signal_strength;			//è§£åŒ…åçš„è·ç¦»çŠ¶æ€æŒ‡ç¤º
+	uint16_t temp;	//è§£åŒ…åçš„ä¿¡å·å¼ºåº¦
+	int8_t sum;//å’Œæ ¡éªŒ
 }Tof_usart_t;
 
 

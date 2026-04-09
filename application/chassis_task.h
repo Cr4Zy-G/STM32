@@ -2,11 +2,11 @@
   ****************************(C) COPYRIGHT 2019 DJI****************************
   * @file       chassis.c/h
   * @brief      chassis control task,
-  *             µ×ÅÌ¿ØÖÆÈÎÎñ
+  *             åº•ç›˜æ§åˆ¶ä»»åŠ¡
   * @note
   * @history
   *  Version    Date            Author          Modification
-  *  V1.0.0     Dec-26-2018     RM              1. Íê³É
+  *  V1.0.0     Dec-26-2018     RM              1. å®Œæˆ
   *  V1.1.0     Nov-11-2019     RM              1. add chassis power control
   *
   @verbatim
@@ -33,59 +33,59 @@
 
 #define CHASSIS_TASK_INIT_TIME 357
 //#define Diameter  0.073435f             
-//ÂÖ×Ó°ë¾¶60mm
+//è½®å­åŠå¾„60mm
 #define Diameter  0.06f
 //the channel num of controlling vertial speed
-//Ç°ºóµÄÒ£¿ØÆ÷Í¨µÀºÅÂë
+//å‰åçš„é¥æ§å™¨é€šé“å·ç 
 #define CHASSIS_X_CHANNEL 1
 //the channel num of controlling horizontal speed
-//×óÓÒµÄÒ£¿ØÆ÷Í¨µÀºÅÂë
+//å·¦å³çš„é¥æ§å™¨é€šé“å·ç 
 #define CHASSIS_Y_CHANNEL 0
 //the channel of choosing chassis mode,
-//Ñ¡Ôñµ×ÅÌ×´Ì¬ ¿ª¹ØÍ¨µÀºÅ
+//é€‰æ‹©åº•ç›˜çŠ¶æ€ å¼€å…³é€šé“å·
 #define CHASSIS_MODE_CHANNEL 0
 //the channel of choosing jump mode,
-//Ñ¡ÔñÌøÔ¾×´Ì¬ ¿ª¹ØÍ¨µÀºÅ
+//é€‰æ‹©è·³è·ƒçŠ¶æ€ å¼€å…³é€šé“å·
 #define JUMP_MODE_CHANNEL 1
 //rocker value deadline
-//Ò¡¸ËËÀÇø
+//æ‘‡æ†æ­»åŒº
 #define CHASSIS_RC_DEADLINE 10
-//¼õËÙ±È
+//å‡é€Ÿæ¯”
 #define REDUCTION 13.72f
 
 
-//µ×ÅÌÈÎÎñ¿ØÖÆ¼ä¸ô  3ms
+//åº•ç›˜ä»»åŠ¡æ§åˆ¶é—´éš”  3ms
 #define CHASSIS_CONTROL_TIME_MS 3
-//ÂÖì±µç»ú×ª¾Ø³£Êı
+//è½®æ¯‚ç”µæœºè½¬çŸ©å¸¸æ•°
 #define Torque_Constant 0.214339f
-//¹Ø½Úµç»ú×ª¾ØÏµÊı
+//å…³èŠ‚ç”µæœºè½¬çŸ©ç³»æ•°
 #define JOINT_Torque_K  -(16384.0f / 41.04477612f * 1.261575f)
-//                ×î´ó·¢ËÍµçÁ÷ / ×î´ó¿ØÖÆµçÁ÷ * Å¤¾ØÏµÊı
-//µçÁ÷ÖµÓëCANÊıÖµÓ³Éä
+//                æœ€å¤§å‘é€ç”µæµ / æœ€å¤§æ§åˆ¶ç”µæµ * æ‰­çŸ©ç³»æ•°
+//ç”µæµå€¼ä¸CANæ•°å€¼æ˜ å°„
 #define Current_TO_CAN 0.00805664f
-//µç»ú·´À¡ÂëÅÌÖµ·¶Î§
+//ç”µæœºåé¦ˆç ç›˜å€¼èŒƒå›´
 #define HALF_ECD_RANGE  131072
 #define ECD_RANGE       262143
-//µç»ú±àÂëÆ÷±ä»¯³ÉĞı×ª½Ç¶ÈµÄ±ÈÀı
+//ç”µæœºç¼–ç å™¨å˜åŒ–æˆæ—‹è½¬è§’åº¦çš„æ¯”ä¾‹
 #define MOTOR_ECD_TO_ANGLE     0.000023968449810713144214345118585812f
-//ÎåÁ¬¸Ë´óÍÈºÍĞ¡ÍÈÍÈ³¤
+//äº”è¿æ†å¤§è…¿å’Œå°è…¿è…¿é•¿
 #define L1 0.14f
 #define L2 0.28f
-//³µÌåÖÊÁ¿
+//è½¦ä½“è´¨é‡
 #define  Chassis_Mass 	14.180f
-//Çı¶¯ÂÖ¾àÀë
+//é©±åŠ¨è½®è·ç¦»
 #define Wheel_Distance 	0.435f
-//ÖØÁ¦²¹³¥
+//é‡åŠ›è¡¥å¿
 #define Gravity_offset	110.0f
-//Çı¶¯ÂÖÖÊÁ¿
+//é©±åŠ¨è½®è´¨é‡
 #define Wheel_Mass	0.215f
-//ÊÕÍÈÁ¦¾Ø
+//æ”¶è…¿åŠ›çŸ©
 #define SAFE_Torque	2.0f
-//×î´ó·¢ËÍÁ¦¾Ø
+//æœ€å¤§å‘é€åŠ›çŸ©
 #define MAX_SEND_Torque 30.0f
 
 //chassi forward, back, left, right key
-//µ×ÅÌÇ°ºó×óÓÒ¿ØÖÆ°´¼ü
+//åº•ç›˜å‰åå·¦å³æ§åˆ¶æŒ‰é”®
 #define CHASSIS_FRONT_KEY KEY_PRESSED_OFFSET_W
 #define CHASSIS_BACK_KEY KEY_PRESSED_OFFSET_S
 #define CHASSIS_LEFT_KEY KEY_PRESSED_OFFSET_A
@@ -134,17 +134,17 @@
 #define PREDICT_PID_MAX_OUT 10.0f
 #define PREDICT_PID_MAX_IOUT 2.0f
 
-//×î´óËÙ¶È
+//æœ€å¤§é€Ÿåº¦
 #define NORMAL_MAX_CHASSIS_SPEED_X 2.5f
-//yaw×î´óËÙ¶È
+//yawæœ€å¤§é€Ÿåº¦
 #define NORMAL_MAX_CHASSIS_SPEED_Y 2.0f
-//¦¤V  m/s2
+//Î”V  m/s2
 #define CHASSIS_ACCEL_X_NUM 3.6f
-//Ì½Í·ÍÈ³¤²¹³¥
+//æ¢å¤´è…¿é•¿è¡¥å¿
 #define TAN_OFFSET 0.14f
-//ÂÖì±µç»úÆğ×ªµçÁ÷
+//è½®æ¯‚ç”µæœºèµ·è½¬ç”µæµ
 #define Start_Current 100.0f
-//yawÖáËÀÇø
+//yawè½´æ­»åŒº
 #define YAW_DOT_POS_DEADBAND 0.20f
 
 #define YAW_ECD_ZEROPOINT_FRONT (17317 + 32768)
@@ -167,36 +167,36 @@ typedef struct
 
 typedef enum
 {
-    CHASSIS_ZERO_FORCE,   //È«³µµç»úÎŞÁ¦
-    CHASSIS_WHEEL_POWER,  //½öÂÖì±µç»úÓĞÁ¦¾ØÊä³ö
-    CHASSIS_JOINT_POWER,  //¹Ø½Úµç»úÓĞÁ¦¾ØÊä³ö
-    CHASSIS_JOINT_STOP,   //¹Ø½Úµç»úÍ£Ö¹Ä£Ê½£¬×èÄáÊä³ö
-    CHASSIS_SAFE,					//¼ì²âµ½µ¹µØ£¬½øÈë°²È«Ä£Ê½
-		CHASSIS_REINIT,       //¸´»îºóÖØĞÂ³õÊ¼»¯¹Ø½Úµç»ú
-		CHASSIS_SAVE,					//·­µ¹×Ô¾È
+    CHASSIS_ZERO_FORCE,   //å…¨è½¦ç”µæœºæ— åŠ›
+    CHASSIS_WHEEL_POWER,  //ä»…è½®æ¯‚ç”µæœºæœ‰åŠ›çŸ©è¾“å‡º
+    CHASSIS_JOINT_POWER,  //å…³èŠ‚ç”µæœºæœ‰åŠ›çŸ©è¾“å‡º
+    CHASSIS_JOINT_STOP,   //å…³èŠ‚ç”µæœºåœæ­¢æ¨¡å¼ï¼Œé˜»å°¼è¾“å‡º
+    CHASSIS_SAFE,					//æ£€æµ‹åˆ°å€’åœ°ï¼Œè¿›å…¥å®‰å…¨æ¨¡å¼
+		CHASSIS_REINIT,       //å¤æ´»åé‡æ–°åˆå§‹åŒ–å…³èŠ‚ç”µæœº
+		CHASSIS_SAVE,					//ç¿»å€’è‡ªæ•‘
 } chassis_mode_e;
 
 typedef enum
 {
-    JUMP_STOP = 0,  //Õı³£×è¿¹£¬ÎŞÍÈ²¿¶¯×÷
-    JUMP_READY,			//Õı³£×è¿¹£¬ÊÕÍÈ
-    JUMP_LANDING,		//ÂäµØ×è¿¹£¬×è¿¹Ôö¼ÓÒÔ»º³å
-    JUMP_STRETCH,   //ÌøÔ¾×è¿¹£¬¿ìËÙÉìÍÈ
-    JUMP_SHRINK,		//ÊÕÍÈ×è¿¹£¬¿ÕÖĞÊÕÍÈÒÔÌáÉıÌøÔ¾¸ß¶È
-		JUMP_CONSTANT,	//ÌøÔ¾×¼±¸£¬Éè¶¨Ç°½øËÙ¶È
-		JUMP_READY_2,		//µÚ¶ş´Î×¼±¸
-		JUMP_STRETCH_2,	//µÚ¶ş´ÎÉìÍÈ
-		JUMP_SHRINK_2,	//µÚ¶ş´ÎÊÕÍÈ
-		JUMP_LANDING_2,	//µÚ¶ş´Î×ÅÂ½
+    JUMP_STOP = 0,  //æ­£å¸¸é˜»æŠ—ï¼Œæ— è…¿éƒ¨åŠ¨ä½œ
+    JUMP_READY,			//æ­£å¸¸é˜»æŠ—ï¼Œæ”¶è…¿
+    JUMP_LANDING,		//è½åœ°é˜»æŠ—ï¼Œé˜»æŠ—å¢åŠ ä»¥ç¼“å†²
+    JUMP_STRETCH,   //è·³è·ƒé˜»æŠ—ï¼Œå¿«é€Ÿä¼¸è…¿
+    JUMP_SHRINK,		//æ”¶è…¿é˜»æŠ—ï¼Œç©ºä¸­æ”¶è…¿ä»¥æå‡è·³è·ƒé«˜åº¦
+		JUMP_CONSTANT,	//è·³è·ƒå‡†å¤‡ï¼Œè®¾å®šå‰è¿›é€Ÿåº¦
+		JUMP_READY_2,		//ç¬¬äºŒæ¬¡å‡†å¤‡
+		JUMP_STRETCH_2,	//ç¬¬äºŒæ¬¡ä¼¸è…¿
+		JUMP_SHRINK_2,	//ç¬¬äºŒæ¬¡æ”¶è…¿
+		JUMP_LANDING_2,	//ç¬¬äºŒæ¬¡ç€é™†
 } jump_mode_e;
 
 typedef enum
 {
-	SAFE_NULL,					//ÎŞ±£»¤×´Ì¬
+	SAFE_NULL,					//æ— ä¿æŠ¤çŠ¶æ€
 	SAFE_SLIPPING,			//
-	SAFE_BALANCE,				//±£»¤¹ı¶ÉÌ¬£¬¶Ô²¿·ÖÁ¦¾ØÏŞ·ù
-	SAFE_ZERO_FORCE,		//ÎŞÁ¦±£»¤Ì¬£¬µ×ÅÌÎŞÁ¦
-	SAFE_WAIT,					//Ôİ»º±£»¤Ì¬£¬ÎŞÁ¦0.5sºó»Ö¸´ÓĞÁ¦×´Ì¬
+	SAFE_BALANCE,				//ä¿æŠ¤è¿‡æ¸¡æ€ï¼Œå¯¹éƒ¨åˆ†åŠ›çŸ©é™å¹…
+	SAFE_ZERO_FORCE,		//æ— åŠ›ä¿æŠ¤æ€ï¼Œåº•ç›˜æ— åŠ›
+	SAFE_WAIT,					//æš‚ç¼“ä¿æŠ¤æ€ï¼Œæ— åŠ›0.5såæ¢å¤æœ‰åŠ›çŠ¶æ€
 }safe_mode_e;
 
 
@@ -213,38 +213,38 @@ typedef enum
 
 typedef struct
 {
-    const RC_ctrl_t *chassis_RC;               		//µ×ÅÌÊ¹ÓÃµÄÒ£¿ØÆ÷Ö¸Õë, the point to remote control
-    const fp32 *chassis_INS_angle;            		//the point to the euler angle of gyro sensor.»ñÈ¡ÍÓÂİÒÇ½âËã³öµÄÅ·À­½ÇÖ¸Õë
-    const fp32 *chassis_INS_gyro;									//the point to gyro of gyro sensor.»ñÈ¡ÍÓÂİÒÇµÄ½ÇËÙ¶È
-    const fp32 *chassis_quat;											//the point to quat of gyro sensor.»ñÈ¡µ×ÅÌËÄÔªÊı
-    const fp32 *chassis_accel;										//ÍÓÂİÒÇ¼ÓËÙ¶È
+    const RC_ctrl_t *chassis_RC;               		//åº•ç›˜ä½¿ç”¨çš„é¥æ§å™¨æŒ‡é’ˆ, the point to remote control
+    const fp32 *chassis_INS_angle;            		//the point to the euler angle of gyro sensor.è·å–é™€èºä»ªè§£ç®—å‡ºçš„æ¬§æ‹‰è§’æŒ‡é’ˆ
+    const fp32 *chassis_INS_gyro;									//the point to gyro of gyro sensor.è·å–é™€èºä»ªçš„è§’é€Ÿåº¦
+    const fp32 *chassis_quat;											//the point to quat of gyro sensor.è·å–åº•ç›˜å››å…ƒæ•°
+    const fp32 *chassis_accel;										//é™€èºä»ªåŠ é€Ÿåº¦
 
-    fp32 L_theta, R_theta, L_theta_dot, R_theta_dot;    //°Ú¸ËÓëÊúÖ±·½Ïò¼Ğ½Ç
-    fp32 psi, psi_dot;																	//»úÌåÓëË®Æ½¼Ğ½Ç
-    fp32 x_dot;																					//³µÂÖÎ»ÒÆ
-    fp32 xb_dot;																				//³µÌåÎ»ÒÆ
-    fp32 yaw, yaw_dot;																	//³µÌåÆ«º½½Ç
-    fp32 Twl,Twr, Tbl, Tbr;													//×ó¡¢ÓÒÂÖ£¬×ó¡¢ÓÒ»úÌåÁ¦¾Ø
-    fp32 LFx, RFx, LFy, RFy;												//×óÓÒÍÈµÄx¡¢yĞéÄâÁ¦
-    fp32 L_supporting_force, R_supporting_force;		//×ó¡¢ÓÒÍÈÖ§³ÖÁ¦
-    fp32 MotionAccel_b[3]; 													// »úÌåÏµ¼ÓËÙ¶È
-    fp32 MotionAccel_n[3]; 													// ¹ßĞÔÏµ¼ÓËÙ¶È
-    fp32 roll, roll_dot;	 													// ³µÌåºá¹ö½Ç
-    fp32 R_length_offset , L_length_offset; 				//rollÍÈ³¤²¹³¥
+    fp32 L_theta, R_theta, L_theta_dot, R_theta_dot;    //æ‘†æ†ä¸ç«–ç›´æ–¹å‘å¤¹è§’
+    fp32 psi, psi_dot;																	//æœºä½“ä¸æ°´å¹³å¤¹è§’
+    fp32 x_dot;																					//è½¦è½®ä½ç§»
+    fp32 xb_dot;																				//è½¦ä½“ä½ç§»
+    fp32 yaw, yaw_dot;																	//è½¦ä½“åèˆªè§’
+    fp32 Twl,Twr, Tbl, Tbr;													//å·¦ã€å³è½®ï¼Œå·¦ã€å³æœºä½“åŠ›çŸ©
+    fp32 LFx, RFx, LFy, RFy;												//å·¦å³è…¿çš„xã€yè™šæ‹ŸåŠ›
+    fp32 L_supporting_force, R_supporting_force;		//å·¦ã€å³è…¿æ”¯æŒåŠ›
+    fp32 MotionAccel_b[3]; 													// æœºä½“ç³»åŠ é€Ÿåº¦
+    fp32 MotionAccel_n[3]; 													// æƒ¯æ€§ç³»åŠ é€Ÿåº¦
+    fp32 roll, roll_dot;	 													// è½¦ä½“æ¨ªæ»šè§’
+    fp32 R_length_offset , L_length_offset; 				//rollè…¿é•¿è¡¥å¿
     fp32 ground_angle;															//
-    fp32 length;																		//ÍÈ³¤
-    fp32 R_theta_ddot, L_theta_ddot;								//×óÓÒÍÈ°Ú½Ç
-		fp32 cen_accel;																	//c°åÏòĞÄ¼ÓËÙ¶È
-		fp32 cen_length_offset;													//ÀëĞÄÍÈ³¤²¹³¥
+    fp32 length;																		//è…¿é•¿
+    fp32 R_theta_ddot, L_theta_ddot;								//å·¦å³è…¿æ‘†è§’
+		fp32 cen_accel;																	//cæ¿å‘å¿ƒåŠ é€Ÿåº¦
+		fp32 cen_length_offset;													//ç¦»å¿ƒè…¿é•¿è¡¥å¿
 		fp32 slipping_calc;															//
 
-    chassis_mode_e chassis_mode;              //state machine. µ×ÅÌ¿ØÖÆ×´Ì¬»ú
-    chassis_mode_e last_chassis_mode;         //last state machine.µ×ÅÌÉÏ´Î¿ØÖÆ×´Ì¬»ú
-    jump_mode_e jump_mode;                    //state machine. ÌøÔ¾¿ØÖÆ×´Ì¬»ú
-    jump_mode_e last_jump_mode;							  //last state machine.ÌøÔ¾ÉÏ´Î¿ØÖÆ×´Ì¬»ú
-		safe_mode_e chassis_safe;									//±£»¤×´Ì¬»ú
-    chassis_motor_t motor_chassis[2];					//ÂÖì±µç»ú·´À¡Êı¾İ
-    ramp_function_source_t chassis_cmd_slow_set_v;  //use first order filter to slow set-point.Ê¹ÓÃÒ»½×µÍÍ¨ÂË²¨¼õ»ºÉè¶¨Öµ
+    chassis_mode_e chassis_mode;              //state machine. åº•ç›˜æ§åˆ¶çŠ¶æ€æœº
+    chassis_mode_e last_chassis_mode;         //last state machine.åº•ç›˜ä¸Šæ¬¡æ§åˆ¶çŠ¶æ€æœº
+    jump_mode_e jump_mode;                    //state machine. è·³è·ƒæ§åˆ¶çŠ¶æ€æœº
+    jump_mode_e last_jump_mode;							  //last state machine.è·³è·ƒä¸Šæ¬¡æ§åˆ¶çŠ¶æ€æœº
+		safe_mode_e chassis_safe;									//ä¿æŠ¤çŠ¶æ€æœº
+    chassis_motor_t motor_chassis[2];					//è½®æ¯‚ç”µæœºåé¦ˆæ•°æ®
+    ramp_function_source_t chassis_cmd_slow_set_v;  //use first order filter to slow set-point.ä½¿ç”¨ä¸€é˜¶ä½é€šæ»¤æ³¢å‡ç¼“è®¾å®šå€¼
 
     fivelink_t Left_leg;
     fivelink_t Right_leg;
@@ -267,11 +267,11 @@ typedef struct
 typedef struct
 {
 	uint8_t robot_id;
-	uint8_t heat_flag;				//bit1:ÊÇ·ñ´æÔÚÀäÈ´ÔöÒæ£¬bit0:ÊÇ·ñ½Ó½ü³¬ÈÈÁ¿
+	uint8_t heat_flag;				//bit1:æ˜¯å¦å­˜åœ¨å†·å´å¢ç›Šï¼Œbit0:æ˜¯å¦æ¥è¿‘è¶…çƒ­é‡
 	uint8_t robot_level;
 	
 	uint8_t burst_fire;
-	uint8_t if_attacked;			//bit7:¹ıÈ¥1sÄÚÊÇ·ñ±»µ¯Íè¹¥»÷£¬bit1~0:±»»÷×°¼×id
+	uint8_t if_attacked;			//bit7:è¿‡å»1så†…æ˜¯å¦è¢«å¼¹ä¸¸æ”»å‡»ï¼Œbit1~0:è¢«å‡»è£…ç”²id
 	uint16_t stage_remain_time;
 	const float *chassis_accel;
 	const float *chassis_gyro;

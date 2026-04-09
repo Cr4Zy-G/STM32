@@ -16,20 +16,20 @@
 //#define Robot_ID_Current Robot_ID_Blue_Infantry4
 
 /* Private variables ---------------------------------------------------------*/
-/* ²ÃÅĞÏµÍ³´®¿ÚË«»º³åÇø */
+/* è£åˆ¤ç³»ç»Ÿä¸²å£åŒç¼“å†²åŒº */
 uint8_t Referee_Buffer[2][REFEREE_USART_RX_BUF_LENGHT];
 TaskHandle_t RefereeTask_Handle;
 
-/* ²ÃÅĞÏµÍ³½ÓÊÕÊı¾İ¶ÓÁĞ */
+/* è£åˆ¤ç³»ç»Ÿæ¥æ”¶æ•°æ®é˜Ÿåˆ— */
 fifo_s_t Referee_FIFO;
 uint8_t Referee_FIFO_Buffer[REFEREE_FIFO_BUF_LENGTH];
 
-/* protocol½âÎö°ü½á¹¹Ìå */
+/* protocolè§£æåŒ…ç»“æ„ä½“ */
 unpack_data_t Referee_Unpack_OBJ;
 
 void referee_usart_task(void const* argument)
 {
-	/* ²ÃÅĞÏµÍ³³õÊ¼»¯ */
+	/* è£åˆ¤ç³»ç»Ÿåˆå§‹åŒ– */
 	Referee_StructInit();
 	Referee_UARTInit(Referee_Buffer[0], Referee_Buffer[1], REFEREE_USART_RX_BUF_LENGHT);
 	Referee_FIFOInit(&Referee_FIFO, Referee_FIFO_Buffer, REFEREE_FIFO_BUF_LENGTH);

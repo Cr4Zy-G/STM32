@@ -116,14 +116,14 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
         ui_g_update_0.data[i].operate_tpyel = 2;
     }
 	
-	//³¬µç
+	//è¶…ç”µ
 	if(cap_angle > 125) cap_angle = 125;
 	if(cap_angle < 55) cap_angle = 55;
 	ui_g_update_capacitance->start_angle = cap_angle;
 	ui_g_update_capacitance->end_angle = 125;
 	if(chassis_ctrl_data.lqr_switch == 1) ui_g_update_capacitance->color = 0;
 	else ui_g_update_capacitance->color = 6;
-	//µ×ÅÌÎ»ÖÃ
+	//åº•ç›˜ä½ç½®
 	float dif = (((float)motor_ecd - 32768.0f - YAW_ECD_ZEROPOINT_FRONT) / 65535.0f) * 360.0f ;//460
 		jjj = dif;
 	if(dif > 360) dif -= 360;
@@ -153,16 +153,16 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
 		
 //	ui_g_update_chassis->start_angle = dif;
 //	ui_g_update_chassis->end_angle = 50 + dif;
-	//ËÙ¶ÈµµÎ»
-	if(speed_mode == 0.8f) 		ui_g_update_chassis->color = 1;//»ÆÉ«
-	else if(speed_mode == 0.5f) ui_g_update_chassis->color = 8;//°×É«
-	else 						ui_g_update_chassis->color = 2;//ÂÌÉ«
-	//pitch½Ç¶ÈÖµ
+	//é€Ÿåº¦æ¡£ä½
+	if(speed_mode == 0.8f) 		ui_g_update_chassis->color = 1;//é»„è‰²
+	else if(speed_mode == 0.5f) ui_g_update_chassis->color = 8;//ç™½è‰²
+	else 						ui_g_update_chassis->color = 2;//ç»¿è‰²
+	//pitchè§’åº¦å€¼
 	ui_g_update_pitch_angle->number = pitch_angle * 1000;//(int)(pitch_angle * 1000)
-	//×Óµ¯
+	//å­å¼¹
 	if(bullet > 200) bullet = 0;
 	ui_g_update_bullet->end_y = 390 + 300 * bullet / 200.0f;
-	//×ÔÃéÄ£Ê½
+	//è‡ªçž„æ¨¡å¼
 	if(autoaim_mode == 0) 
 	{
 		ui_g_update_autoaim->width = 20;
@@ -180,7 +180,7 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
 		ui_g_update_buff->width = 10;
 		ui_g_update_buff->color = 6;
 	}
-	//×ÔÃé×´Ì¬
+	//è‡ªçž„çŠ¶æ€
 	if(auto_aim)
 	{
 		ui_g_update_autoaim->color = 5;
@@ -191,14 +191,14 @@ void _ui_update_g_update_0(uint32_t cap_angle, uint32_t motor_ecd, float pitch_a
 		ui_g_update_autoaim->color = 2;
 		ui_g_update_buff->color = 6;
 	}
-	//µØÆ½Ïß
+	//åœ°å¹³çº¿
 //	float horizon = 540 - 16.5f * pitch_angle;
 //	if(horizon > 700) horizon = 700;
 //	if(horizon < 380) horizon = 380;
 //	ui_g_update_pitch_angle_zero->start_y = horizon;
 //	ui_g_update_pitch_angle_zero->end_y = horizon;
 	
-	//ËÙ¶È
+	//é€Ÿåº¦
 	ui_g_update_speed->number = speed * 1000;
 	//(int)?
 	

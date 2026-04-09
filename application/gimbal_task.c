@@ -10,7 +10,7 @@ CAN_TxHeaderTypeDef  gimbal_tx_message;
 chassis_tx_data_t 	chassis_tx_data;
 uint8_t gimbal_can_send_data[8];
 uint8_t enemy_i;
-uint8_t attacked_cnt = 0;			//±»»÷¼ÆÊ±
+uint8_t attacked_cnt = 0;			//è¢«å‡»è®¡æ—¶
 uint16_t last_HP;
 uint8_t abc = 0;
 extern uint8_t stop_flag;
@@ -50,7 +50,7 @@ void GimCanUpdate(uint16_t can_id)
 	switch(can_id)
 	{
 		case 0x400:
-			if(Robot_Status.current_HP + 2 < last_HP && Hurt_Data.HP_deduction_reason == 0)			//ÉúÃüÖµËðÊ§´óÓÚ2ÇÒÎªµ¯ÍèÉËº¦Ê±´¥·¢
+			if(Robot_Status.current_HP + 2 < last_HP && Hurt_Data.HP_deduction_reason == 0)			//ç”Ÿå‘½å€¼æŸå¤±å¤§äºŽ2ä¸”ä¸ºå¼¹ä¸¸ä¼¤å®³æ—¶è§¦å‘
 			{
 				attacked_cnt = 140;
 			}
@@ -88,7 +88,7 @@ void GimCanUpdate(uint16_t can_id)
 			gimbal_can_send_data[1] = Game_Status.game_progress;
 			memcpy(gimbal_can_send_data + 2,	(uint8_t*)&chassis_tx_data.shooter_17mm_1_barrel_heat,		sizeof(uint16_t));
 			memcpy(gimbal_can_send_data + 4,	(uint8_t*)&chassis_tx_data.self_angle,										sizeof(float));
-			//chassis_move.chassis_KF.xhat.pData[1]Îªµ×ÅÌËÙ¶È
+			//chassis_move.chassis_KF.xhat.pData[1]ä¸ºåº•ç›˜é€Ÿåº¦
 			break;
 		
 		case 0x403:

@@ -19,7 +19,7 @@ ui_interface_round_t *ui_g_SightBead_point = (ui_interface_round_t *)&(ui_g_Sigh
 ui_interface_line_t *ui_g_SightBead_down = (ui_interface_line_t *)&(ui_g_SightBead_0.data[5]);
 ui_interface_line_t *ui_g_SightBead_sight_1 = (ui_interface_line_t *)&(ui_g_SightBead_0.data[6]);
 
-uint16_t sightbead_offset_0 = 0;//Éä»÷×¼ĞÇÆ«²î
+uint16_t sightbead_offset_0 = 0;//å°„å‡»å‡†æ˜Ÿåå·®
 
 void _ui_init_g_SightBead_0() {
     for (int i = 0; i < OBJ_NUM; i++) {

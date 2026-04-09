@@ -2,25 +2,25 @@
 #define __LK_H__
 #include "main.h"
 
-#define TORQUE_MODE 0x280//Á¦¾Ø¿ØÖÆ
-#define SPEED_MODE 0x281//ËÙ¶È¿ØÖÆ
-#define POSITION_MODE 0x282//Î»ÖÃ¿ØÖÆ
-#define HYBRID_MODE 0x288//»ìºÏ¿ØÖÆ
+#define TORQUE_MODE 0x280//åŠ›çŸ©æ§åˆ¶
+#define SPEED_MODE 0x281//é€Ÿåº¦æ§åˆ¶
+#define POSITION_MODE 0x282//ä½ç½®æ§åˆ¶
+#define HYBRID_MODE 0x288//æ··åˆæ§åˆ¶
 
 #define orign_ID 0x140
 
 
 typedef struct
 {
-    // ´ı·¢ËÍµÄ¸÷ÏîÊı¾İ
-    unsigned short id;              //µç»úID£¬0xBB´ú±íÈ«²¿µç»ú
+    // å¾…å‘é€çš„å„é¡¹æ•°æ®
+    unsigned short id;              //ç”µæœºIDï¼Œ0xBBä»£è¡¨å…¨éƒ¨ç”µæœº
     unsigned short mode;            
     
-    float T;                        //ÆÚÍû¹Ø½ÚµÄÊä³öÁ¦¾Ø£¨µç»ú±¾ÉíµÄÁ¦¾Ø£©£¨Nm£©
-    float W;                        //ÆÚÍû¹Ø½ÚËÙ¶È£¨µç»ú±¾ÉíµÄËÙ¶È£©(rad/s)
-    float Pos;                      //ÆÚÍû¹Ø½ÚÎ»ÖÃ£¨rad£©
-    float K_P;                      //¹Ø½Ú¸Õ¶ÈÏµÊı
-    float K_W;                      //¹Ø½ÚËÙ¶ÈÏµÊı
+    float T;                        //æœŸæœ›å…³èŠ‚çš„è¾“å‡ºåŠ›çŸ©ï¼ˆç”µæœºæœ¬èº«çš„åŠ›çŸ©ï¼‰ï¼ˆNmï¼‰
+    float W;                        //æœŸæœ›å…³èŠ‚é€Ÿåº¦ï¼ˆç”µæœºæœ¬èº«çš„é€Ÿåº¦ï¼‰(rad/s)
+    float Pos;                      //æœŸæœ›å…³èŠ‚ä½ç½®ï¼ˆradï¼‰
+    float K_P;                      //å…³èŠ‚åˆšåº¦ç³»æ•°
+    float K_W;                      //å…³èŠ‚é€Ÿåº¦ç³»æ•°
 } MOTOR_send_LK;
 
 

@@ -4,45 +4,45 @@
 #include "main.h"
 #include "tim.h"
 
-#define DEVICE_TIMEOUT_LIMIT		10  		//ÍâÉèÍ¨ĞÅ³¬Ê±¼ÆÊıÖµ
+#define DEVICE_TIMEOUT_LIMIT		10  		//å¤–è®¾é€šä¿¡è¶…æ—¶è®¡æ•°å€¼
 
-//ÉèÖÃC°åLEDµÄ×´Ì¬£¨ºê°æ±¾£©
+//è®¾ç½®Cæ¿LEDçš„çŠ¶æ€ï¼ˆå®ç‰ˆæœ¬ï¼‰
 #define __LED_R_SET(s)	__HAL_TIM_SetCompare(&htim5, TIM_CHANNEL_3, (s) ? 65535 : 0)
 #define __LED_G_SET(s)	__HAL_TIM_SetCompare(&htim5, TIM_CHANNEL_2, (s) ? 65535 : 0)
 #define __LED_B_SET(s)	__HAL_TIM_SetCompare(&htim5, TIM_CHANNEL_1, (s) ? 65535 : 0)
 
-//¶ÁÈ¡ÍâÉè×´Ì¬£¨ºê°æ±¾£©
+//è¯»å–å¤–è®¾çŠ¶æ€ï¼ˆå®ç‰ˆæœ¬ï¼‰
 #define __DEVICE_STATE_READ(id)		((device_state_flag & (1 << (id))) ? DEVICE_NORMAL : DEVICE_DISORDER)
 
-//Ìõ¼ş±àÒë£ºÏŞÖÆDEVICE_TIMEOUT_LIMITµÄÈ¡Öµ·¶Î§£¬³¬³ö·¶Î§»áÇ¿ÖÆ±¨´í
+//æ¡ä»¶ç¼–è¯‘ï¼šé™åˆ¶DEVICE_TIMEOUT_LIMITçš„å–å€¼èŒƒå›´ï¼Œè¶…å‡ºèŒƒå›´ä¼šå¼ºåˆ¶æŠ¥é”™
 #if DEVICE_TIMEOUT_LIMIT > 50
 	#error "DEVICE_TIMEOUT_LIMIT is too big!"
 #elif DEVICE_TIMEOUT_LIMIT < 3
 	#error "DEVICE_TIMEOUT_LIMIT is too small!"
 #endif
 
-//ÍâÉè±àºÅÃû³Æ¸ñÊ½£ºÍ¨ĞÅ·½Ê½_Éè±¸ÀàĞÍ(_ËùÊô»ú¹¹)£»È«´óĞ´
-//×¢Òâ£ºÆäÖĞµÄ±àºÅÊıÖµÓë¸ÃÍâÉèÔÚ×´Ì¬±äÁ¿ÖĞËùÕ¼µÄ±êÖ¾Î»Ò»Ò»¶ÔÓ¦£¬Îñ±ØÑÏ¸ñÈ·±£ÆäÊıÖµµÄ×¼È·ĞÔ£¡
+//å¤–è®¾ç¼–å·åç§°æ ¼å¼ï¼šé€šä¿¡æ–¹å¼_è®¾å¤‡ç±»å‹(_æ‰€å±æœºæ„)ï¼›å…¨å¤§å†™
+//æ³¨æ„ï¼šå…¶ä¸­çš„ç¼–å·æ•°å€¼ä¸è¯¥å¤–è®¾åœ¨çŠ¶æ€å˜é‡ä¸­æ‰€å çš„æ ‡å¿—ä½ä¸€ä¸€å¯¹åº”ï¼ŒåŠ¡å¿…ä¸¥æ ¼ç¡®ä¿å…¶æ•°å€¼çš„å‡†ç¡®æ€§ï¼
 typedef enum
 {
-		CAN_MCU_UP									= 3,	 //ÔÆÌ¨C°å£¬CANÍ¨ĞÅ·½Ê½
-		CAN_MG5010_GIMBAL_YAW				= 4,	 //ÔÆÌ¨MG5010µç»ú£¬CANÍ¨ĞÅ·½Ê½
-		CAN_M2006_SHOOT_DIAL				= 6,	//·¢Éä»ú¹¹M2006µç»ú£¬CANÍ¨ĞÅ·½Ê½
-		CAN_M3508_CHASSIS_WHEEL_1		= 7,	 //µ×ÅÌÂÖì±M3508µç»ú£¬CANÍ¨ĞÅ·½Ê½
-		CAN_M3508_CHASSIS_WHEEL_2		= 8,	 //µ×ÅÌÂÖì±M3508µç»ú£¬CANÍ¨ĞÅ·½Ê½
-		CAN_DM8009P_CHASSIS_JOINT_1	= 9,	 //µ×ÅÌ¹Ø½ÚMG8016µç»ú£¬CANÍ¨ĞÅ·½Ê½
-		CAN_DM8009P_CHASSIS_JOINT_2	= 10,	 //µ×ÅÌ¹Ø½ÚMG8016µç»ú£¬CANÍ¨ĞÅ·½Ê½
-		CAN_DM8009P_CHASSIS_JOINT_3	= 11,	 //µ×ÅÌ¹Ø½ÚMG8016µç»ú£¬CANÍ¨ĞÅ·½Ê½
-		CAN_DM8009P_CHASSIS_JOINT_4	= 12,	 //µ×ÅÌ¹Ø½ÚMG8016µç»ú£¬CANÍ¨ĞÅ·½Ê½
-		CAN_SUPERCAP_CONTROLLER			= 13,	 //³¬¼¶µçÈİ¿ØÖÆÆ÷£¬CANÍ¨ĞÅ·½Ê½
-		UART_REFEREE								= 14,	 //²ÃÅĞÏµÍ³´®¿Ú£¬UARTÍ¨ĞÅ·½Ê½
-		UART_LASER							   	= 15,	 //¼¤¹â²â¾àÄ£¿é£¬UARTÍ¨ĞÅ·½Ê½
+		CAN_MCU_UP									= 3,	 //äº‘å°Cæ¿ï¼ŒCANé€šä¿¡æ–¹å¼
+		CAN_MG5010_GIMBAL_YAW				= 4,	 //äº‘å°MG5010ç”µæœºï¼ŒCANé€šä¿¡æ–¹å¼
+		CAN_M2006_SHOOT_DIAL				= 6,	//å‘å°„æœºæ„M2006ç”µæœºï¼ŒCANé€šä¿¡æ–¹å¼
+		CAN_M3508_CHASSIS_WHEEL_1		= 7,	 //åº•ç›˜è½®æ¯‚M3508ç”µæœºï¼ŒCANé€šä¿¡æ–¹å¼
+		CAN_M3508_CHASSIS_WHEEL_2		= 8,	 //åº•ç›˜è½®æ¯‚M3508ç”µæœºï¼ŒCANé€šä¿¡æ–¹å¼
+		CAN_DM8009P_CHASSIS_JOINT_1	= 9,	 //åº•ç›˜å…³èŠ‚MG8016ç”µæœºï¼ŒCANé€šä¿¡æ–¹å¼
+		CAN_DM8009P_CHASSIS_JOINT_2	= 10,	 //åº•ç›˜å…³èŠ‚MG8016ç”µæœºï¼ŒCANé€šä¿¡æ–¹å¼
+		CAN_DM8009P_CHASSIS_JOINT_3	= 11,	 //åº•ç›˜å…³èŠ‚MG8016ç”µæœºï¼ŒCANé€šä¿¡æ–¹å¼
+		CAN_DM8009P_CHASSIS_JOINT_4	= 12,	 //åº•ç›˜å…³èŠ‚MG8016ç”µæœºï¼ŒCANé€šä¿¡æ–¹å¼
+		CAN_SUPERCAP_CONTROLLER			= 13,	 //è¶…çº§ç”µå®¹æ§åˆ¶å™¨ï¼ŒCANé€šä¿¡æ–¹å¼
+		UART_REFEREE								= 14,	 //è£åˆ¤ç³»ç»Ÿä¸²å£ï¼ŒUARTé€šä¿¡æ–¹å¼
+		UART_LASER							   	= 15,	 //æ¿€å…‰æµ‹è·æ¨¡å—ï¼ŒUARTé€šä¿¡æ–¹å¼
 }device_id;
 
-//ÍâÉè×´Ì¬
+//å¤–è®¾çŠ¶æ€
 typedef enum{
-		DEVICE_DISORDER			= 0,	//Éè±¸£¨Í¨ĞÅ£©Òì³£
-		DEVICE_NORMAL				= 1,	//Éè±¸£¨Í¨ĞÅ£©Õı³£
+		DEVICE_DISORDER			= 0,	//è®¾å¤‡ï¼ˆé€šä¿¡ï¼‰å¼‚å¸¸
+		DEVICE_NORMAL				= 1,	//è®¾å¤‡ï¼ˆé€šä¿¡ï¼‰æ­£å¸¸
 }device_state;
 
 extern uint16_t device_state_flag;

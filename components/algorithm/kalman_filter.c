@@ -103,16 +103,16 @@ void KalmanFilterInit(kalman_filter_t *kf, uint8_t xhatSize,uint8_t zSize)
 
 void KalmanFilterCalc(kalman_filter_t *kf)
 {
-	//³õÊ¼»¯
+	//åˆå§‹åŒ–
 	memcpy(kf->z_data, kf->MeasuredVector, sizeof_float * kf->zSize);
 	memset(kf->MeasuredVector, 0, sizeof_float * kf->zSize);	
 	
-	//×´Ì¬×ªÒÆ¾ØÕó A ºÍÉÏÒ»Ê±¿ÌµÄ×´Ì¬¹À¼Æ xhat ³Ë·¨ÔËËã
+	//çŠ¶æ€è½¬ç§»çŸ©é˜µ A å’Œä¸Šä¸€æ—¶åˆ»çš„çŠ¶æ€ä¼°è®¡ xhat ä¹˜æ³•è¿ç®—
   //1. xhat'(k)= A xhat(k-1)
 	if (!kf->SkipEq1)
 		kf->MatStatus = Matrix_Multiply(&kf->A, &kf->xhat, &kf->xhatminus);
   
-	//Ð­·½²îÔ¤²â    
+	//åæ–¹å·®é¢„æµ‹    
   //2. P'(k) = A P(k-1) AT + Q
 	if (!kf->SkipEq2)
 	{
@@ -144,7 +144,7 @@ void KalmanFilterCalc(kalman_filter_t *kf)
 		kf->MatStatus	= Matrix_Multiply(&kf->temp_vector,&kf->ek,&kf->rk);
 	}
 	
-  //¸üÐÂÔöÒæ¾ØÕó
+  //æ›´æ–°å¢žç›ŠçŸ©é˜µ
   //3. K(k) = P'(k) HT / (H P'(k) HT + R)
 	if (!kf->SkipEq3)
 	{
@@ -166,7 +166,7 @@ void KalmanFilterCalc(kalman_filter_t *kf)
 		kf->MatStatus = Matrix_Multiply(&kf->temp_matrix, &kf->temp_matrix1, &kf->K);
 	}
 	
-	//¸üÐÂ×´Ì¬¹À¼Æ
+	//æ›´æ–°çŠ¶æ€ä¼°è®¡
   //4. xhat(k) = xhat'(k) + K(k) (z(k) - H xhat'(k))
 	if (!kf->SkipEq4)
 	{
@@ -182,7 +182,7 @@ void KalmanFilterCalc(kalman_filter_t *kf)
 			kf->MatStatus = Matrix_Add(&kf->xhatminus, &kf->temp_vector, &kf->xhat);
 	}
 
-	//¸üÐÂÐ­·½²î¾ØÕó
+	//æ›´æ–°åæ–¹å·®çŸ©é˜µ
   //5. P(k) = (1-K(k)H)P'(k) ==> P(k) = P'(k)-K(k)  H  P'(k)
 	if (!kf->SkipEq5)
 	{

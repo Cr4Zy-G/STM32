@@ -3,17 +3,17 @@
 CANx_t CAN_1,CAN_2;
 char Selection=0;
 
-uint8_t Data_Enable[8]={0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFC};		//µç»úÊ¹ÄÜÃüÁî
-uint8_t Data_Failure[8]={0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFD};		//µç»úÊ§ÄÜÃüÁî
-uint8_t Data_Save_zero[8]={0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFE};	//µç»ú±£´æÁãµãÃüÁî
+uint8_t Data_Enable[8]={0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFC};		//ç”µæœºä½¿èƒ½å‘½ä»¤
+uint8_t Data_Failure[8]={0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFD};		//ç”µæœºå¤±èƒ½å‘½ä»¤
+uint8_t Data_Save_zero[8]={0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFE};	//ç”µæœºä¿å­˜é›¶ç‚¹å‘½ä»¤
 
 
 /**
- * @brief  ·¢ËÍ±ê×¼IDµÄÊı¾İÖ¡
- * @param  hcan     CANµÄ¾ä±ú
- * @param  ID       Êı¾İÖ¡ID
- * @param  pData    Êı×éÖ¸Õë
- * @param  Len      ×Ö½ÚÊı0~8
+ * @brief  å‘é€æ ‡å‡†IDçš„æ•°æ®å¸§
+ * @param  hcan     CANçš„å¥æŸ„
+ * @param  ID       æ•°æ®å¸§ID
+ * @param  pData    æ•°ç»„æŒ‡é’ˆ
+ * @param  Len      å­—èŠ‚æ•°0~8
  */
 uint8_t CANx_SendStdData(CAN_HandleTypeDef* hcan,uint16_t ID,uint8_t *pData,uint16_t Len)
 {
@@ -26,7 +26,7 @@ uint8_t CANx_SendStdData(CAN_HandleTypeDef* hcan,uint16_t ID,uint8_t *pData,uint
 	Tx_Header.DLC=Len;
 	
 	
-        /*ÕÒµ½¿ÕµÄ·¢ËÍÓÊÏä£¬°ÑÊı¾İ·¢ËÍ³öÈ¥*/
+        /*æ‰¾åˆ°ç©ºçš„å‘é€é‚®ç®±ï¼ŒæŠŠæ•°æ®å‘é€å‡ºå»*/
 	if(HAL_CAN_AddTxMessage(hcan, &Tx_Header, pData, (uint32_t*)CAN_TX_MAILBOX0) != HAL_OK) //
 	{
 		if(HAL_CAN_AddTxMessage(hcan, &Tx_Header, pData, (uint32_t*)CAN_TX_MAILBOX1) != HAL_OK)
@@ -38,7 +38,7 @@ uint8_t CANx_SendStdData(CAN_HandleTypeDef* hcan,uint16_t ID,uint8_t *pData,uint
 }
 
 /**
- * @brief  ÕâÀï¶ÔIDÎª0x02¡¢0x03¡¢0x04µÄ3¸öµç»ú½øĞĞÒÀ´ÎÊ¹ÄÜ£¬ÔÚ¶Ôµç»ú½øĞĞ¿ØÖÆÇ°½øĞĞÊ¹ÄÜ
+ * @brief  è¿™é‡Œå¯¹IDä¸º0x02ã€0x03ã€0x04çš„3ä¸ªç”µæœºè¿›è¡Œä¾æ¬¡ä½¿èƒ½ï¼Œåœ¨å¯¹ç”µæœºè¿›è¡Œæ§åˆ¶å‰è¿›è¡Œä½¿èƒ½
  * @param  void     	
  * @param  vodi      
  * @param  void    	
@@ -74,8 +74,8 @@ void Motor_enable(void)
 }
 
 /**
-* @brief  ÕâÀï¶ÔIDÎª0x02¡¢0x03¡¢0x04µÄ3¸öµç»ú½øĞĞÒÀ´Î¿ØÖÆ£¬ÔÚfreertos.cÖĞCAN_Send_TaskÈÎÎñÖĞ1msÖ´ĞĞÒ»´Î£¬
-ÕâÀïÊ¹ÓÃÁË3¸öµç»úÒ²¾ÍÊÇÃ¿¸öµç»ú3ms·¢ËÍÒ»´Î,×¢Òâ¶à¸öµç»ú²»ÄÜÍ¬Ê±Ò»Æğ·¢£¬·¢ËÍÆµÂÊ¹ı¿ì£¬Ôò»áÊ¹ÓĞĞ©IDÃ»·¢ËÍµ½
+* @brief  è¿™é‡Œå¯¹IDä¸º0x02ã€0x03ã€0x04çš„3ä¸ªç”µæœºè¿›è¡Œä¾æ¬¡æ§åˆ¶ï¼Œåœ¨freertos.cä¸­CAN_Send_Taskä»»åŠ¡ä¸­1msæ‰§è¡Œä¸€æ¬¡ï¼Œ
+è¿™é‡Œä½¿ç”¨äº†3ä¸ªç”µæœºä¹Ÿå°±æ˜¯æ¯ä¸ªç”µæœº3mså‘é€ä¸€æ¬¡,æ³¨æ„å¤šä¸ªç”µæœºä¸èƒ½åŒæ—¶ä¸€èµ·å‘ï¼Œå‘é€é¢‘ç‡è¿‡å¿«ï¼Œåˆ™ä¼šä½¿æœ‰äº›IDæ²¡å‘é€åˆ°
  * @param  void     	
  * @param  vodi      
  * @param  void    	
@@ -89,19 +89,19 @@ void Motor_control(void)
 		{
 			case 0:
 			{
-				MIT_CtrlMotor(&hcan1,0X02, 0, 2,0, 1, 0);	  //IMT¿ØÖÆÄ£Ê½¶ÔIDÎª0X02µç»ú½øĞĞËÙ¶È¿ØÖÆ·¢ËÍ
+				MIT_CtrlMotor(&hcan1,0X02, 0, 2,0, 1, 0);	  //IMTæ§åˆ¶æ¨¡å¼å¯¹IDä¸º0X02ç”µæœºè¿›è¡Œé€Ÿåº¦æ§åˆ¶å‘é€
 				Selection++;
 				break;
 			}
 			case 1:
 			{
-				MIT_CtrlMotor(&hcan1,0X03, 0, 2,0, 1, 0);			//IMT¿ØÖÆÄ£Ê½¶ÔIDÎª0X03µç»ú½øĞĞËÙ¶È¿ØÖÆ·¢ËÍ
+				MIT_CtrlMotor(&hcan1,0X03, 0, 2,0, 1, 0);			//IMTæ§åˆ¶æ¨¡å¼å¯¹IDä¸º0X03ç”µæœºè¿›è¡Œé€Ÿåº¦æ§åˆ¶å‘é€
 				Selection++;
 				break;
 			}
 			case 2:
 			{
-				MIT_CtrlMotor(&hcan1,0X04, 0, 2,0, 1, 0);			//IMT¿ØÖÆÄ£Ê½¶ÔIDÎª0X04µç»ú½øĞĞËÙ¶È¿ØÖÆ·¢ËÍ
+				MIT_CtrlMotor(&hcan1,0X04, 0, 2,0, 1, 0);			//IMTæ§åˆ¶æ¨¡å¼å¯¹IDä¸º0X04ç”µæœºè¿›è¡Œé€Ÿåº¦æ§åˆ¶å‘é€
 				Selection=0;
 				break;
 			}
@@ -111,19 +111,19 @@ void Motor_control(void)
 		{
 			case 0:
 			{
-				PosSpeed_CtrlMotor(&hcan1,0X102, 10, 5);	  //Î»ÖÃËÙ¶È¿ØÖÆÄ£Ê½¶ÔIDÎª0X02µç»ú½øĞĞËÙ¶È¿ØÖÆ·¢ËÍ
+				PosSpeed_CtrlMotor(&hcan1,0X102, 10, 5);	  //ä½ç½®é€Ÿåº¦æ§åˆ¶æ¨¡å¼å¯¹IDä¸º0X02ç”µæœºè¿›è¡Œé€Ÿåº¦æ§åˆ¶å‘é€
 				Selection++;
 				break;
 			}
 			case 1:
 			{
-				PosSpeed_CtrlMotor(&hcan1,0X103,  10, 5);			//Î»ÖÃËÙ¶È¿ØÖÆÄ£Ê½¶ÔIDÎª0X03µç»ú½øĞĞËÙ¶È¿ØÖÆ·¢ËÍ
+				PosSpeed_CtrlMotor(&hcan1,0X103,  10, 5);			//ä½ç½®é€Ÿåº¦æ§åˆ¶æ¨¡å¼å¯¹IDä¸º0X03ç”µæœºè¿›è¡Œé€Ÿåº¦æ§åˆ¶å‘é€
 				Selection++;
 				break;
 			}
 			case 2:
 			{
-				PosSpeed_CtrlMotor(&hcan1,0X104,  10, 5);			//Î»ÖÃËÙ¶È¿ØÖÆÄ£Ê½¶ÔIDÎª0X04µç»ú½øĞĞËÙ¶È¿ØÖÆ·¢ËÍ
+				PosSpeed_CtrlMotor(&hcan1,0X104,  10, 5);			//ä½ç½®é€Ÿåº¦æ§åˆ¶æ¨¡å¼å¯¹IDä¸º0X04ç”µæœºè¿›è¡Œé€Ÿåº¦æ§åˆ¶å‘é€
 				Selection=0;
 				break;
 			}
@@ -133,19 +133,19 @@ void Motor_control(void)
 		{
 			case 0:
 			{
-				Speed_CtrlMotor(&hcan1,0X202, 5);	  //ËÙ¶È¿ØÖÆÄ£Ê½¶ÔIDÎª0X02µç»ú½øĞĞËÙ¶È¿ØÖÆ·¢ËÍ
+				Speed_CtrlMotor(&hcan1,0X202, 5);	  //é€Ÿåº¦æ§åˆ¶æ¨¡å¼å¯¹IDä¸º0X02ç”µæœºè¿›è¡Œé€Ÿåº¦æ§åˆ¶å‘é€
 				Selection++;
 				break;
 			}
 			case 1:
 			{
-				Speed_CtrlMotor(&hcan1,0X203, 5);			//ËÙ¶È¿ØÖÆÄ£Ê½¶ÔIDÎª0X03µç»ú½øĞĞËÙ¶È¿ØÖÆ·¢ËÍ
+				Speed_CtrlMotor(&hcan1,0X203, 5);			//é€Ÿåº¦æ§åˆ¶æ¨¡å¼å¯¹IDä¸º0X03ç”µæœºè¿›è¡Œé€Ÿåº¦æ§åˆ¶å‘é€
 				Selection++;
 				break;
 			}
 			case 2:
 			{
-				Speed_CtrlMotor(&hcan1,0X204, 5);			//ËÙ¶È¿ØÖÆÄ£Ê½¶ÔIDÎª0X04µç»ú½øĞĞËÙ¶È¿ØÖÆ·¢ËÍ
+				Speed_CtrlMotor(&hcan1,0X204, 5);			//é€Ÿåº¦æ§åˆ¶æ¨¡å¼å¯¹IDä¸º0X04ç”µæœºè¿›è¡Œé€Ÿåº¦æ§åˆ¶å‘é€
 				Selection=0;
 				break;
 			}
@@ -156,11 +156,11 @@ void Motor_control(void)
 }
 
 /**
- * @brief  ²ÉÓÃ¸¡µãÊı¾İµÈ±ÈÀı×ª»»³ÉÕûÊı
- * @param  x_int     	Òª×ª»»µÄÎŞ·ûºÅÕûÊı
- * @param  x_min      Ä¿±ê¸¡µãÊıµÄ×îĞ¡Öµ
- * @param  x_max    	Ä¿±ê¸¡µãÊıµÄ×î´óÖµ
- * @param  bits      	ÎŞ·ûºÅÕûÊıµÄÎ»Êı
+ * @brief  é‡‡ç”¨æµ®ç‚¹æ•°æ®ç­‰æ¯”ä¾‹è½¬æ¢æˆæ•´æ•°
+ * @param  x_int     	è¦è½¬æ¢çš„æ— ç¬¦å·æ•´æ•°
+ * @param  x_min      ç›®æ ‡æµ®ç‚¹æ•°çš„æœ€å°å€¼
+ * @param  x_max    	ç›®æ ‡æµ®ç‚¹æ•°çš„æœ€å¤§å€¼
+ * @param  bits      	æ— ç¬¦å·æ•´æ•°çš„ä½æ•°
  */
 float uint_to_float(int x_int, float x_min, float x_max, int bits){
 /// converts unsigned int to float, given range and number of bits ///
@@ -170,11 +170,11 @@ float uint_to_float(int x_int, float x_min, float x_max, int bits){
 }
 
 /**
- * @brief  ½«¸¡µãÊı×ª»»ÎªÎŞ·ûºÅÕûÊı
- * @param  x     			Òª×ª»»µÄ¸¡µãÊı
- * @param  x_min      ¸¡µãÊıµÄ×îĞ¡Öµ
- * @param  x_max    	¸¡µãÊıµÄ×î´óÖµ
- * @param  bits      	ÎŞ·ûºÅÕûÊıµÄÎ»Êı
+ * @brief  å°†æµ®ç‚¹æ•°è½¬æ¢ä¸ºæ— ç¬¦å·æ•´æ•°
+ * @param  x     			è¦è½¬æ¢çš„æµ®ç‚¹æ•°
+ * @param  x_min      æµ®ç‚¹æ•°çš„æœ€å°å€¼
+ * @param  x_max    	æµ®ç‚¹æ•°çš„æœ€å¤§å€¼
+ * @param  bits      	æ— ç¬¦å·æ•´æ•°çš„ä½æ•°
  */
 
 int float_to_uint(float x, float x_min, float x_max, int bits){
@@ -185,14 +185,14 @@ int float_to_uint(float x, float x_min, float x_max, int bits){
 }
 
 /**
- * @brief  MITÄ£Ê½¿ØÏÂ¿ØÖÆÖ¡
- * @param  hcan   CANµÄ¾ä±ú
- * @param  ID     Êı¾İÖ¡µÄID
- * @param  _pos   Î»ÖÃ¸ø¶¨
- * @param  _vel   ËÙ¶È¸ø¶¨
- * @param  _KP    Î»ÖÃ±ÈÀıÏµÊı
- * @param  _KD    Î»ÖÃÎ¢·ÖÏµÊı
- * @param  _torq  ×ª¾Ø¸ø¶¨Öµ
+ * @brief  MITæ¨¡å¼æ§ä¸‹æ§åˆ¶å¸§
+ * @param  hcan   CANçš„å¥æŸ„
+ * @param  ID     æ•°æ®å¸§çš„ID
+ * @param  _pos   ä½ç½®ç»™å®š
+ * @param  _vel   é€Ÿåº¦ç»™å®š
+ * @param  _KP    ä½ç½®æ¯”ä¾‹ç³»æ•°
+ * @param  _KD    ä½ç½®å¾®åˆ†ç³»æ•°
+ * @param  _torq  è½¬çŸ©ç»™å®šå€¼
  */
 void MIT_CtrlMotor(CAN_HandleTypeDef* hcan,uint16_t id, float _pos, float _vel,
 float _KP, float _KD, float _torq)
@@ -219,7 +219,7 @@ float _KP, float _KD, float _torq)
 	CAN_1.Tx_Data[6] = ((kd_tmp&0xF)<<4)|(tor_tmp>>8);
 	CAN_1.Tx_Data[7] = tor_tmp;
 	 
-	 //Ñ°¿ÕÓÊÏä·¢ËÍÊı¾İ
+	 //å¯»ç©ºé‚®ç®±å‘é€æ•°æ®
 	if(HAL_CAN_AddTxMessage(hcan, &Tx_Header, CAN_1.Tx_Data, (uint32_t*)CAN_TX_MAILBOX0) != HAL_OK) 
 	{
 		if(HAL_CAN_AddTxMessage(hcan, &Tx_Header, CAN_1.Tx_Data, (uint32_t*)CAN_TX_MAILBOX1) != HAL_OK)
@@ -230,11 +230,11 @@ float _KP, float _KD, float _torq)
  }
 
 /**
- * @brief  Î»ÖÃËÙ¶ÈÄ£Ê½¿ØÏÂ¿ØÖÆÖ¡
- * @param  hcan   CANµÄ¾ä±ú
- * @param  ID     Êı¾İÖ¡µÄID
- * @param  _pos   Î»ÖÃ¸ø¶¨
- * @param  _vel   ËÙ¶È¸ø¶¨
+ * @brief  ä½ç½®é€Ÿåº¦æ¨¡å¼æ§ä¸‹æ§åˆ¶å¸§
+ * @param  hcan   CANçš„å¥æŸ„
+ * @param  ID     æ•°æ®å¸§çš„ID
+ * @param  _pos   ä½ç½®ç»™å®š
+ * @param  _vel   é€Ÿåº¦ç»™å®š
  */
 void PosSpeed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t id, float _pos, float _vel)
 {
@@ -257,7 +257,7 @@ void PosSpeed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t id, float _pos, float 
     CAN_1.Tx_Data[6] = *(vbuf+2);
     CAN_1.Tx_Data[7] = *(vbuf+3);
 
-    //ÕÒµ½¿ÕµÄ·¢ËÍÓÊÏä£¬°ÑÊı¾İ·¢ËÍ³öÈ¥
+    //æ‰¾åˆ°ç©ºçš„å‘é€é‚®ç®±ï¼ŒæŠŠæ•°æ®å‘é€å‡ºå»
 	  if(HAL_CAN_AddTxMessage(hcan, &Tx_Header, CAN_1.Tx_Data, (uint32_t*)CAN_TX_MAILBOX0) != HAL_OK) //
 	  {
 		if(HAL_CAN_AddTxMessage(hcan, &Tx_Header, CAN_1.Tx_Data, (uint32_t*)CAN_TX_MAILBOX1) != HAL_OK)
@@ -268,10 +268,10 @@ void PosSpeed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t id, float _pos, float 
 }
  
 /**
- * @brief  ËÙ¶ÈÄ£Ê½¿ØÏÂ¿ØÖÆÖ¡
- * @param  hcan   CANµÄ¾ä±ú
- * @param  ID     Êı¾İÖ¡µÄID
- * @param  _vel   ËÙ¶È¸ø¶¨
+ * @brief  é€Ÿåº¦æ¨¡å¼æ§ä¸‹æ§åˆ¶å¸§
+ * @param  hcan   CANçš„å¥æŸ„
+ * @param  ID     æ•°æ®å¸§çš„ID
+ * @param  _vel   é€Ÿåº¦ç»™å®š
  */
 void Speed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t ID, float _vel)
 {
@@ -289,7 +289,7 @@ void Speed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t ID, float _vel)
     CAN_1.Tx_Data[2] = *(vbuf+2);
     CAN_1.Tx_Data[3] = *(vbuf+3);
 
-    //ÕÒµ½¿ÕµÄ·¢ËÍÓÊÏä£¬°ÑÊı¾İ·¢ËÍ³öÈ¥
+    //æ‰¾åˆ°ç©ºçš„å‘é€é‚®ç®±ï¼ŒæŠŠæ•°æ®å‘é€å‡ºå»
 	  if(HAL_CAN_AddTxMessage(hcan, &Tx_Header, CAN_1.Tx_Data, (uint32_t*)CAN_TX_MAILBOX0) != HAL_OK) //
 	  {
 		if(HAL_CAN_AddTxMessage(hcan, &Tx_Header, CAN_1.Tx_Data, (uint32_t*)CAN_TX_MAILBOX1) != HAL_OK)
@@ -307,14 +307,14 @@ void Speed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t ID, float _vel)
  * @param: "RxData[]" will store the message which has been received, which length must between 0 and 8.
  * @retval: receive status.
  */
- /*CANÖĞ¶Ï½ÓÊÜ*/
+ /*CANä¸­æ–­æ¥å—*/
 // void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 //{
 //	
 //	if(hcan->Instance==CAN1)
 //	{
 //		
-//	if(HAL_CAN_GetRxMessage(&hcan1,CAN_FILTER_FIFO0,&CAN_1.Rx_pHeader,CAN_1.RxData)==HAL_OK)//»ñÈ¡Êı¾İ
+//	if(HAL_CAN_GetRxMessage(&hcan1,CAN_FILTER_FIFO0,&CAN_1.Rx_pHeader,CAN_1.RxData)==HAL_OK)//è·å–æ•°æ®
 //	{
 //	if(CAN_1.Rx_pHeader.StdId == 0X02)
 // {
@@ -344,13 +344,13 @@ void Speed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t ID, float _vel)
 //	CAN_1.velocity[2] = uint_to_float(CAN_1.v_int[2], V_MIN, V_MAX, 12); // (-45.0,45.0)
 //	CAN_1.torque[2] = uint_to_float(CAN_1.t_int[2], T_MIN, T_MAX, 12);   // (-18.0,18.0)
 // }
-//		HAL_CAN_ActivateNotification(&hcan1, CAN_IT_RX_FIFO0_MSG_PENDING);	//¼¤»îCANÖĞ¶ÏÍ¨Öª
+//		HAL_CAN_ActivateNotification(&hcan1, CAN_IT_RX_FIFO0_MSG_PENDING);	//æ¿€æ´»CANä¸­æ–­é€šçŸ¥
 //	}
 //}
 // 
 //}
 
-//Ò»ÍÏËÄ
+//ä¸€æ‹–å››
 //void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8])
 //{
 //	int16_t p_int,v_int,t_int;
@@ -375,7 +375,7 @@ void Speed_CtrlMotor(CAN_HandleTypeDef* hcan, uint16_t ID, float _vel)
 //	motor_r->last_Pos = motor_r->Pos;
 //}
 
-//µ¥µç»ú
+//å•ç”µæœº
 void DM_ExtractData(joint_motor_recv* motor_r, uint8_t rx_data[8])
 {
 	int p_int,v_int,t_int;

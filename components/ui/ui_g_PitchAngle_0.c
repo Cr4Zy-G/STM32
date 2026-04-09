@@ -54,7 +54,7 @@ void _ui_init_g_PitchAngle_0() {
     ui_g_PitchAngle_pitch_angle_3->end_y = 700;
     ui_g_PitchAngle_pitch_angle_3->color = 2;
     ui_g_PitchAngle_pitch_angle_3->width = 3;
-	//´¹Ö±
+	//å‚ç›´
     ui_g_PitchAngle_pitch_angle_2->figure_tpye = 0;
     ui_g_PitchAngle_pitch_angle_2->layer = 0;
     ui_g_PitchAngle_pitch_angle_2->start_x = 568;

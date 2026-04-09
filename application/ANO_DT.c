@@ -7,7 +7,7 @@
 #include "INS_task.h"
 #include "gimbal_task.h"
 /////////////////////////////////////////////////////////////////////////////////////
-//Êı¾İ²ğ·Öºê¶¨Òå£¬ÔÚ·¢ËÍ´óÓÚ1×Ö½ÚµÄÊı¾İÀàĞÍÊ±£¬±ÈÈçuint16_t¡¢floatµÈ£¬ĞèÒª°ÑÊı¾İ²ğ·Ö³Éµ¥¶À×Ö½Ú½øĞĞ·¢ËÍ
+//æ•°æ®æ‹†åˆ†å®å®šä¹‰ï¼Œåœ¨å‘é€å¤§äº1å­—èŠ‚çš„æ•°æ®ç±»å‹æ—¶ï¼Œæ¯”å¦‚uint16_tã€floatç­‰ï¼Œéœ€è¦æŠŠæ•°æ®æ‹†åˆ†æˆå•ç‹¬å­—èŠ‚è¿›è¡Œå‘é€
 #define BYTE0(dwTemp)       ( *( (char *)(&dwTemp)		) )
 #define BYTE1(dwTemp)       ( *( (char *)(&dwTemp) + 1) )
 #define BYTE2(dwTemp)       ( *( (char *)(&dwTemp) + 2) )
@@ -20,7 +20,7 @@ int32_t userPar14 = 0;
 int32_t userPar15 = 0;
 int32_t userPar16 = 0;
 
-uint8_t data_to_send[50];	//·¢ËÍÊı¾İ»º´æ
+uint8_t data_to_send[50];	//å‘é€æ•°æ®ç¼“å­˜
 gimbal_control_t gimbal_data;
 
 
@@ -36,7 +36,7 @@ void Vofa_Send_Data(Vofa_data_m *Vofa_data, fp32 data1, fp32 data2)
 }
 void ANO_DT_Send_Data(uint8_t *dataToSend, uint8_t length)
 {
-//   HAL_UART_Transmit(&huart6, dataToSend, length, 0xffff);   //´®¿Ú·¢ËÍÊı×é£¬×î´ó´«ÊäÊ±¼ä0xffff
+//   HAL_UART_Transmit(&huart6, dataToSend, length, 0xffff);   //ä¸²å£å‘é€æ•°ç»„ï¼Œæœ€å¤§ä¼ è¾“æ—¶é—´0xffff
 
 //   	CDC_Transmit_FS(dataToSend,length);
 //		static uint8_t usart_tx_buf[100];
@@ -45,22 +45,22 @@ void ANO_DT_Send_Data(uint8_t *dataToSend, uint8_t length)
 //    usart6_tx_dma_enable(usart_tx_buf, length);
 }
 
-void Test_Send_User(int16_t data1, int16_t data2, int16_t data3)	//·¢ËÍÓÃ»§Êı¾İ£¬ÕâÀïÓĞ3¸öÊı¾İ£¬·Ö±ğ¶ÔÓ¦±¾½Ì³Ì3¸öÊı¾İ
+void Test_Send_User(int16_t data1, int16_t data2, int16_t data3)	//å‘é€ç”¨æˆ·æ•°æ®ï¼Œè¿™é‡Œæœ‰3ä¸ªæ•°æ®ï¼Œåˆ†åˆ«å¯¹åº”æœ¬æ•™ç¨‹3ä¸ªæ•°æ®
 {
     uint8_t _cnt = 0;
-    data_to_send[_cnt++] = 0xAA; //0xAAÎªÖ¡Í·
-    data_to_send[_cnt++] = 0xFF; //±íÊ¾±¾Ö¡Êı¾İ·¢ËÍµ½ÄÄ¸öÉè±¸£¬²Î¿¼Ó²¼şµØÖ·¶¨Òå
-    data_to_send[_cnt++] = 0xF1; //0xF1£¬±íÊ¾±¾Ö¡ÎªF1ÓÃ»§×Ô¶¨ÒåÖ¡£¬¶ÔÓ¦¸ß¼¶ÊÕÂëµÄF1¹¦ÄÜÖ¡
-    data_to_send[_cnt++] = 0; //±¾×Ö½Ú±íÊ¾Êı¾İ³¤¶È£¬ÕâÀïÏÈ=0£¬º¯Êı×îºóÔÙ¸³Öµ£¬ÕâÑù¾Í²»ÓÃÈË¹¤¼ÆËã³¤¶ÈÁË
-    data_to_send[_cnt++] = BYTE0(data1); //½«Òª·¢ËÍµÄÊı¾İ·ÅÖÁ·¢ËÍ»º³åÇø	Ğ¡¶ËÄ£Ê½£¬Êı¾İµÄ¸ß×Ö½Ú±£´æÔÚÄÚ´æµÄ¸ßµØÖ·ÖĞ£¬¶øÊı¾İµÄµÍ×Ö½Ú±£´æÔÚÄÚ´æµÄµÍµØÖ·
+    data_to_send[_cnt++] = 0xAA; //0xAAä¸ºå¸§å¤´
+    data_to_send[_cnt++] = 0xFF; //è¡¨ç¤ºæœ¬å¸§æ•°æ®å‘é€åˆ°å“ªä¸ªè®¾å¤‡ï¼Œå‚è€ƒç¡¬ä»¶åœ°å€å®šä¹‰
+    data_to_send[_cnt++] = 0xF1; //0xF1ï¼Œè¡¨ç¤ºæœ¬å¸§ä¸ºF1ç”¨æˆ·è‡ªå®šä¹‰å¸§ï¼Œå¯¹åº”é«˜çº§æ”¶ç çš„F1åŠŸèƒ½å¸§
+    data_to_send[_cnt++] = 0; //æœ¬å­—èŠ‚è¡¨ç¤ºæ•°æ®é•¿åº¦ï¼Œè¿™é‡Œå…ˆ=0ï¼Œå‡½æ•°æœ€åå†èµ‹å€¼ï¼Œè¿™æ ·å°±ä¸ç”¨äººå·¥è®¡ç®—é•¿åº¦äº†
+    data_to_send[_cnt++] = BYTE0(data1); //å°†è¦å‘é€çš„æ•°æ®æ”¾è‡³å‘é€ç¼“å†²åŒº	å°ç«¯æ¨¡å¼ï¼Œæ•°æ®çš„é«˜å­—èŠ‚ä¿å­˜åœ¨å†…å­˜çš„é«˜åœ°å€ä¸­ï¼Œè€Œæ•°æ®çš„ä½å­—èŠ‚ä¿å­˜åœ¨å†…å­˜çš„ä½åœ°å€
     data_to_send[_cnt++] = BYTE1(data1);
     data_to_send[_cnt++] = BYTE0(data2);
     data_to_send[_cnt++] = BYTE1(data2);
     data_to_send[_cnt++] = BYTE0(data3);
     data_to_send[_cnt++] = BYTE1(data3);
-    data_to_send[3] = _cnt - 4; //_cntÓÃÀ´¼ÆËãÊı¾İ³¤¶È£¬¼õ4Îª¼õÈ¥Ö¡¿ªÍ·4¸ö·ÇÊı¾İ×Ö½Ú
+    data_to_send[3] = _cnt - 4; //_cntç”¨æ¥è®¡ç®—æ•°æ®é•¿åº¦ï¼Œå‡4ä¸ºå‡å»å¸§å¼€å¤´4ä¸ªéæ•°æ®å­—èŠ‚
 
-    uint8_t sc = 0;	//ÒÔÏÂÎª¼ÆËãsumĞ£Ñé×Ö½Ú£¬´Ó0xAAÒ²¾ÍÊÇÊ××Ö½Ú£¬Ò»Ö±µ½sum×Ö½ÚÇ°Ò»×Ö½Ú
+    uint8_t sc = 0;	//ä»¥ä¸‹ä¸ºè®¡ç®—sumæ ¡éªŒå­—èŠ‚ï¼Œä»0xAAä¹Ÿå°±æ˜¯é¦–å­—èŠ‚ï¼Œä¸€ç›´åˆ°sumå­—èŠ‚å‰ä¸€å­—èŠ‚
     uint8_t ac = 0;
 
     for(uint8_t i = 0; i < _cnt; i++)
@@ -69,29 +69,29 @@ void Test_Send_User(int16_t data1, int16_t data2, int16_t data3)	//·¢ËÍÓÃ»§Êı¾İ£
         ac += sc;
     }
 
-    data_to_send[_cnt++] = sc;	//½«scĞ£ÑéÊı¾İ·ÅÖÃµ¹ÊıµÚ¶ş×Ö½Ú
-    data_to_send[_cnt++] = ac;	//½«acĞ£ÑéÊı¾İ·ÅÖÃ×îºóÒ»×Ö½Ú
+    data_to_send[_cnt++] = sc;	//å°†scæ ¡éªŒæ•°æ®æ”¾ç½®å€’æ•°ç¬¬äºŒå­—èŠ‚
+    data_to_send[_cnt++] = ac;	//å°†acæ ¡éªŒæ•°æ®æ”¾ç½®æœ€åä¸€å­—èŠ‚
 
-    ANO_DT_Send_Data(data_to_send, _cnt);	//µ÷ÓÃ·¢ËÍÊı¾İº¯Êı
+    ANO_DT_Send_Data(data_to_send, _cnt);	//è°ƒç”¨å‘é€æ•°æ®å‡½æ•°
 }
 
 
 void ANODT_SendPar(uint16_t _id, int32_t val)
 {
     uint8_t _cnt = 0;
-    data_to_send[_cnt++] = 0xAA; //0xAAÎªÖ¡Í·
-    data_to_send[_cnt++] = 0xFF; //±íÊ¾±¾Ö¡Êı¾İ·¢ËÍµ½ÄÄ¸öÉè±¸£¬²Î¿¼Ó²¼şµØÖ·¶¨Òå
-    data_to_send[_cnt++] = 0xE2; //0xF1£¬±íÊ¾±¾Ö¡ÎªF1ÓÃ»§×Ô¶¨ÒåÖ¡£¬¶ÔÓ¦¸ß¼¶ÊÕÂëµÄF1¹¦ÄÜÖ¡
-    data_to_send[_cnt++] = 0; //±¾×Ö½Ú±íÊ¾Êı¾İ³¤¶È£¬ÕâÀïÏÈ=0£¬º¯Êı×îºóÔÙ¸³Öµ£¬ÕâÑù¾Í²»ÓÃÈË¹¤¼ÆËã³¤¶ÈÁË
-    data_to_send[_cnt++] = BYTE0(_id); //½«Òª·¢ËÍµÄÊı¾İ·ÅÖÁ·¢ËÍ»º³åÇø	Ğ¡¶ËÄ£Ê½£¬Êı¾İµÄ¸ß×Ö½Ú±£´æÔÚÄÚ´æµÄ¸ßµØÖ·ÖĞ£¬¶øÊı¾İµÄµÍ×Ö½Ú±£´æÔÚÄÚ´æµÄµÍµØÖ·
+    data_to_send[_cnt++] = 0xAA; //0xAAä¸ºå¸§å¤´
+    data_to_send[_cnt++] = 0xFF; //è¡¨ç¤ºæœ¬å¸§æ•°æ®å‘é€åˆ°å“ªä¸ªè®¾å¤‡ï¼Œå‚è€ƒç¡¬ä»¶åœ°å€å®šä¹‰
+    data_to_send[_cnt++] = 0xE2; //0xF1ï¼Œè¡¨ç¤ºæœ¬å¸§ä¸ºF1ç”¨æˆ·è‡ªå®šä¹‰å¸§ï¼Œå¯¹åº”é«˜çº§æ”¶ç çš„F1åŠŸèƒ½å¸§
+    data_to_send[_cnt++] = 0; //æœ¬å­—èŠ‚è¡¨ç¤ºæ•°æ®é•¿åº¦ï¼Œè¿™é‡Œå…ˆ=0ï¼Œå‡½æ•°æœ€åå†èµ‹å€¼ï¼Œè¿™æ ·å°±ä¸ç”¨äººå·¥è®¡ç®—é•¿åº¦äº†
+    data_to_send[_cnt++] = BYTE0(_id); //å°†è¦å‘é€çš„æ•°æ®æ”¾è‡³å‘é€ç¼“å†²åŒº	å°ç«¯æ¨¡å¼ï¼Œæ•°æ®çš„é«˜å­—èŠ‚ä¿å­˜åœ¨å†…å­˜çš„é«˜åœ°å€ä¸­ï¼Œè€Œæ•°æ®çš„ä½å­—èŠ‚ä¿å­˜åœ¨å†…å­˜çš„ä½åœ°å€
     data_to_send[_cnt++] = BYTE1(_id);
     data_to_send[_cnt++] = BYTE0(val);
     data_to_send[_cnt++] = BYTE1(val);
     data_to_send[_cnt++] = BYTE2(val);
     data_to_send[_cnt++] = BYTE3(val);
-    data_to_send[3] = _cnt - 4; //_cntÓÃÀ´¼ÆËãÊı¾İ³¤¶È£¬¼õ4Îª¼õÈ¥Ö¡¿ªÍ·4¸ö·ÇÊı¾İ×Ö½Ú
+    data_to_send[3] = _cnt - 4; //_cntç”¨æ¥è®¡ç®—æ•°æ®é•¿åº¦ï¼Œå‡4ä¸ºå‡å»å¸§å¼€å¤´4ä¸ªéæ•°æ®å­—èŠ‚
 
-    uint8_t sc = 0;	//ÒÔÏÂÎª¼ÆËãsumĞ£Ñé×Ö½Ú£¬´Ó0xAAÒ²¾ÍÊÇÊ××Ö½Ú£¬Ò»Ö±µ½sum×Ö½ÚÇ°Ò»×Ö½Ú
+    uint8_t sc = 0;	//ä»¥ä¸‹ä¸ºè®¡ç®—sumæ ¡éªŒå­—èŠ‚ï¼Œä»0xAAä¹Ÿå°±æ˜¯é¦–å­—èŠ‚ï¼Œä¸€ç›´åˆ°sumå­—èŠ‚å‰ä¸€å­—èŠ‚
     uint8_t ac = 0;
 
     for(uint8_t i = 0; i < _cnt; i++)
@@ -100,23 +100,23 @@ void ANODT_SendPar(uint16_t _id, int32_t val)
         ac += sc;
     }
 
-    data_to_send[_cnt++] = sc;	//½«scĞ£ÑéÊı¾İ·ÅÖÃµ¹ÊıµÚ¶ş×Ö½Ú
-    data_to_send[_cnt++] = ac;	//½«acĞ£ÑéÊı¾İ·ÅÖÃ×îºóÒ»×Ö½Ú
+    data_to_send[_cnt++] = sc;	//å°†scæ ¡éªŒæ•°æ®æ”¾ç½®å€’æ•°ç¬¬äºŒå­—èŠ‚
+    data_to_send[_cnt++] = ac;	//å°†acæ ¡éªŒæ•°æ®æ”¾ç½®æœ€åä¸€å­—èŠ‚
 
-    ANO_DT_Send_Data(data_to_send, _cnt);	//µ÷ÓÃ·¢ËÍÊı¾İº¯Êı
+    ANO_DT_Send_Data(data_to_send, _cnt);	//è°ƒç”¨å‘é€æ•°æ®å‡½æ•°
 }
 
 void ANODT_SendCheck(uint8_t _id, uint8_t sc, uint8_t ac)
 {
     uint8_t _cnt = 0;
-    data_to_send[_cnt++] = 0xAA; //0xAAÎªÖ¡Í·
-    data_to_send[_cnt++] = 0xFF; //±íÊ¾±¾Ö¡Êı¾İ·¢ËÍµ½ÄÄ¸öÉè±¸£¬²Î¿¼Ó²¼şµØÖ·¶¨Òå
-    data_to_send[_cnt++] = 0x00; //0X00,±íÊ¾±¾Ö¡ÎªF1ÓÃ»§×Ô¶¨ÒåÖ¡£¬¶ÔÓ¦¸ß¼¶ÊÕÂëµÄF1¹¦ÄÜÖ¡
-    data_to_send[_cnt++] = 0; //±¾×Ö½Ú±íÊ¾Êı¾İ³¤¶È£¬ÕâÀïÏÈ=0£¬º¯Êı×îºóÔÙ¸³Öµ£¬ÕâÑù¾Í²»ÓÃÈË¹¤¼ÆËã³¤¶ÈÁË
-    data_to_send[_cnt++] = _id; //½«Òª·¢ËÍµÄÊı¾İ·ÅÖÁ·¢ËÍ»º³åÇø	Ğ¡¶ËÄ£Ê½£¬Êı¾İµÄ¸ß×Ö½Ú±£´æÔÚÄÚ´æµÄ¸ßµØÖ·ÖĞ£¬¶øÊı¾İµÄµÍ×Ö½Ú±£´æÔÚÄÚ´æµÄµÍµØÖ·
+    data_to_send[_cnt++] = 0xAA; //0xAAä¸ºå¸§å¤´
+    data_to_send[_cnt++] = 0xFF; //è¡¨ç¤ºæœ¬å¸§æ•°æ®å‘é€åˆ°å“ªä¸ªè®¾å¤‡ï¼Œå‚è€ƒç¡¬ä»¶åœ°å€å®šä¹‰
+    data_to_send[_cnt++] = 0x00; //0X00,è¡¨ç¤ºæœ¬å¸§ä¸ºF1ç”¨æˆ·è‡ªå®šä¹‰å¸§ï¼Œå¯¹åº”é«˜çº§æ”¶ç çš„F1åŠŸèƒ½å¸§
+    data_to_send[_cnt++] = 0; //æœ¬å­—èŠ‚è¡¨ç¤ºæ•°æ®é•¿åº¦ï¼Œè¿™é‡Œå…ˆ=0ï¼Œå‡½æ•°æœ€åå†èµ‹å€¼ï¼Œè¿™æ ·å°±ä¸ç”¨äººå·¥è®¡ç®—é•¿åº¦äº†
+    data_to_send[_cnt++] = _id; //å°†è¦å‘é€çš„æ•°æ®æ”¾è‡³å‘é€ç¼“å†²åŒº	å°ç«¯æ¨¡å¼ï¼Œæ•°æ®çš„é«˜å­—èŠ‚ä¿å­˜åœ¨å†…å­˜çš„é«˜åœ°å€ä¸­ï¼Œè€Œæ•°æ®çš„ä½å­—èŠ‚ä¿å­˜åœ¨å†…å­˜çš„ä½åœ°å€
     data_to_send[_cnt++] = sc;
     data_to_send[_cnt++] = ac;
-    data_to_send[3] = _cnt - 4; //_cntÓÃÀ´¼ÆËãÊı¾İ³¤¶È£¬¼õ4Îª¼õÈ¥Ö¡¿ªÍ·4¸ö·ÇÊı¾İ×Ö½Ú
+    data_to_send[3] = _cnt - 4; //_cntç”¨æ¥è®¡ç®—æ•°æ®é•¿åº¦ï¼Œå‡4ä¸ºå‡å»å¸§å¼€å¤´4ä¸ªéæ•°æ®å­—èŠ‚
 
     uint8_t check_sum1 = 0, check_sum2 = 0;
 
@@ -127,10 +127,10 @@ void ANODT_SendCheck(uint8_t _id, uint8_t sc, uint8_t ac)
         check_sum2 += check_sum1;
     }
 
-    data_to_send[_cnt++] = check_sum1;	//½«scĞ£ÑéÊı¾İ·ÅÖÃµ¹ÊıµÚ¶ş×Ö½Ú
-    data_to_send[_cnt++] = check_sum2;	//½«acĞ£ÑéÊı¾İ·ÅÖÃ×îºóÒ»×Ö½Ú
+    data_to_send[_cnt++] = check_sum1;	//å°†scæ ¡éªŒæ•°æ®æ”¾ç½®å€’æ•°ç¬¬äºŒå­—èŠ‚
+    data_to_send[_cnt++] = check_sum2;	//å°†acæ ¡éªŒæ•°æ®æ”¾ç½®æœ€åä¸€å­—èŠ‚
 
-    ANO_DT_Send_Data(data_to_send, _cnt);	//µ÷ÓÃ·¢ËÍÊı¾İº¯Êı
+    ANO_DT_Send_Data(data_to_send, _cnt);	//è°ƒç”¨å‘é€æ•°æ®å‡½æ•°
 }
 
 void ANODT_Anl(void)
@@ -169,7 +169,7 @@ void ANODT_Anl(void)
 
         switch(_id)
         {
-                //		case 1:		ANODT_SendPar(_id,0x05); break;//Ä£ÄâÎªÄäÃûÍØ¿ÕÕß·É¿Ø£¬Ê¹ÓÃ¶à²ÎÊı¶ÁĞ´
+                //		case 1:		ANODT_SendPar(_id,0x05); break;//æ¨¡æ‹Ÿä¸ºåŒ¿åæ‹“ç©ºè€…é£æ§ï¼Œä½¿ç”¨å¤šå‚æ•°è¯»å†™
             case 11:
 //            ANODT_SendPar(_id,100*K1);
 //            break;
@@ -238,8 +238,8 @@ void ANODT_Anl(void)
 void ANODT_GetByte(uint8_t data)
 {
     static uint8_t _sta = 0;
-    static uint8_t _datalen = 0; //Ğ­ÒéÊı¾İ³¤¶È
-    static uint8_t _datacnt = 0; //½ÓÊÕµ½µÄÊı¾İ³¤¶È
+    static uint8_t _datalen = 0; //åè®®æ•°æ®é•¿åº¦
+    static uint8_t _datacnt = 0; //æ¥æ”¶åˆ°çš„æ•°æ®é•¿åº¦
 
     if(_sta == 0)
     {

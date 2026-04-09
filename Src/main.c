@@ -125,9 +125,9 @@ int main(void)
   /* USER CODE BEGIN 2 */
     can_filter_init();
     delay_init();
-//   cali_param_init();//Ğ£×¼¹³×Óº¯Êı¹Ò¹³
-    remote_control_init();//DMA³õÊ¼»¯
-		HAL_TIM_Base_Start_IT(&htim7);    // ¿ªÆô¶¨Ê±Æ÷ÖĞ¶Ï
+//   cali_param_init();//æ ¡å‡†é’©å­å‡½æ•°æŒ‚é’©
+    remote_control_init();//DMAåˆå§‹åŒ–
+		HAL_TIM_Base_Start_IT(&htim7);    // å¼€å¯å®šæ—¶å™¨ä¸­æ–­
 		HAL_TIM_PWM_Start(&htim5,TIM_CHANNEL_1);
 		HAL_TIM_PWM_Start(&htim5,TIM_CHANNEL_2);
 		HAL_TIM_PWM_Start(&htim5,TIM_CHANNEL_3);

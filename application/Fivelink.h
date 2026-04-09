@@ -8,13 +8,13 @@
 #include "CAN_receive.h"
 
 
-//关节电机间距
+//鍏宠妭鐢垫満闂磋窛
 #define Joint_Distance 0.226f
 
 typedef struct
 {
-    float l1, l2;
-    float xc, yc;
+    float l1, l2;//
+    float xc, yc;//
     float vxc, vyc;
     float phi1, phi2, phi3, phi4, phi0;
     float phi0_dot;

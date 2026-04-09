@@ -28,14 +28,14 @@ extern "C" {
 #define REFEREE_USART_RX_BUF_LENGHT 512
 #define REFEREE_FIFO_BUF_LENGTH     1024
 
-/* ²ÃÅĞÏµÍ³´®¿ÚË«»º³åÇø */
+/* è£åˆ¤ç³»ç»Ÿä¸²å£åŒç¼“å†²åŒº */
 extern uint8_t Referee_Buffer[2][REFEREE_USART_RX_BUF_LENGHT];
 
-/* ²ÃÅĞÏµÍ³½ÓÊÕÊı¾İ¶ÓÁĞ */
+/* è£åˆ¤ç³»ç»Ÿæ¥æ”¶æ•°æ®é˜Ÿåˆ— */
 extern fifo_s_t Referee_FIFO;
 extern uint8_t Referee_FIFO_Buffer[REFEREE_FIFO_BUF_LENGTH];
 
-/* protocol½âÎö°ü½á¹¹Ìå */
+/* protocolè§£æåŒ…ç»“æ„ä½“ */
 extern unpack_data_t Referee_Unpack_OBJ;
 
 //typedef struct
@@ -59,13 +59,13 @@ extern unpack_data_t Referee_Unpack_OBJ;
 //	
 //} State_mach_t;
 
-///* ¶¯Ì¬UIÊı¾İ±äÁ¿ */
-//extern uint8_t UI_AutoAim_Flag; //ÊÇ·ñ¿ªÆô×ÔÃé±êÖ¾Î»
-//extern float   UI_Kalman_Speed; //¿¨¶ûÂüÔ¤²âËÙ¶È
-//extern float   UI_Gimbal_Pitch; //ÔÆÌ¨PitchÖá½Ç¶È
-//extern float   UI_Gimbal_Yaw;   //ÔÆÌ¨YawÖá½Ç¶È
-//extern uint8_t UI_Capacitance;  //µçÈİÊ£ÓàÈİÁ¿
-//extern uint8_t UI_fric_is_on;   //Ä¦²ÁÂÖÊÇ·ñ¿ªÆô
+///* åŠ¨æ€UIæ•°æ®å˜é‡ */
+//extern uint8_t UI_AutoAim_Flag; //æ˜¯å¦å¼€å¯è‡ªç„æ ‡å¿—ä½
+//extern float   UI_Kalman_Speed; //å¡å°”æ›¼é¢„æµ‹é€Ÿåº¦
+//extern float   UI_Gimbal_Pitch; //äº‘å°Pitchè½´è§’åº¦
+//extern float   UI_Gimbal_Yaw;   //äº‘å°Yawè½´è§’åº¦
+//extern uint8_t UI_Capacitance;  //ç”µå®¹å‰©ä½™å®¹é‡
+//extern uint8_t UI_fric_is_on;   //æ‘©æ“¦è½®æ˜¯å¦å¼€å¯
 
 typedef struct
 {

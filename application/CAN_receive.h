@@ -15,29 +15,29 @@
 #define CAN_3508_M1_ID 0x201
 #define CAN_3508_M2_ID 0x202
 
-//Ò£¿ØÆ÷Ç°½øÒ¡¸Ë£¨max 660£©×ª»¯³É1 0.001516f
+//é¥æ§å™¨å‰è¿›æ‘‡æ†ï¼ˆmax 660ï¼‰è½¬åŒ–æˆ1 0.001516f
 #define CHASSIS_VX_RC_SEN 0.001516f
-//Ò£¿ØÆ÷×óÓÒÒ¡¸Ë£¨max 660£©×ª»¯³É1
+//é¥æ§å™¨å·¦å³æ‘‡æ†ï¼ˆmax 660ï¼‰è½¬åŒ–æˆ1
 #define CHASSIS_VY_RC_SEN 0.001516f
-//Ò£¿ØÆ÷²¦ÂÖ£¨max 660£©×ª»¯³É³µÌåĞ¡ÍÓÂİËÙ¶È£¨rad/s£©µÄ±ÈÀı
+//é¥æ§å™¨æ‹¨è½®ï¼ˆmax 660ï¼‰è½¬åŒ–æˆè½¦ä½“å°é™€èºé€Ÿåº¦ï¼ˆrad/sï¼‰çš„æ¯”ä¾‹
 #define CHASSIS_WZ_RC_SEN 0.001f
 
-//¶¨Òå ½Ç¶È(¶È)×ª»»µ½ »¡¶ÈµÄ±ÈÀı
+//å®šä¹‰ è§’åº¦(åº¦)è½¬æ¢åˆ° å¼§åº¦çš„æ¯”ä¾‹
 #ifndef ANGLE_TO_RAD
 #define ANGLE_TO_RAD 0.01745329251994329576923690768489f
 #endif
 
-//¶¨Òå »¡¶È ×ª»»µ½ ½Ç¶ÈµÄ±ÈÀı
+//å®šä¹‰ å¼§åº¦ è½¬æ¢åˆ° è§’åº¦çš„æ¯”ä¾‹
 #ifndef RAD_TO_ANGLE
 #define RAD_TO_ANGLE 57.295779513082320876798154814105f
 #endif
 
-//¶¨ÒåÔ²ÖÜÂÊ
+//å®šä¹‰åœ†å‘¨ç‡
 #ifndef PI
   #define PI 3.14159265358979f
 #endif
 
-//×î´ó·¢ËÍµçÁ÷£¨2/3£©
+//æœ€å¤§å‘é€ç”µæµï¼ˆ2/3ï¼‰
 #define MAX_SEND_CURRENT	9122
 
 
@@ -52,11 +52,11 @@ typedef struct
 
 typedef enum
 {
-	CHASSIS_STOP,				  //µ×ÅÌ¾²Ö¹ Ë«Áãµã
-	CHASSIS_TURNING,			//µ×ÅÌ×¼±¸ÒÆ¶¯ µ×ÅÌÕıÔÚ×ªÏò
-	CHASSIS_MOVING,				//µ×ÅÌÖ±ÏßÒÆ¶¯ÖĞ
-	CHASSIS_ROTATING,			//Ğ¡ÍÓÂİ
-	CHASSIS_FREE,				  //µ×ÅÌÏû¼«¸úÍ·
+	CHASSIS_STOP,				  //åº•ç›˜é™æ­¢ åŒé›¶ç‚¹
+	CHASSIS_TURNING,			//åº•ç›˜å‡†å¤‡ç§»åŠ¨ åº•ç›˜æ­£åœ¨è½¬å‘
+	CHASSIS_MOVING,				//åº•ç›˜ç›´çº¿ç§»åŠ¨ä¸­
+	CHASSIS_ROTATING,			//å°é™€èº
+	CHASSIS_FREE,				  //åº•ç›˜æ¶ˆæè·Ÿå¤´
 } chassis_follow_mode_e;
 
 typedef struct
@@ -75,36 +75,36 @@ typedef struct
 	float v_set;
 	float dire_set,dire_err;
 	float yaw_pos_err;
-	uint8_t mode;							    //µ×ÅÌÔËĞĞÄ£Ê½
-	uint8_t gimpower_output_state;//µÈ¼¶
-	uint8_t reset_flag;						//µ×ÅÌÈí¸´Î»±êÖ¾Î»
-	uint8_t LeapFlag;					  	//·ÉÆÂ±êÖ¾Î»
-	uint8_t length;							  //ÍÈ³¤
-	uint8_t StandFlag;						//Ò»¼üÆğÁ¢
-	uint8_t CapLowFlag;						//µçÈİµÍ±êÖ¾£¨²»×¼£©	
-	uint8_t RotateFlag;						//Ğ¡ÍÓÂİ±êÖ¾
-	uint8_t HpFlag;							  //0ÎŞÑª1ÓĞÑª
-	uint8_t chassis_side;					//µ×ÅÌ·½Ïò
+	uint8_t mode;							    //åº•ç›˜è¿è¡Œæ¨¡å¼
+	uint8_t gimpower_output_state;//ç­‰çº§
+	uint8_t reset_flag;						//åº•ç›˜è½¯å¤ä½æ ‡å¿—ä½
+	uint8_t LeapFlag;					  	//é£å¡æ ‡å¿—ä½
+	uint8_t length;							  //è…¿é•¿
+	uint8_t StandFlag;						//ä¸€é”®èµ·ç«‹
+	uint8_t CapLowFlag;						//ç”µå®¹ä½æ ‡å¿—ï¼ˆä¸å‡†ï¼‰	
+	uint8_t RotateFlag;						//å°é™€èºæ ‡å¿—
+	uint8_t HpFlag;							  //0æ— è¡€1æœ‰è¡€
+	uint8_t chassis_side;					//åº•ç›˜æ–¹å‘
 	uint8_t chassis_side_last;					
-	uint8_t follow_gimbal;				//¸úÍ·±êÖ¾Î»£¬0²»¸ú 1¸ú
-	uint8_t jump_mode;						//ÌøÔ¾±êÖ¾Î»£¬0ÎŞ 1×¼±¸ 2ÌøÔ¾ £¨3¶ş¼¶Ìø£©
-	uint8_t get_save;						  //´ÓÔÆÌ¨»ñÈ¡×Ô¾È±êÖ¾Î»£¬1ÎªÆô¶¯
-	uint8_t tan_flag;						  //Ì½Í·±êÖ¾Î»,1×ó 2ÓÒ
-	uint8_t dance_flag;						//ÓéÀÖÌøÎè±êÖ¾Î»
-	uint8_t lqr_switch;						//ÇĞ»»lqr²ÎÊı±êÖ¾Î»£¬±ãÓÚÉÏÆÂ
+	uint8_t follow_gimbal;				//è·Ÿå¤´æ ‡å¿—ä½ï¼Œ0ä¸è·Ÿ 1è·Ÿ
+	uint8_t jump_mode;						//è·³è·ƒæ ‡å¿—ä½ï¼Œ0æ—  1å‡†å¤‡ 2è·³è·ƒ ï¼ˆ3äºŒçº§è·³ï¼‰
+	uint8_t get_save;						  //ä»äº‘å°è·å–è‡ªæ•‘æ ‡å¿—ä½ï¼Œ1ä¸ºå¯åŠ¨
+	uint8_t tan_flag;						  //æ¢å¤´æ ‡å¿—ä½,1å·¦ 2å³
+	uint8_t dance_flag;						//å¨±ä¹è·³èˆæ ‡å¿—ä½
+	uint8_t lqr_switch;						//åˆ‡æ¢lqrå‚æ•°æ ‡å¿—ä½ï¼Œä¾¿äºä¸Šå¡
 	uint8_t cap_unfreeze;
 	chassis_follow_mode_e chassis_follow_mode;
 	chassis_follow_mode_e last_chassis_follow_mode;
-	uint8_t rotate_length_flag;		//ÄÏ¹¤Ğ¡Ó¥°æĞ¡ÍÓÂİ
+	uint8_t rotate_length_flag;		//å—å·¥å°é¹°ç‰ˆå°é™€èº
 } chassis_ctrl_t;
 
 typedef struct
 {
-	uint16_t power_limit;					//×î´ó¹¦ÂÊ
-	float chassis_power;					//µ±Ç°¹¦ÂÊ
-	uint16_t buffer_energy;				//»º³åÄÜÁ¿
-	fp32 outputpower;						  //Êä³ö¹¦ÂÊ
-	fp32 capacitance;					  	//µçÈİÈİÁ¿
+	uint16_t power_limit;					//æœ€å¤§åŠŸç‡
+	float chassis_power;					//å½“å‰åŠŸç‡
+	uint16_t buffer_energy;				//ç¼“å†²èƒ½é‡
+	fp32 outputpower;						  //è¾“å‡ºåŠŸç‡
+	fp32 capacitance;					  	//ç”µå®¹å®¹é‡
 }supercap_recv_t;
 
 typedef struct
@@ -127,16 +127,16 @@ typedef struct
 
 typedef struct
 {
-	uint8_t err;//¹ÊÕÏÀàĞÍ£º0Ê§ÄÜ£¬1Ê¹ÄÜ£¬8³¬Ñ¹£¬9Ç·Ñ¹£¬A¹ıµçÁ÷£¬BMOS¹ıÎÂ£¬Cµç»úÏßÈ¦¹ıÎÂ£¬DÍ¨ĞÅ¶ªÊ§£¬E¹ıÔØ
-	int8_t temperature;//ÎÂ¶È    1¡æ/lsb
-	int8_t tem_mos;//mosÎÂ¶È
-	int8_t tem_rotor;//ÏßÈ¦ÎÂ¶È
-	float power;//¹¦ÂÊ
-	float speed;//ËÙ¶È   dps/lsb
-	float encoder;//±àÂëÆ÷Öµ
-	float Pos;//¹Ø½Úµç»ú½Ç¶È
-	float T;//¹Ø½Úµç»ú·´À¡Á¦¾Ø
-	float W;//¹Ø½Úµç»ú×ª¶¯½ÇËÙ¶È
+	uint8_t err;//æ•…éšœç±»å‹ï¼š0å¤±èƒ½ï¼Œ1ä½¿èƒ½ï¼Œ8è¶…å‹ï¼Œ9æ¬ å‹ï¼ŒAè¿‡ç”µæµï¼ŒBMOSè¿‡æ¸©ï¼ŒCç”µæœºçº¿åœˆè¿‡æ¸©ï¼ŒDé€šä¿¡ä¸¢å¤±ï¼ŒEè¿‡è½½
+	int8_t temperature;//æ¸©åº¦    1â„ƒ/lsb
+	int8_t tem_mos;//mosæ¸©åº¦
+	int8_t tem_rotor;//çº¿åœˆæ¸©åº¦
+	float power;//åŠŸç‡
+	float speed;//é€Ÿåº¦   dps/lsb
+	float encoder;//ç¼–ç å™¨å€¼
+	float Pos;//å…³èŠ‚ç”µæœºè§’åº¦
+	float T;//å…³èŠ‚ç”µæœºåé¦ˆåŠ›çŸ©
+	float W;//å…³èŠ‚ç”µæœºè½¬åŠ¨è§’é€Ÿåº¦
 	float last_Pos;
 }joint_motor_recv;
 

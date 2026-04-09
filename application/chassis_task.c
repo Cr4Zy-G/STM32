@@ -75,7 +75,7 @@ extern uint8_t Data_Enable[8];
 fp32 L_wheel_thetal_torque=0, L_joint_thetal_torque=0;
 fp32 R_wheel_thetal_torque=0, R_joint_thetal_torque=0;
 fp32 L_wheel_psi_torque=0, L_joint_psi_torque=0, R_wheel_psi_torque=0, R_joint_psi_torque=0;
-fp32 L_wheel_x_torque = 0,R_wheel_x_torque = 0,L_wheel_yaw_torque = 0,R_wheel_yaw_torque = 0;//ÂÖÎŞ¹ØÆ½ºâÁ¦¾Ø
+fp32 L_wheel_x_torque = 0,R_wheel_x_torque = 0,L_wheel_yaw_torque = 0,R_wheel_yaw_torque = 0;//è½®æ— å…³å¹³è¡¡åŠ›çŸ©
 
 fp32 L_joint_yaw_torque = 0,  R_joint_yaw_torque = 0;
 
@@ -86,41 +86,41 @@ uint8_t success = 0;
 uint16_t safe_cnt,wait_cnt,wait_time;
 uint8_t second_jump = 0;
 uint16_t second_jump_cnt = 0;
-uint8_t cap_flag = 0;	//¸ù¾İ³¬µçÈİÁ¿¿ØÖÆ¼ÓËÙ¶È£¬0½×Ô¾1Ğ±ÆÂ
-uint16_t yaw_limit_cnt = 0;//yawÖá´ÓÒÆ¶¯Ğı×ªµ½Ô­µØĞı×ªÇĞ»»ÑÓÊ±
+uint8_t cap_flag = 0;	//æ ¹æ®è¶…ç”µå®¹é‡æ§åˆ¶åŠ é€Ÿåº¦ï¼Œ0é˜¶è·ƒ1æ–œå¡
+uint16_t yaw_limit_cnt = 0;//yawè½´ä»ç§»åŠ¨æ—‹è½¬åˆ°åŸåœ°æ—‹è½¬åˆ‡æ¢å»¶æ—¶
 
 fp32 vx_set_channel, last_vx_channel;  //remote_control
 fp32 x_pos = 0.0f, v_set = 0.0f; 			
-fp32 y_pos = 0.25f; 									//ÍÈ³¤ÆÚÍûÖµ
+fp32 y_pos = 0.25f; 									//è…¿é•¿æœŸæœ›å€¼
 fp32 yaw_pos = 0.0f, yaw_dot_pos = 0.0f;
 fp32 L_thetal_pos = 0.0f, R_thetal_pos = 0.0f,psi_pos = 0.0f;
 fp32 L_ypos = 20.0f, R_ypos = 20.0f;
-fp32 vset = 0;					//µ×ÅÌËÙ¶ÈÆÚÍûÖµ
+fp32 vset = 0;					//åº•ç›˜é€Ÿåº¦æœŸæœ›å€¼
 fp32 give_ele[4] = {0};
 fp32 x_dot_last;
 
 
 
-//ÓéÀÖ²ÎÊı
+//å¨±ä¹å‚æ•°
 fp32 dance_cnt = 0.0f;
 fp32 dance_length_cnt = 0.0f;
 fp32 dance_pos = 0.0f;
 
-uint8_t save_flag = 0;		//×Ô¾È±êÖ¾Î»
-uint16_t save_cnt = 0;		//×Ô¾ÈÊÕÍÈÊ±¼ä
-int trans_joint_cnt = 0;	//×ª±äµ½ÂÖÍÈÄ£Ê½¹ı¶É¼ÆÊıÖµ
-uint16_t rotate_cnt = 0;	//Ğ¡ÍÓÂİÉìËõÍÈ¼ÆÊ±
-fp32 rotate_offset = 0.0f;//²¹³¥ÍÈ³¤£¬ÎªÇø·ÖÉÏÏÂ·ù¶È
+uint8_t save_flag = 0;		//è‡ªæ•‘æ ‡å¿—ä½
+uint16_t save_cnt = 0;		//è‡ªæ•‘æ”¶è…¿æ—¶é—´
+int trans_joint_cnt = 0;	//è½¬å˜åˆ°è½®è…¿æ¨¡å¼è¿‡æ¸¡è®¡æ•°å€¼
+uint16_t rotate_cnt = 0;	//å°é™€èºä¼¸ç¼©è…¿è®¡æ—¶
+fp32 rotate_offset = 0.0f;//è¡¥å¿è…¿é•¿ï¼Œä¸ºåŒºåˆ†ä¸Šä¸‹å¹…åº¦
 uint8_t rotate_brake_flag = 0;
 
-uint16_t send_cnt = 0;	//can·¢ËÍÑÓÊ±
-uint8_t send_flag = 0;	//·¢ËÍÊı¾İ±êÖ¾£¬0·¢ÂÖì±£¬1·¢¹Ø½Ú12£¬2·¢¹Ø½Ú34
-uint8_t shrink_flag = 0;	//joint_stopÄ£Ê½ÏÂÏÈ»º³åºóÊÕÍÈÇĞ»»±êÖ¾Î»,0»º³å1ÊÕÍÈ
+uint16_t send_cnt = 0;	//canå‘é€å»¶æ—¶
+uint8_t send_flag = 0;	//å‘é€æ•°æ®æ ‡å¿—ï¼Œ0å‘è½®æ¯‚ï¼Œ1å‘å…³èŠ‚12ï¼Œ2å‘å…³èŠ‚34
+uint8_t shrink_flag = 0;	//joint_stopæ¨¡å¼ä¸‹å…ˆç¼“å†²åæ”¶è…¿åˆ‡æ¢æ ‡å¿—ä½,0ç¼“å†²1æ”¶è…¿
 
 uint8_t ClearFlag = 2;
 
 
-//¹¦ÂÊ
+//åŠŸç‡
 fp32 Ppre,Perr,get_power,Pmax,Ppre0,Ppre1;
 fp32 ct = 0.000001996f;
 fp32 c10 = 0.0f,c20 = 0.0f;
@@ -200,7 +200,7 @@ void chassis_task(void const *pvParameters)
 						
             //if(v_set == 0 && fabs(chassis_move.xb_dot) < 0.05f) {chassis_move.Twl = 0;chassis_move.Twr = 0;}
 						
-				    //·­µ¹×Ô¾È
+				    //ç¿»å€’è‡ªæ•‘
 //						if(chassis_ctrl_data.get_save == 1 && fabs(chassis_move.psi) > 1.30f)
 //						{
 //							save_flag = 1;
@@ -244,7 +244,7 @@ void chassis_task(void const *pvParameters)
 						v_set *= 0.5f;
 					
 						PID_calc(&Creep_speed_pid, chassis_move.xb_dot, v_set);
-						if(chassis_ctrl_data.follow_gimbal == 0)	//·Ç¸úÍ·Ä£Ê½Çå³ıpid
+						if(chassis_ctrl_data.follow_gimbal == 0)	//éè·Ÿå¤´æ¨¡å¼æ¸…é™¤pid
 							Speed_Feedback_PID_Calc(&Creep_yaw_pid, chassis_ctrl_data.dire_err*ANGLE_TO_RAD, 0, chassis_move.yaw_dot);
 						else
 						{
@@ -277,7 +277,7 @@ void chassis_task(void const *pvParameters)
 						
             Speed_Feedback_PID_Calc(&L_y_pos_speed_pid, chassis_move.Left_leg.length, (y_pos + chassis_move.L_length_offset), chassis_move.Left_leg.length_dot);
             Speed_Feedback_PID_Calc(&R_y_pos_speed_pid, chassis_move.Right_leg.length, (y_pos + chassis_move.R_length_offset), chassis_move.Right_leg.length_dot);
-						//Ğ¡ÍÓÂİÉìËõÍÈ
+						//å°é™€èºä¼¸ç¼©è…¿
 //						if(chassis_ctrl_data.rotate_length_flag == 1)
 //						{
 //							if(arm_sin_f32(rotate_cnt/100.0f) > 0)
@@ -319,14 +319,14 @@ void chassis_task(void const *pvParameters)
 							dance_length_cnt = 0;
 						}
 						
-						if(chassis_ctrl_data.tan_flag != 0)	//Ì½Í·
+						if(chassis_ctrl_data.tan_flag != 0)	//æ¢å¤´
 						{
-							if(chassis_ctrl_data.tan_flag == 1)	//×ó
+							if(chassis_ctrl_data.tan_flag == 1)	//å·¦
 							{
 								L_ypos = y_pos - TAN_OFFSET;
 								R_ypos = y_pos + TAN_OFFSET;
 							}
-							if(chassis_ctrl_data.tan_flag == 2)	//ÓÒ
+							if(chassis_ctrl_data.tan_flag == 2)	//å³
 							{
 								L_ypos = y_pos + TAN_OFFSET;
 								R_ypos = y_pos - TAN_OFFSET;
@@ -358,7 +358,7 @@ void chassis_task(void const *pvParameters)
 							v_set *= 0.5f;
 						
 						PID_calc(&Creep_speed_pid, chassis_move.xb_dot, v_set);
-						if(chassis_ctrl_data.follow_gimbal == 0)	//·Ç¸úÍ·Ä£Ê½Çå³ıpid
+						if(chassis_ctrl_data.follow_gimbal == 0)	//éè·Ÿå¤´æ¨¡å¼æ¸…é™¤pid
 							Speed_Feedback_PID_Calc(&Creep_yaw_pid, chassis_ctrl_data.dire_err*ANGLE_TO_RAD, 0, chassis_move.yaw_dot);
 						else
 						{
@@ -370,11 +370,11 @@ void chassis_task(void const *pvParameters)
             chassis_move.Twr = -Creep_speed_pid.out + Creep_yaw_pid.out;
 //            LQRCalc(&chassis_move, &chassis_ctrl_data);
         }
-				else if(chassis_move.chassis_mode == CHASSIS_SAVE)		//·­µ¹×Ô¾È£¨²âÊÔ´úÂë£¬Îª±£ÕÏ°²È«¼ÓÁËºÜ¶à²»±ØÒª²¿·Ö£©
+				else if(chassis_move.chassis_mode == CHASSIS_SAVE)		//ç¿»å€’è‡ªæ•‘ï¼ˆæµ‹è¯•ä»£ç ï¼Œä¸ºä¿éšœå®‰å…¨åŠ äº†å¾ˆå¤šä¸å¿…è¦éƒ¨åˆ†ï¼‰
 				{
 					chassis_move.lqr_mode = LQR_LIFTOFF;
 					y_pos = 0.45f;
-					//¿ÉÄâºÏÒ»ÌõºÏÊÊÇúÏß¿ØÍÈ³¤ºÍ½Ç¶È¹ØÏµ
+					//å¯æ‹Ÿåˆä¸€æ¡åˆé€‚æ›²çº¿æ§è…¿é•¿å’Œè§’åº¦å…³ç³»
 					if(fabs(chassis_move.psi) >= 1.2f && save_cnt < 500)
 					{
 						save_cnt++;
@@ -427,7 +427,7 @@ void chassis_task(void const *pvParameters)
 					chassis_move.Twl = 0;chassis_move.Twr = 0;
 					
 					
-					if(chassis_ctrl_data.get_save == 0)	//Ô¤·À²»²â
+					if(chassis_ctrl_data.get_save == 0)	//é¢„é˜²ä¸æµ‹
 					{
 						save_flag = 0;
 						chassis_move.Twl = 0;chassis_move.Twr = 0;
@@ -519,10 +519,10 @@ void ChassisCtrlSet(chassis_move_t *chassis_move_ctrl, chassis_ctrl_t * chassis_
 
     if (v_set != 0)
     {
-        x_pos = chassis_move_ctrl->chassis_KF.xhat.pData[0];	//ÓĞËÙ¶ÈÊ±£¬Î»ÒÆÉè¶¨ÖµÎª¿¨¶ûÂüÂË²¨¼ÆËã³öµÄÎ»ÒÆ£¬¼´¹Ø±ÕÎ»ÒÆ»·
+        x_pos = chassis_move_ctrl->chassis_KF.xhat.pData[0];	//æœ‰é€Ÿåº¦æ—¶ï¼Œä½ç§»è®¾å®šå€¼ä¸ºå¡å°”æ›¼æ»¤æ³¢è®¡ç®—å‡ºçš„ä½ç§»ï¼Œå³å…³é—­ä½ç§»ç¯
     }
 
-    if (v_set == 0 && last_vx_channel != 0)		//ÉÏÒ»Ê±¿ÌÉè¶¨ËÙ¶È²»Îª0£¬µ±Ç°Ê±¿ÌÉè¶¨ËÙ¶ÈÎª0£¬ÅĞ¶¨É²³µ
+    if (v_set == 0 && last_vx_channel != 0)		//ä¸Šä¸€æ—¶åˆ»è®¾å®šé€Ÿåº¦ä¸ä¸º0ï¼Œå½“å‰æ—¶åˆ»è®¾å®šé€Ÿåº¦ä¸º0ï¼Œåˆ¤å®šåˆ¹è½¦
     {
         brake_flag = 1; //brake
     }
@@ -569,7 +569,7 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 //    LQR_para[13] = 3.7333f * x3 - 0.7557f * x2 - 1.7378f * x + 0.9259f;
 
 
-    if (chassis_move_LQR->lqr_mode == LQR_NORMAL)		//LQR²ÎÊıÕı³£Ä£Ê½£¬¸÷²¿·Ö¾ùÓĞÁ¦
+    if (chassis_move_LQR->lqr_mode == LQR_NORMAL)		//LQRå‚æ•°æ­£å¸¸æ¨¡å¼ï¼Œå„éƒ¨åˆ†å‡æœ‰åŠ›
     {
 			if(chassis_move_LQR->chassis_mode == CHASSIS_WHEEL_POWER)
 			{
@@ -580,14 +580,14 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 			}
 			else if(chassis_move_LQR->chassis_mode == CHASSIS_JOINT_POWER)
 			{
-				if(chassis_ctrl_data.lqr_switch == 1 || chassis_ctrl_data.LeapFlag != 0)	//µÍµ²Î»
+				if(chassis_ctrl_data.lqr_switch == 1 || chassis_ctrl_data.LeapFlag != 0)	//ä½æŒ¡ä½
 				{
 					K11=  5.3326f,K12=  6.6127f,K13= -2.7826f,K14= -2.3901f,K15=-39.1560f,K16= -3.4646f,K17=-24.4252f,K18= -2.2399f,K19=-15.1940f,K110= -0.3818f;
 					K21=  5.3326f,K22=  6.6127f,K23=  2.7826f,K24=  2.3901f,K25=-39.1560f,K26= -3.4646f,K27=-15.1940f,K28= -0.3818f,K29=-24.4252f,K210= -2.2399f;
 					K31= -4.1773f,K32= -5.0913f,K33=-12.7737f,K34=-11.4634f,K35=-77.7171f,K36= -7.9005f,K37= 12.6386f,K38=  2.2734f,K39=-16.4502f,K310= -0.5391f;
 					K41= -4.1773f,K42= -5.0913f,K43= 12.7737f,K44= 11.4634f,K45=-77.7171f,K46= -7.9005f,K47=-16.4502f,K48= -0.5391f,K49= 12.6386f,K410=  2.2734f;
 				}
-				else	//Õı³£µ²Î»
+				else	//æ­£å¸¸æŒ¡ä½
 				{
 					K11=  6.0091f,K12=  7.2916f,K13= -2.7826f,K14= -2.3901f,K15=-40.1205f,K16= -3.5055f,K17=-24.9857f,K18= -2.2520f,K19=-15.7545f,K110= -0.3939f;
 					K21=  6.0091f,K22=  7.2916f,K23=  2.7826f,K24=  2.3901f,K25=-40.1205f,K26= -3.5055f,K27=-15.7545f,K28= -0.3939f,K29=-24.9857f,K210= -2.2520f;
@@ -596,14 +596,14 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 				}
 			}
     }
-    else if (chassis_move_LQR->lqr_mode == LQR_LIFTOFF)		//ÀëµØÄ£Ê½£¬½ö±£³ÖÍÈ°Ú½ÇÊÕÁ²
+    else if (chassis_move_LQR->lqr_mode == LQR_LIFTOFF)		//ç¦»åœ°æ¨¡å¼ï¼Œä»…ä¿æŒè…¿æ‘†è§’æ”¶æ•›
     {
 			K11=  0.0f,K12= 0.0f,K13=  0.0f,K14=  0.0f,K15=  0.0f,K16=  0.0f,K17=  0.0f,    K18=  0.0f,   K19= 0.0f,    K110=  0.0f;
 			K21=  0.0f,K22= 0.0f,K23=  0.0f,K24=  0.0f,K25=  0.0f,K26=  0.0f,K27=  0.0f,    K28=  0.0f,   K29= 0.0f,    K210=  0.0f;
 			K31=  0.0f,K32= 0.0f,K33=  0.0f,K34=  0.0f,K35=  0.0f,K36=  0.0f,K37= 13.4018f,K38=  2.3154f,K39=-15.6870f,K310= -0.4971f;
 			K41=  0.0f,K42= 0.0f,K43=  0.0f,K44=  0.0f,K45=  0.0f,K46=  0.0f,K47=-15.6870f,K48= -0.4971f,K49= 13.4018f,K410=  2.3154f;
     }
-   else if(chassis_move_LQR->lqr_mode == LQR_theta_psi)		//±£³Ö³µÌå×ËÌ¬ºÍÍÈ°Ú½ÇÊÕÁ²
+   else if(chassis_move_LQR->lqr_mode == LQR_theta_psi)		//ä¿æŒè½¦ä½“å§¿æ€å’Œè…¿æ‘†è§’æ”¶æ•›
 	 {
 			K11=  0.0f,K12= 0.0f,K13= 0.0f,K14= 0.0f,K15=      0.0f,K16=     0.0f,K17=      0.0f,K18=     0.0f,K19=      0.0f,K110=     0.0f;
 			K21=  0.0f,K22= 0.0f,K23= 0.0f,K24= 0.0f,K25=      0.0f,K26=     0.0f,K27=      0.0f,K28=     0.0f,K29=      0.0f,K210=     0.0f;
@@ -624,7 +624,7 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
 			K31=  0.0f,K32= 0.0f,K33=  0.0f,K34=  0.0f,K35=  0.0f,K36=  0.0f,K37= 13.4018f, K38=  2.3154f,K39=-15.6870f,K310= -0.4971f;
 			K41=  0.0f,K42= 0.0f,K43=  0.0f,K44=  0.0f,K45=  0.0f,K46=  0.0f,K47=  0.0f,		K48=  0.0f,		K49= 0.0f,		K410=  0.0f;
 	 }
-	 else if(chassis_move_LQR->lqr_mode == LQR_theta)		//±£³Ö³µÌå×ËÌ¬ºÍÍÈ°Ú½ÇÊÕÁ²
+	 else if(chassis_move_LQR->lqr_mode == LQR_theta)		//ä¿æŒè½¦ä½“å§¿æ€å’Œè…¿æ‘†è§’æ”¶æ•›
 	 {
 			K11=  0.0f,K12= 0.0f,K13= 0.0f,K14= 0.0f,K15= 0.0f,K16= 0.0f,K17=     0.0f,K18=     0.0f,K19=     0.0f,K110=     0.0f;
 			K21=  0.0f,K22= 0.0f,K23= 0.0f,K24= 0.0f,K25= 0.0f,K26= 0.0f,K27=     0.0f,K28=     0.0f,K29=     0.0f,K210=     0.0f;
@@ -642,9 +642,9 @@ void LQRParaSet(chassis_move_t *chassis_move_LQR)
   */
 static void ChassisInit(chassis_move_t *chassis_move_init)
 {
-    const float qq = 5.0f; //Q¾ØÕó²ÎÊı£¬¶ÔÄ£ĞÍĞÅÈÎ³Ì¶È
-    const float rv = 0.1f; //R¾ØÕó²ÎÊı£¬¶Ô²âËÙĞÅÈÎ³Ì¶È
-    const float ra = 2.5f; //R¾ØÕó²ÎÊı£¬¶Ô¼ÓËÙ¶È¼ÆĞÅÈÎ³Ì¶È
+    const float qq = 5.0f; //QçŸ©é˜µå‚æ•°ï¼Œå¯¹æ¨¡å‹ä¿¡ä»»ç¨‹åº¦
+    const float rv = 0.1f; //RçŸ©é˜µå‚æ•°ï¼Œå¯¹æµ‹é€Ÿä¿¡ä»»ç¨‹åº¦
+    const float ra = 2.5f; //RçŸ©é˜µå‚æ•°ï¼Œå¯¹åŠ é€Ÿåº¦è®¡ä¿¡ä»»ç¨‹åº¦
 
     const float A_Init[9] = {1, t, t2 / 2, 0, 1, t, 0, 0, 1};
     const float Q_Init[9] = {t5 / 20 * qq, t4 / 8 * qq, t3 / 6 * qq, t4 / 8 * qq, t3 / 3 * qq, t2 / 2 * qq, t3 / 6 * qq, t2 / 2 * qq, t * qq};
@@ -787,7 +787,7 @@ static void FivelinkInit(chassis_move_t *chassis_move_init, fp32 l1, fp32 l2)
 		vTaskDelay(1);
 			
     
-			//¹Ø½Úµç»úÆ«ÖÃ
+			//å…³èŠ‚ç”µæœºåç½®
 				chassis_move_init->Left_leg.phi1_bias	 =  2.22137484f;
         chassis_move_init->Right_leg.phi1_bias =  0.55318293f;
         chassis_move_init->Left_leg.phi4_bias	 = -1.60500014f;
@@ -829,7 +829,7 @@ static void ChassisFeedbackUpdate(chassis_move_t *chassis_move_update)
     chassis_move_update->psi = -(*(chassis_move_update->chassis_INS_angle + INS_PITCH_ADDRESS_OFFSET));
 
     //Angle between lrg and vertical direction and angular_velocity
-		//ÍÈ°Ú½ÇÒÀ¿¿»úÌå×ËÌ¬¼°phi0¼ÆËã£¬Õı¸ºĞè¸ù¾İÊµ³µ×´¿ö¸Ä±ä
+		//è…¿æ‘†è§’ä¾é æœºä½“å§¿æ€åŠphi0è®¡ç®—ï¼Œæ­£è´Ÿéœ€æ ¹æ®å®è½¦çŠ¶å†µæ”¹å˜
     chassis_move_update->L_theta_dot = -Phi0DotCal(&chassis_move_update->Left_leg) - chassis_move_update->psi_dot;
     chassis_move_update->R_theta_dot = Phi0DotCal(&chassis_move_update->Right_leg) - chassis_move_update->psi_dot;
 //    chassis_move_update->L_theta_dot = -chassis_move_update->Left_leg.phi0_dot  - chassis_move_update->psi_dot;
@@ -877,21 +877,21 @@ static void ChassisFeedbackUpdate(chassis_move_t *chassis_move_update)
 																					- chassis_move_update->Left_leg.length*cosLtheta*chassis_move_update->L_theta_dot + chassis_move_update->Right_leg.length*cosRtheta*chassis_move_update->R_theta_dot \
 																					+ (chassis_move_update->motor_chassis[0].speed + chassis_move_update->motor_chassis[1].speed) * 0.06f;
 		if(chassis_move_update->length > 0.27f && fabs(chassis_move_update->chassis_KF.xhat.pData[1]) > 1.0f) up_flag = 1;
-//¹¦ÂÊÔ¤²â
+//åŠŸç‡é¢„æµ‹
 		ina226_data.current=INA226_GetCurrent();
 //		ina226_data.power=ina226_data.current*24.0f;
 		get_power=ina226_data.current*24.0f;
 		ina226_data.power=INA226_GetPower();
 		w0 = chassis_move_update->motor_chassis[0].chassis_motor_measure->speed;
 		w1 = -chassis_move_update->motor_chassis[1].chassis_motor_measure->speed;		
-//Ê¹ÓÃ·¢ËÍµçÁ÷×ö¹¦ÂÊÄâºÏ
+//ä½¿ç”¨å‘é€ç”µæµåšåŠŸç‡æ‹Ÿåˆ
 		I0 = chassis_move_update->Twr/Torque_Constant*819.2f;
 		I1 = -chassis_move_update->Twl/Torque_Constant*819.2f;
 		
 		Ppre0 = ct*I0*w0+c10*w0*w0+c20*I0*I0;
 		Ppre1 = ct*I1*w1+c11*w1*w1+c21*I1*I1;
 		Ppre = Ppre0+Ppre1;
-//		//¹ã¹¤¾­Ñé¹«Ê½
+//		//å¹¿å·¥ç»éªŒå…¬å¼
 //		It0 = 20.0f/16384.0f*chassis_move_update->motor_chassis[0].chassis_motor_measure->current;
 //		It1 = 20.0f/16384.0f*(-chassis_move_update->motor_chassis[1].chassis_motor_measure->current);
 //		T0 = KT * It0;
@@ -908,7 +908,7 @@ static void ChassisFeedbackUpdate(chassis_move_t *chassis_move_update)
 //		Ppre = Pm0+Pm1+m10*w0*w0+m20*T0*T0+m11*w1*w1+m21*T1*T1+c;
 //		Perr = ina226_data.power - Ppre;
 		
-		//×î´ó¹¦ÂÊÉèÖÃ
+		//æœ€å¤§åŠŸç‡è®¾ç½®
 		Pmax = Robot_Status.chassis_power_limit;
 		if(chassis_ctrl_data.jump_mode == 1)
 			success = 1;
@@ -922,7 +922,7 @@ static void ChassisFeedbackUpdate(chassis_move_t *chassis_move_update)
   */
 void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 {
-	if(chassis_move_check->chassis_mode != CHASSIS_JOINT_POWER)		//×ª»»µ½ÂÖÍÈÄ£Ê½0.5sÄÚ²»»áÓÉÓÚ×ËÌ¬½øÈë±£»¤
+	if(chassis_move_check->chassis_mode != CHASSIS_JOINT_POWER)		//è½¬æ¢åˆ°è½®è…¿æ¨¡å¼0.5så†…ä¸ä¼šç”±äºå§¿æ€è¿›å…¥ä¿æŠ¤
 	{
 		trans_joint_cnt = 0;
 	}
@@ -931,9 +931,9 @@ void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 		trans_joint_cnt++;
 	}
 	
-//  if( chassis_move_check->chassis_mode == CHASSIS_JOINT_STOP)		//°åµÊºÍÂÖÍÈ½áÊø±£»¤
+//  if( chassis_move_check->chassis_mode == CHASSIS_JOINT_STOP)		//æ¿å‡³å’Œè½®è…¿ç»“æŸä¿æŠ¤
 //	{
-//		if(fabs(chassis_move_check->psi) > 0.27f)	//Ô¼15¡ã
+//		if(fabs(chassis_move_check->psi) > 0.27f)	//çº¦15Â°
 //		{
 //			if(safe_cnt >= 150)
 //			{				
@@ -956,15 +956,15 @@ void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 //		}
 //	}
 //	else 
-	if(chassis_move_check->chassis_mode == CHASSIS_JOINT_POWER && trans_joint_cnt >= 500)		//ÂÖÍÈÄ£Ê½ÏÂ±£»¤£¬½øÈëÂÖÍÈÄ£Ê½0.5sÄÚ²»»á½øÈë±£»¤
+	if(chassis_move_check->chassis_mode == CHASSIS_JOINT_POWER && trans_joint_cnt >= 500)		//è½®è…¿æ¨¡å¼ä¸‹ä¿æŠ¤ï¼Œè¿›å…¥è½®è…¿æ¨¡å¼0.5så†…ä¸ä¼šè¿›å…¥ä¿æŠ¤
 	{
-		if(fabs(chassis_move_check->psi) >= 0.20f)	//Ô¼8¡ã
+		if(fabs(chassis_move_check->psi) >= 0.20f)	//çº¦8Â°
 		{
-			if(wait_cnt > 100)		//ÔİÈëÎŞÁ¦0.5s
+			if(wait_cnt > 100)		//æš‚å…¥æ— åŠ›0.5s
 			{
 				chassis_move_check->chassis_safe = SAFE_WAIT;
 			}
-			else if(wait_cnt <= 100)		//¼ì²âµ½×ËÌ¬³¬ÏŞ½øÈëÏŞ·ù×´Ì¬
+			else if(wait_cnt <= 100)		//æ£€æµ‹åˆ°å§¿æ€è¶…é™è¿›å…¥é™å¹…çŠ¶æ€
 			{
 				chassis_move_check->chassis_safe = SAFE_BALANCE;
 				wait_cnt++;
@@ -979,7 +979,7 @@ void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 			wait_cnt = 0;
 		}
 		
-		//24Èü¼¾±£»¤²ßÂÔ
+		//24èµ›å­£ä¿æŠ¤ç­–ç•¥
 //		if(fabs(chassis_move_check->psi) >= 0.30f)
 //		{
 //			if(safe_cnt >= 1250 || chassis_move_check->Left_leg.length > 0.27f || chassis_move_check->Right_leg.length > 0.27f)
@@ -1005,26 +1005,26 @@ void ChassisSafeDetect(chassis_move_t *chassis_move_check)
 	}
 	
 	
-	if(chassis_move_check->chassis_safe == SAFE_ZERO_FORCE) //ÈôÑªÁ¿ÎªÁãÍ¬Ñù½øÈëÎŞÁ¦±£»¤£¬2025Èü¼¾¹Ø½Úµç»úÓëµ×ÅÌÍ¨µç±£³ÖÒ»ÖÂ£¬ÎŞĞè´Ë²¿·Ö//|| chassis_ctrl_data.HpFlag == 1		
+	if(chassis_move_check->chassis_safe == SAFE_ZERO_FORCE) //è‹¥è¡€é‡ä¸ºé›¶åŒæ ·è¿›å…¥æ— åŠ›ä¿æŠ¤ï¼Œ2025èµ›å­£å…³èŠ‚ç”µæœºä¸åº•ç›˜é€šç”µä¿æŒä¸€è‡´ï¼Œæ— éœ€æ­¤éƒ¨åˆ†//|| chassis_ctrl_data.HpFlag == 1		
 	{
-		if(save_flag == 0)		//±êÖ¾Î»²»ÎªÁã½øÈë×Ô¾È×´Ì¬
+		if(save_flag == 0)		//æ ‡å¿—ä½ä¸ä¸ºé›¶è¿›å…¥è‡ªæ•‘çŠ¶æ€
       chassis_move_check->chassis_mode = CHASSIS_SAFE;
 		else
 			chassis_move_check->chassis_mode = CHASSIS_SAVE;
 	}
-	else if(chassis_move_check->chassis_safe == SAFE_WAIT && wait_time <= 500)	//×°ËÀ²ßÂÔ
+	else if(chassis_move_check->chassis_safe == SAFE_WAIT && wait_time <= 500)	//è£…æ­»ç­–ç•¥
 	{
 		chassis_move_check->chassis_mode = CHASSIS_SAFE;
 		wait_time++;
 	}
-	else if(chassis_move_check->chassis_safe == SAFE_WAIT && wait_time > 500)		//×°ËÀ0.5sºó»Ö¸´ÓĞÁ¦Ä£Ê½
+	else if(chassis_move_check->chassis_safe == SAFE_WAIT && wait_time > 500)		//è£…æ­»0.5såæ¢å¤æœ‰åŠ›æ¨¡å¼
 	{
 		chassis_move_check->chassis_mode = CHASSIS_JOINT_POWER;
 		chassis_move_check->chassis_safe = SAFE_NULL;
 		wait_time = 0;
 	}
 	
-//µ×ÅÌµç»ú¶ªÊ§½øÈëÎŞÁ¦Ä£Ê½£¬Çå³ıÎ»ÒÆ»·
+//åº•ç›˜ç”µæœºä¸¢å¤±è¿›å…¥æ— åŠ›æ¨¡å¼ï¼Œæ¸…é™¤ä½ç§»ç¯
 	if(chassis_move.chassis_mode == CHASSIS_JOINT_POWER && (lost_count[CAN_M3508_CHASSIS_WHEEL_1] >= 10 || lost_count[CAN_M3508_CHASSIS_WHEEL_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_1] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_2] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_3] >= 10 || lost_count[CAN_DM8009P_CHASSIS_JOINT_4] >= 10))
 	{
 		chassis_move_check->chassis_mode = CHASSIS_ZERO_FORCE;
@@ -1062,7 +1062,7 @@ void VMCDataCalc(chassis_move_t *chassis_move_data, fp32 L_PID_Fy, fp32 R_PID_Fy
     L_PID_Fy += Gravity_offset * cosLalpha;	
     R_PID_Fy += Gravity_offset * cosRalpha;
 
-	//Õı·´Á½ÖÖ·½ÏòVMC½âËã
+	//æ­£åä¸¤ç§æ–¹å‘VMCè§£ç®—
 //	chassis_move_data->LFx = Fpl * cosLalpha - L_PID_Fy * sinLalpha;
 //	chassis_move_data->LFy = -Fpl * sinLalpha + L_PID_Fy * cosLalpha;
 //	chassis_move_data->RFx = Fpr * cosRalpha + R_PID_Fy * sinRalpha;
@@ -1078,10 +1078,10 @@ void VMCDataCalc(chassis_move_t *chassis_move_data, fp32 L_PID_Fy, fp32 R_PID_Fy
 * @param[in]         chassis_move_t:"chassis_move".Chassis control struct
   * @retval         void
   */
-//µ×ÅÌµç»úĞÅºÅ·¢ËÍº¯Êı£¬ÓÉÓÚµ¥µç»ú¿ØÖÆ½µÆµ½«ÆäÒÆÖ²ÖÁµ¥¶ÀÈÎÎñÄÚ£¬ºóĞø¸ÄÎªÒ»ÍÏËÄ³ÌĞò¿É¼ÌĞø·ÅÖÁÖ÷Ñ­»·
+//åº•ç›˜ç”µæœºä¿¡å·å‘é€å‡½æ•°ï¼Œç”±äºå•ç”µæœºæ§åˆ¶é™é¢‘å°†å…¶ç§»æ¤è‡³å•ç‹¬ä»»åŠ¡å†…ï¼Œåç»­æ”¹ä¸ºä¸€æ‹–å››ç¨‹åºå¯ç»§ç»­æ”¾è‡³ä¸»å¾ªç¯
 void ChassisMotoSend(chassis_move_t *chassis_move)
 {
-if(chassis_ctrl_data.reset_flag == 1)	//ÈíÖØÆô
+if(chassis_ctrl_data.reset_flag == 1)	//è½¯é‡å¯
 	{
 		CAN_cmd_joint_1(0.0f, 0.0f);
 		vTaskDelay(1);
@@ -1093,7 +1093,7 @@ if(chassis_ctrl_data.reset_flag == 1)	//ÈíÖØÆô
 		NVIC_SystemReset();
 		
 	}
-		if(send_cnt >= 1 && send_flag != 0)	//·¢ËÍ¼ä¸ôµ½´ï1msÇÒÎª·¢ËÍ¹Ø½Úµç»úÄ£Ê½Ê±
+		if(send_cnt >= 1 && send_flag != 0)	//å‘é€é—´éš”åˆ°è¾¾1msä¸”ä¸ºå‘é€å…³èŠ‚ç”µæœºæ¨¡å¼æ—¶
 		{
 			if(chassis_move->Left_leg.motor_rx[1].err == 0)
 			{
@@ -1200,15 +1200,15 @@ if(chassis_ctrl_data.reset_flag == 1)	//ÈíÖØÆô
 		}
 
 		
-		//¹¦ÂÊ¿ØÖÆ
+		//åŠŸç‡æ§åˆ¶
 		if(Ppre > Pmax)
 		{
-			//¼ÆËãµÈ±ÈÀıËõ·ÅÁ½ÂÖ¹¦ÂÊ£¬ÇóµÃÁ½ÂÖ×î´ó¹¦ÂÊ£¬ºÍÎªPmax£¬·´½â·¢ËÍµçÁ÷×î´óÖµ£¬µÃÅ¤¾Ø×î´óÖµ£¬¼õÈ¥Æ½ºâ±ØĞëÅ¤¾Ø£¬¶ÔyawºÍxÅ¤¾ØµÈ±ÈÀıÏŞÖÆ
-			fp32 A0,B0,A1,B1;	//½âËã¹«Ê½µÄÁ½²¿·Ö
-			fp32 k0,k1;				//Ëõ·ÅÏµÊı
+			//è®¡ç®—ç­‰æ¯”ä¾‹ç¼©æ”¾ä¸¤è½®åŠŸç‡ï¼Œæ±‚å¾—ä¸¤è½®æœ€å¤§åŠŸç‡ï¼Œå’Œä¸ºPmaxï¼Œåè§£å‘é€ç”µæµæœ€å¤§å€¼ï¼Œå¾—æ‰­çŸ©æœ€å¤§å€¼ï¼Œå‡å»å¹³è¡¡å¿…é¡»æ‰­çŸ©ï¼Œå¯¹yawå’Œxæ‰­çŸ©ç­‰æ¯”ä¾‹é™åˆ¶
+			fp32 A0,B0,A1,B1;	//è§£ç®—å…¬å¼çš„ä¸¤éƒ¨åˆ†
+			fp32 k0,k1;				//ç¼©æ”¾ç³»æ•°
 			fp32 Twheel0 = L_wheel_x_torque + L_wheel_yaw_torque;
 			fp32 Twheel1 = R_wheel_x_torque + R_wheel_yaw_torque;
-			//½«µçÁ÷ÊÓÎªÎ´ÖªÁ¿£¬ÓÉ¹¦ÂÊÄæ½âµçÁ÷´óĞ¡
+			//å°†ç”µæµè§†ä¸ºæœªçŸ¥é‡ï¼Œç”±åŠŸç‡é€†è§£ç”µæµå¤§å°
 			a0 = c20;
 			a1 = c21;
 			b0 = ct * w0;
@@ -1239,24 +1239,24 @@ if(chassis_ctrl_data.reset_flag == 1)	//ÈíÖØÆô
 				Icmd1 = A1 - B1;
 				T1 = (Icmd1 + Start_Current) * Torque_Constant / 819.2f;
 			}
-			//£¨·ÇÆ½ºâÁ¦¾Ø£©Ëõ·ÅÏµÊı = £¨×î´óÁ¦¾Ø - £¨µ±Ç°Á¦¾Ø - ·ÇÆ½ºâÁ¦¾Ø£©£© / ·ÇÆ½ºâÁ¦¾Ø
+			//ï¼ˆéå¹³è¡¡åŠ›çŸ©ï¼‰ç¼©æ”¾ç³»æ•° = ï¼ˆæœ€å¤§åŠ›çŸ© - ï¼ˆå½“å‰åŠ›çŸ© - éå¹³è¡¡åŠ›çŸ©ï¼‰ï¼‰ / éå¹³è¡¡åŠ›çŸ©
 			k0 = (T0 - (chassis_move->Twr - Twheel0)) / Twheel0;
 			k1 = (T1 - (chassis_move->Twl - Twheel1)) / Twheel1;
-			if(k0 < 0 || k1 < 0)	//¼´×î´óÁ¦¾Ø²»×ãÒÔÎ¬³ÖÆ½ºâ
+			if(k0 < 0 || k1 < 0)	//å³æœ€å¤§åŠ›çŸ©ä¸è¶³ä»¥ç»´æŒå¹³è¡¡
 			{
-				//½øÈëÎŞÁ¦Ä£Ê½
+				//è¿›å…¥æ— åŠ›æ¨¡å¼
 			}
 			else
 			{
-				if(k0 > k1)	//Á½ÂÖ·ÇÆ½ºâÁ¦¾Ø³ËÒ»¸öÏàÍ¬µÄ½ÏĞ¡µÄÏµÊı
+				if(k0 > k1)	//ä¸¤è½®éå¹³è¡¡åŠ›çŸ©ä¹˜ä¸€ä¸ªç›¸åŒçš„è¾ƒå°çš„ç³»æ•°
 					k0 = k1;
-				//Ëõ·ÅÁ¦¾Ø
+				//ç¼©æ”¾åŠ›çŸ©
 //				chassis_move->Twr = chassis_move->Twr - Twheel0 + k0*Twheel0;
 //				chassis_move->Twl = chassis_move->Twl - Twheel1 + k0*Twheel1;
 			}
 		}
 		
-		if(send_cnt >= 1 && send_flag == 0)	//·¢Éä¼ä¸ô´óÓÚ1msÇÒÎª·¢ËÍÂÖì±Ä£Ê½
+		if(send_cnt >= 1 && send_flag == 0)	//å‘å°„é—´éš”å¤§äº1msä¸”ä¸ºå‘é€è½®æ¯‚æ¨¡å¼
 		{
 			if(chassis_move->Twl > 0.0f && chassis_move->Twr > 0.0f)				{CAN_cmd_chassis( Start_Current + chassis_move->Twr / Torque_Constant * 819.2f, -Start_Current-chassis_move->Twl / Torque_Constant * 819.2f);}
 			else if(chassis_move->Twl < 0.0f && chassis_move->Twr > 0.0f)		{CAN_cmd_chassis( Start_Current + chassis_move->Twr / Torque_Constant * 819.2f,  Start_Current-chassis_move->Twl / Torque_Constant * 819.2f);}
@@ -1266,8 +1266,8 @@ if(chassis_ctrl_data.reset_flag == 1)	//ÈíÖØÆô
 			send_flag = 1;
 		}
 
-//		CAN_cmd_chassis(0, 0);								//ÎŞÁ¦µ÷ÊÔÊ±Ê¹ÓÃ
-//		CAN_cmd_chassis(run_ele[0], run_ele[1]);		//ÅÜºÏÂÖ×ÓÊ±Ê¹ÓÃ
+//		CAN_cmd_chassis(0, 0);								//æ— åŠ›è°ƒè¯•æ—¶ä½¿ç”¨
+//		CAN_cmd_chassis(run_ele[0], run_ele[1]);		//è·‘åˆè½®å­æ—¶ä½¿ç”¨
 }
 
 
@@ -1493,12 +1493,12 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				{
 					chassis_move.MaxSpeed = NORMAL_MAX_CHASSIS_SPEED_X;
 				}
-				else if(chassis_ctrl_data.LeapFlag != 0)	//·ÉÆÂ
+				else if(chassis_ctrl_data.LeapFlag != 0)	//é£å¡
 				{
 //					chassis_move.MaxSpeed = NORMAL_MAX_CHASSIS_SPEED_X;
 					chassis_move.MaxSpeed = 3.0f;
 				}
-				//¸ù¾İÖ§³ÖÁ¦ÅĞ¶ÏÀëµØ×´Ì¬
+				//æ ¹æ®æ”¯æŒåŠ›åˆ¤æ–­ç¦»åœ°çŠ¶æ€
 				if (chassis_jump_mode->L_supporting_force < 30.0f && chassis_jump_mode->R_supporting_force < 30.0f)
         {
            chassis_move.lqr_mode = LQR_LIFTOFF;
@@ -1521,7 +1521,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 					if(chassis_jump_mode->length > 0.15f && (chassis_move.lqr_mode_last == LQR_LIFTOFF || chassis_move.lqr_mode_last == LQR_LEFT_LIFTOFF || chassis_move.lqr_mode_last == LQR_RIGHT_LIFTOFF)) buffer_flag = 2;
 					else buffer_flag = 0;
 				}
-				if(buffer_flag == 1)	//ÀëµØ
+				if(buffer_flag == 1)	//ç¦»åœ°
 				{
 					L_y_pos_speed_pid.kp = Y_POS_PID_KP;
 					L_y_pos_speed_pid.kd = -300.0f;
@@ -1532,7 +1532,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 					L_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 					R_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 				}
-				else if(buffer_flag == 2)	//ÀëµØÇĞ»»ÖÁÕı³£
+				else if(buffer_flag == 2)	//ç¦»åœ°åˆ‡æ¢è‡³æ­£å¸¸
 				{
 					R_y_pos_speed_pid.kd = -300.0f;
 					L_y_pos_speed_pid.kd = -300.0f;
@@ -1543,7 +1543,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 					R_y_pos_speed_pid.max_out = 300.0f;
 					L_y_pos_speed_pid.max_out = 300.0f;
 				}
-				else if(buffer_flag == 0)	//Õı³£
+				else if(buffer_flag == 0)	//æ­£å¸¸
 				{
 					L_y_pos_speed_pid.kp = Y_POS_PID_KP;
 					L_y_pos_speed_pid.kd = -Y_POS_PID_KD;
@@ -1554,7 +1554,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 					L_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 					R_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 				}
-				else if(buffer_flag == 3)	//×óÍÈÀëµØ
+				else if(buffer_flag == 3)	//å·¦è…¿ç¦»åœ°
 				{
 					L_y_pos_speed_pid.kp = Y_POS_PID_KP;
 					L_y_pos_speed_pid.kd = -300.0f;
@@ -1565,7 +1565,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 					L_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 					R_y_pos_speed_pid.max_out = Y_POS_PID_MAX_OUT;
 				}
-				else if(buffer_flag == 4)	//ÓÒÍÈÀëµØ
+				else if(buffer_flag == 4)	//å³è…¿ç¦»åœ°
 				{
 					L_y_pos_speed_pid.kp = Y_POS_PID_KP;
 					L_y_pos_speed_pid.kd = -Y_POS_PID_KD;
@@ -1579,18 +1579,18 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				
 				chassis_move.lqr_mode_last = chassis_move.lqr_mode;
     }
-    else if (chassis_jump_mode->jump_mode == JUMP_CONSTANT)	//¼ÓËÙ
+    else if (chassis_jump_mode->jump_mode == JUMP_CONSTANT)	//åŠ é€Ÿ
     {
 			
 //				if(chassis_jump_mode->chassis_KF.xhat.pData[1] > 0.5f)
 //					y_pos = 0.14f;
 			if(abs(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_BACK) < 1000)
 			{
-        v_set = -2.0f;	//ÖúÅÜËÙ¶È
+        v_set = -2.0f;	//åŠ©è·‘é€Ÿåº¦
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
 			}
     }
-    else if (chassis_jump_mode->jump_mode == JUMP_READY) //ÊÕÍÈ
+    else if (chassis_jump_mode->jump_mode == JUMP_READY) //æ”¶è…¿
     {
         y_pos = 0.14f;
         speed_feedback_PID_clear(&L_y_pos_speed_pid);
@@ -1613,7 +1613,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				x_pos = chassis_move.chassis_KF.xhat.pData[0];
         //x_pos -= chassis_ctrl_data.vx_set; //ready
     }
-    else if (chassis_jump_mode->jump_mode == JUMP_STRETCH)	//ÆğÌø
+    else if (chassis_jump_mode->jump_mode == JUMP_STRETCH)	//èµ·è·³
     {
 				v_set = chassis_move.chassis_KF.xhat.pData[1];
         y_pos = 0.34f;
@@ -1639,7 +1639,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
         x_pos = chassis_move.chassis_KF.xhat.pData[0];
 
     }
-    else if (chassis_jump_mode->jump_mode == JUMP_SHRINK)	//ÊÕÍÈ
+    else if (chassis_jump_mode->jump_mode == JUMP_SHRINK)	//æ”¶è…¿
     {
         y_pos = 0.14f;
         speed_feedback_PID_clear(&L_y_pos_speed_pid);
@@ -1661,7 +1661,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 
         x_pos = chassis_move.chassis_KF.xhat.pData[0];
     }
-    else if (chassis_jump_mode->jump_mode == JUMP_LANDING)	//ÂäµØ»º³å
+    else if (chassis_jump_mode->jump_mode == JUMP_LANDING)	//è½åœ°ç¼“å†²
     {
         y_pos = 0.20f;
         L_y_pos_speed_pid.kp = 900.0f;
@@ -1698,7 +1698,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 				R_thetal_pos = 0.0f;
 				chassis_jump_mode->lqr_mode = LQR_NORMAL;
 		}
-		else if (chassis_jump_mode->jump_mode == JUMP_STRETCH_2)	//¶ş´ÎÆğÌø
+		else if (chassis_jump_mode->jump_mode == JUMP_STRETCH_2)	//äºŒæ¬¡èµ·è·³
     {
 				v_set = chassis_move.chassis_KF.xhat.pData[1];
         y_pos = 0.37f;
@@ -1724,7 +1724,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
         x_pos = chassis_move.chassis_KF.xhat.pData[0];
 
     }
-    else if (chassis_jump_mode->jump_mode == JUMP_SHRINK_2)	//¶ş´ÎÊÕÍÈ
+    else if (chassis_jump_mode->jump_mode == JUMP_SHRINK_2)	//äºŒæ¬¡æ”¶è…¿
     {
         y_pos = 0.10f;
         speed_feedback_PID_clear(&L_y_pos_speed_pid);
@@ -1746,7 +1746,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 
         x_pos = chassis_move.chassis_KF.xhat.pData[0];
     }
-    else if (chassis_jump_mode->jump_mode == JUMP_LANDING_2)	//ÂäµØ»º³å
+    else if (chassis_jump_mode->jump_mode == JUMP_LANDING_2)	//è½åœ°ç¼“å†²
     {
         y_pos = 0.20f;
         L_y_pos_speed_pid.kp = 700.0f;
@@ -1774,7 +1774,7 @@ void JumpModeCtrl(chassis_move_t *chassis_jump_mode)
 void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 {
 		fp32 L_joint_x_torque=0,R_joint_x_torque=0;
-//		fp32 L_wheel_x_torque = 0,R_wheel_x_torque = 0,L_wheel_yaw_torque = 0,R_wheel_yaw_torque = 0;//ÂÖÎŞ¹ØÆ½ºâÁ¦¾Ø
+//		fp32 L_wheel_x_torque = 0,R_wheel_x_torque = 0,L_wheel_yaw_torque = 0,R_wheel_yaw_torque = 0;//è½®æ— å…³å¹³è¡¡åŠ›çŸ©
 		L_wheel_psi_torque=0, L_joint_psi_torque=0, R_wheel_psi_torque=0, R_joint_psi_torque=0;
 //		fp32 L_joint_yaw_torque = 0,  R_joint_yaw_torque = 0;
 		fp32 yaw_speed_limit;
@@ -1795,17 +1795,17 @@ void LQRCalc(chassis_move_t *chassis_move_LQR, chassis_ctrl_t *chassis_ctrl_LQR)
 		float yaw_pos_error = chassis_move_LQR->yaw - yaw_pos;
 		float yaw_dot_pos_error = chassis_move_LQR->yaw_dot - yaw_dot_pos;
 		float speed_error = chassis_move_LQR->chassis_KF.xhat.pData[1]-v_set;
-		if(chassis_ctrl_data.LeapFlag != 0)//·ÉÆÂ
+		if(chassis_ctrl_data.LeapFlag != 0)//é£å¡
 			abs_limit(&speed_error, 0.8f);
 		else
-			abs_limit(&speed_error, 1.4f);	//½×Ô¾³Ì¶È
-		if(chassis_ctrl_data.cap_unfreeze == 1)//°´ÏÂcÇĞ»»Ğ±ÆÂ
+			abs_limit(&speed_error, 1.4f);	//é˜¶è·ƒç¨‹åº¦
+		if(chassis_ctrl_data.cap_unfreeze == 1)//æŒ‰ä¸‹cåˆ‡æ¢æ–œå¡
 			abs_limit(&speed_error, 0.7f);
-		if(cap.capacitance <= 0.20f && cap_flag == 0) //³¬µçÈİÁ¿µÍ×Ô¶¯ÇĞ»»Ğ±ÆÂ
+		if(cap.capacitance <= 0.20f && cap_flag == 0) //è¶…ç”µå®¹é‡ä½è‡ªåŠ¨åˆ‡æ¢æ–œå¡
 		{
 			cap_flag = 1;	
 		}
-		else if(cap_flag == 1 && cap.capacitance > 0.40f)//20~40Îª»º³åÇø
+		else if(cap_flag == 1 && cap.capacitance > 0.40f)//20~40ä¸ºç¼“å†²åŒº
 			cap_flag = 0;
 		if(cap_flag == 1)
 			abs_limit(&speed_error, 0.7f);
@@ -1914,7 +1914,7 @@ void Chassis_setmode(chassis_ctrl_t * chassis_ctrl_data)
 		}
 		else chassis_ctrl_data->chassis_follow_mode = CHASSIS_MOVING;
 		
-		//Ğ¡ÍÓÂİ½áÊøÇå³ıÎ»ÒÆ»·
+		//å°é™€èºç»“æŸæ¸…é™¤ä½ç§»ç¯
 		if(chassis_ctrl_data->last_chassis_follow_mode == CHASSIS_ROTATING && chassis_ctrl_data->chassis_follow_mode != CHASSIS_ROTATING)
 		{
 			 x_pos = chassis_move.chassis_KF.xhat.pData[0];
@@ -2045,7 +2045,7 @@ void Chassis_follow_gimbal(chassis_move_t *chassis_move_follow, chassis_ctrl_t *
     }
 }
 
-//MPCÔ¤²â
+//MPCé¢„æµ‹
 void ModelPredictGetState(chassis_move_t* chassis_get_state, model_predict_t* mp_state)
 {
 	mp_state->StateNow[0] = -chassis_get_state->chassis_KF.xhat.pData[0];

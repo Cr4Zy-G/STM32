@@ -851,14 +851,14 @@ ARM Macro Assembler    Page 14
 
               00002000 
               00000000 
-Command Line: --debug --xref --diag_suppress=9931,A1950W --cpu=Cortex-M4.fp.sp 
---depend=chasis_demo\startup_stm32f407xx.d -ochasis_demo\startup_stm32f407xx.o 
--I..\Inc -I../Inc -I.\RTE\_Chasis_Demo -IE:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0
-\Include -IE:\Keil5\ARM\PACK\ARM\CMSIS-DSP\1.15.0\PrivateInclude -IE:\Keil5\ARM
-\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include -IE:\Keil5\ARM\PACK\Keil\STM32F4xx_DFP
-\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include --predefine="__UVISION_VERSIO
-N SETA 538" --predefine="_RTE_ SETA 1" --predefine="STM32F407xx SETA 1" --prede
-fine="_RTE_ SETA 1" --list=startup_stm32f407xx.lst startup_stm32f407xx.s
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M4.fp --depend=c
+hasis_demo\startup_stm32f407xx.d -ochasis_demo\startup_stm32f407xx.o -I..\Inc -
+I../Inc -I.\RTE\_Chasis_Demo -IF:\STM32\Keil\ARM\CMSIS-DSP\1.14.4\Include -IF:\
+STM32\Keil\ARM\CMSIS-DSP\1.14.4\PrivateInclude -IF:\STM32\Keil\ARM\CMSIS\5.4.0\
+CMSIS\Core\Include -IF:\STM32\Keil\Keil\STM32F4xx_DFP\2.12.0\Drivers\CMSIS\Devi
+ce\ST\STM32F4xx\Include --predefine="__UVISION_VERSION SETA 526" --predefine="_
+RTE_ SETA 1" --predefine="STM32F407xx SETA 1" --list=startup_stm32f407xx.lst st
+artup_stm32f407xx.s
 
 
 

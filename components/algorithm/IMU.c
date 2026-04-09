@@ -2,9 +2,9 @@
 #include "mytype.h"
 #include "math.h"
 static float q0q1,q0q2,q1q1,q1q3,q2q2,q2q3,q3q3,q1q2,q0q3;//q0q0,
-float att_matrix[3][3]; //±ØĞëÓÉ×ËÌ¬½âËãËã³ö¸Ã¾ØÕó
+float att_matrix[3][3]; //å¿…é¡»ç”±å§¿æ€è§£ç®—ç®—å‡ºè¯¥çŸ©é˜µ
 static float vec_err[VEC_XYZ];
-static float vec_err_i[VEC_XYZ];//Îó²î»ı·Ö
+static float vec_err_i[VEC_XYZ];//è¯¯å·®ç§¯åˆ†
 static u16 reset_cnt;
 static float imu_reset_val;	
 u8 G_reset=1;
@@ -19,9 +19,9 @@ _imu_st imu_data =  {1,0,0,0,
 
 #define USE_LENGTH_LIM
 
-/*²Î¿¼×ø±ê£¬¶¨ÒåÎªANO×ø±ê*
+/*å‚è€ƒåæ ‡ï¼Œå®šä¹‰ä¸ºANOåæ ‡*
 
-¸©ÊÓ£¬»úÍ··½ÏòÎªxÕı·½Ïò
+ä¿¯è§†ï¼Œæœºå¤´æ–¹å‘ä¸ºxæ­£æ–¹å‘
      +x
      |
  +y--|--
@@ -35,9 +35,9 @@ void IMU_update(float dT,float gyr[VEC_XYZ], s32 acc[VEC_XYZ],_imu_st *imu)
 //	const float kmp = 0.1f;
 	
 	static float kp_use = 0.2f,ki_use = 0.05f;
-	float acc_norm_l,acc_norm_l_recip,q_norm_l;//¼ÓËÙ¶ÈÏòÁ¿Ä£
-	float acc_norm[VEC_XYZ];//µ¥Î»»¯ºóµÄ¼ÓËÙ¶È
-	float d_angle[VEC_XYZ];//ÂË²¨ºóµÄ½ÇËÙ¶È
+	float acc_norm_l,acc_norm_l_recip,q_norm_l;//åŠ é€Ÿåº¦å‘é‡æ¨¡
+	float acc_norm[VEC_XYZ];//å•ä½åŒ–åçš„åŠ é€Ÿåº¦
+	float d_angle[VEC_XYZ];//æ»¤æ³¢åçš„è§’é€Ÿåº¦
 	
 //		q0q0 = imu->w * imu->w;							
 		q0q1 = imu->w * imu->x;
@@ -48,39 +48,39 @@ void IMU_update(float dT,float gyr[VEC_XYZ], s32 acc[VEC_XYZ],_imu_st *imu)
 		q2q3 = imu->y * imu->z;
 		q3q3 = imu->z * imu->z;
 		q1q2 = imu->x * imu->y;
-		q0q3 = imu->w * imu->z;//¼ÆËãËÄÔªÊı³Ë»ı£¬±ãÓÚºóĞøµ÷ÓÃ
+		q0q3 = imu->w * imu->z;//è®¡ç®—å››å…ƒæ•°ä¹˜ç§¯ï¼Œä¾¿äºåç»­è°ƒç”¨
 	
 		for(u8 i = 0;i<3;i++)
 		{			
-			imu->gra_acc[i] = acc[i];//¼ÓËÙ¶ÈÊı¾İ±£´æÔÚ½á¹¹Ìå
+			imu->gra_acc[i] = acc[i];//åŠ é€Ÿåº¦æ•°æ®ä¿å­˜åœ¨ç»“æ„ä½“
 		}
  
-		acc_norm_l_recip = my_sqrt_reciprocal(my_pow(imu->gra_acc[X]) + my_pow(imu->gra_acc[Y]) + my_pow(imu->gra_acc[Z]));//¼ÆËã¼ÓËÙ¶ÈÏòÁ¿Ä£µÄµ¹Êı
+		acc_norm_l_recip = my_sqrt_reciprocal(my_pow(imu->gra_acc[X]) + my_pow(imu->gra_acc[Y]) + my_pow(imu->gra_acc[Z]));//è®¡ç®—åŠ é€Ÿåº¦å‘é‡æ¨¡çš„å€’æ•°
 		acc_norm_l = safe_div(1,acc_norm_l_recip,0);
 		
-		// ¼ÓËÙ¶È¼ÆµÄ¶ÁÊıµ¥Î»»¯¡£
+		// åŠ é€Ÿåº¦è®¡çš„è¯»æ•°å•ä½åŒ–ã€‚
 		for(u8 i = 0;i<3;i++)
 		{
-			acc_norm[i] = imu->gra_acc[i] *acc_norm_l_recip;//ÈıÖá·ÖÁ¿³ıÒÔÄ£³¤
+			acc_norm[i] = imu->gra_acc[i] *acc_norm_l_recip;//ä¸‰è½´åˆ†é‡é™¤ä»¥æ¨¡é•¿
 		}
 		
-	//ËÄÔªÊı±íÊ¾µÄĞı×ª¾ØÕóµÚÒ»ÁĞ
-	// ÔØÌå×ø±êÏÂµÄx·½ÏòÏòÁ¿£¬µ¥Î»»¯¡£
+	//å››å…ƒæ•°è¡¨ç¤ºçš„æ—‹è½¬çŸ©é˜µç¬¬ä¸€åˆ—
+	// è½½ä½“åæ ‡ä¸‹çš„xæ–¹å‘å‘é‡ï¼Œå•ä½åŒ–ã€‚
     att_matrix[0][0] = imu->x_vec[X] = 1 - (2*q2q2 + 2*q3q3);
     att_matrix[0][1] = imu->x_vec[Y] = 2*q1q2 - 2*q0q3;
     att_matrix[0][2] = imu->x_vec[Z] = 2*q1q3 + 2*q0q2;
-	//ËÄÔªÊı±íÊ¾µÄĞı×ª¾ØÕóµÚ¶şÁĞ		
-	// ÔØÌå×ø±êÏÂµÄy·½ÏòÏòÁ¿£¬µ¥Î»»¯¡£
+	//å››å…ƒæ•°è¡¨ç¤ºçš„æ—‹è½¬çŸ©é˜µç¬¬äºŒåˆ—		
+	// è½½ä½“åæ ‡ä¸‹çš„yæ–¹å‘å‘é‡ï¼Œå•ä½åŒ–ã€‚
     att_matrix[1][0] = imu->y_vec[X] = 2*q1q2 + 2*q0q3;
     att_matrix[1][1] = imu->y_vec[Y] = 1 - (2*q1q1 + 2*q3q3);
     att_matrix[1][2] = imu->y_vec[Z] = 2*q2q3 - 2*q0q1;
-	//ËÄÔªÊı±íÊ¾µÄĞı×ª¾ØÕóµÚÈıÁĞ
-	// ÔØÌå×ø±êÏÂµÄz·½ÏòÏòÁ¿£¨µÈĞ§ÖØÁ¦ÏòÁ¿¡¢ÖØÁ¦¼ÓËÙ¶ÈÏòÁ¿£©£¬µ¥Î»»¯¡£
+	//å››å…ƒæ•°è¡¨ç¤ºçš„æ—‹è½¬çŸ©é˜µç¬¬ä¸‰åˆ—
+	// è½½ä½“åæ ‡ä¸‹çš„zæ–¹å‘å‘é‡ï¼ˆç­‰æ•ˆé‡åŠ›å‘é‡ã€é‡åŠ›åŠ é€Ÿåº¦å‘é‡ï¼‰ï¼Œå•ä½åŒ–ã€‚
     att_matrix[2][0] = imu->z_vec[X] = 2*q1q3 - 2*q0q2;
     att_matrix[2][1] = imu->z_vec[Y] = 2*q2q3 + 2*q0q1;
     att_matrix[2][2] = imu->z_vec[Z] = 1 - (2*q1q1 + 2*q2q2);
 		  				
-    // ²âÁ¿ÖµÓëµÈĞ§ÖØÁ¦ÏòÁ¿µÄ²æ»ı(¼ÆËãÏòÁ¿Îó²î),Ğı×ª¾ØÕóµÚÈıÁĞ
+    // æµ‹é‡å€¼ä¸ç­‰æ•ˆé‡åŠ›å‘é‡çš„å‰ç§¯(è®¡ç®—å‘é‡è¯¯å·®),æ—‹è½¬çŸ©é˜µç¬¬ä¸‰åˆ—
     vec_err[X] =  (acc_norm[Y] * imu->z_vec[Z] - imu->z_vec[Y] * acc_norm[Z]);
     vec_err[Y] = -(acc_norm[X] * imu->z_vec[Z] - imu->z_vec[X] * acc_norm[Z]);
     vec_err[Z] = -(acc_norm[Y] * imu->z_vec[X] - imu->z_vec[Y] * acc_norm[X]);
@@ -92,11 +92,11 @@ void IMU_update(float dT,float gyr[VEC_XYZ], s32 acc[VEC_XYZ],_imu_st *imu)
 			{
 				vec_err[X] = vec_err[Y] = vec_err[Z] = 0;
 			}
-		//Îó²î»ı·Ö
+		//è¯¯å·®ç§¯åˆ†
 			vec_err_i[i] +=  LIMIT(vec_err[i],-0.1f,0.1f) *dT *ki_use;
 
 		
-	// ¹¹ÔìÔöÁ¿Ğı×ª£¨º¬ÈÚºÏ¾ÀÕı£©¡£	
+	// æ„é€ å¢é‡æ—‹è½¬ï¼ˆå«èåˆçº æ­£ï¼‰ã€‚	
 	//    d_angle[X] = (gyr[X] + (vec_err[X]  + vec_err_i[X]) * kp_use - mag_yaw_err *imu->z_vec[X] *kmp_use *RAD_PER_DEG) * dT / 2 ;
 	//    d_angle[Y] = (gyr[Y] + (vec_err[Y]  + vec_err_i[Y]) * kp_use - mag_yaw_err *imu->z_vec[Y] *kmp_use *RAD_PER_DEG) * dT / 2 ;
 	//    d_angle[Z] = (gyr[Z] + (vec_err[Z]  + vec_err_i[Z]) * kp_use - mag_yaw_err *imu->z_vec[Z] *kmp_use *RAD_PER_DEG) * dT / 2 ;
@@ -104,8 +104,8 @@ void IMU_update(float dT,float gyr[VEC_XYZ], s32 acc[VEC_XYZ],_imu_st *imu)
 			d_angle[i] = (gyr[i] + (vec_err[i]  + vec_err_i[i]) * kp_use ) * dT / 2 ;
 
 		}
-    // ¼ÆËã×ËÌ¬¡£
-		//Áú¸ç¿âËş¸üĞÂËÄÔªÊı
+    // è®¡ç®—å§¿æ€ã€‚
+		//é¾™å“¥åº“å¡”æ›´æ–°å››å…ƒæ•°
     imu->w = imu->w            - imu->x*d_angle[X] - imu->y*d_angle[Y] - imu->z*d_angle[Z];
     imu->x = imu->w*d_angle[X] + imu->x            + imu->y*d_angle[Z] - imu->z*d_angle[Y];
     imu->y = imu->w*d_angle[Y] - imu->x*d_angle[Z] + imu->y            + imu->z*d_angle[X];
@@ -115,14 +115,14 @@ void IMU_update(float dT,float gyr[VEC_XYZ], s32 acc[VEC_XYZ],_imu_st *imu)
     imu->w *= q_norm_l;
     imu->x *= q_norm_l;
     imu->y *= q_norm_l;
-    imu->z *= q_norm_l;//µ¥Î»»¯		
+    imu->z *= q_norm_l;//å•ä½åŒ–		
 		
-		if(G_reset == 0)//Õı³£ĞŞÕı
+		if(G_reset == 0)//æ­£å¸¸ä¿®æ­£
 			{			
 				kp_use = 0.2f;
 				ki_use = 0.01f;
 			}
-			else//¿ìËÙĞŞÕı£¬Í¨¹ıÔöÁ¿½øĞĞ¶Ô×¼
+			else//å¿«é€Ÿä¿®æ­£ï¼Œé€šè¿‡å¢é‡è¿›è¡Œå¯¹å‡†
 			{
 				kp_use = 10.0f;
 				ki_use = 0.0f;
@@ -133,12 +133,12 @@ void IMU_update(float dT,float gyr[VEC_XYZ], s32 acc[VEC_XYZ],_imu_st *imu)
 				
 				if((imu_reset_val < 0.05f))
 				{
-					//¼ÆÊ±
+					//è®¡æ—¶
 					reset_cnt += 2;
 					if(reset_cnt>400)
 					{
 						reset_cnt = 0;
-						G_reset = 0;//ÒÑ¾­¶Ô×¼£¬Çå³ı¸´Î»±ê¼Ç
+						G_reset = 0;//å·²ç»å¯¹å‡†ï¼Œæ¸…é™¤å¤ä½æ ‡è®°
 					}
 				}
 				else
@@ -151,13 +151,13 @@ void IMU_update(float dT,float gyr[VEC_XYZ], s32 acc[VEC_XYZ],_imu_st *imu)
 static float t_temp;
 void calculate_RPY(void)
 {
-	///////////////////////Êä³ö×ËÌ¬½Ç///////////////////////////////
+	///////////////////////è¾“å‡ºå§¿æ€è§’///////////////////////////////
 	
 		t_temp = LIMIT(1 - my_pow(att_matrix[2][0]),0,1);
 		
 		//imu_data.pit = asin(2*q1q3 - 2*q0q2)*57.30f;
 	
-		if(ABS(imu_data.z_vec[Z])>0.05f)//±ÜÃâÆæµãµÄÔËËã
+		if(ABS(imu_data.z_vec[Z])>0.05f)//é¿å…å¥‡ç‚¹çš„è¿ç®—
 		{
 			imu_data.pit =  fast_atan2(att_matrix[2][0],my_sqrt(t_temp))*57.30f;
 			imu_data.rol =  fast_atan2(att_matrix[2][1], att_matrix[2][2])*57.30f; 

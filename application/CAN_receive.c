@@ -103,8 +103,8 @@ void uint16tou8Array(uint8_t *u8Arry, uint16_t *uint16data)
   * @retval         none
   */
 /**
-  * @brief          hal¿âCAN»Øµ÷º¯Êı,½ÓÊÕµç»úÊı¾İ
-  * @param[in]      hcan:CAN¾ä±úÖ¸Õë
+  * @brief          halåº“CANå›è°ƒå‡½æ•°,æ¥æ”¶ç”µæœºæ•°æ®
+  * @param[in]      hcan:CANå¥æŸ„æŒ‡é’ˆ
   * @retval         none
   */
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
@@ -133,10 +133,10 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 						
 						chassis_ctrl_data.vx_set = u8Arry2int16(&rx_data[2]) * CHASSIS_VX_RC_SEN;
 						chassis_ctrl_data.vy_set = -u8Arry2int16(rx_data + 4) * CHASSIS_VY_RC_SEN;
-						//¸ù¾İ¹¦ÂÊÏŞÖÆ¸Ä±äĞ¡ÍÓÂİ×ªËÙ£¨ºóĞø¿ÉÍ¨¹ı¼üÅÌ¿ØÖÆ³Ô³¬µçÌá¸ß×ªËÙ£©
-						if(u8Arry2int16(rx_data + 6) != 0)
-							chassis_ctrl_data.dance_flag = 1;
-						else
+						//æ ¹æ®åŠŸç‡é™åˆ¶æ”¹å˜å°é™€èºè½¬é€Ÿï¼ˆåç»­å¯é€šè¿‡é”®ç›˜æ§åˆ¶åƒè¶…ç”µæé«˜è½¬é€Ÿï¼‰
+//						if(u8Arry2int16(rx_data + 6) != 0)
+//							chassis_ctrl_data.dance_flag = 1;
+//						else
 							chassis_ctrl_data.dance_flag = 0;
 //						gimbal_angle = (float)(motor_measure_gimbal[0].ecd - YAW_ECD_ZEROPOINT_BACK) / 65536.0f * 360.0f + 45.0f;
 //						while(gimbal_angle > 90.0f)
@@ -167,10 +167,10 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 //									chassis_ctrl_data.wz_set = 12.0f - arm_cos_f32(gimbal_angle * ANGLE_TO_RAD) * 5.0f;
 //							}
 //						}
-						//¸ù¾İ³¬µçÈİÁ¿½øĞĞÏŞËÙ
+						//æ ¹æ®è¶…ç”µå®¹é‡è¿›è¡Œé™é€Ÿ
 		//				if(cap.capacitance < 0.6f && cap.capacitance > 0.25f)
 		//				{
-		//					//ÈİÁ¿Îª25%Ê±ËÙ¶ÈÆÚÍûÖµÎªÔ­¶¨40%
+		//					//å®¹é‡ä¸º25%æ—¶é€Ÿåº¦æœŸæœ›å€¼ä¸ºåŸå®š40%
 		//					chassis_ctrl_data.vx_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
 		//					chassis_ctrl_data.vy_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
 		//					chassis_ctrl_data.wz_set *= ((cap.capacitance - 0.25f) / 0.35f * 0.6f + 0.4f);
@@ -318,7 +318,7 @@ void CAN_cmd_chassis(int16_t motor1, int16_t motor2)
   HAL_CAN_AddTxMessage(&hcan2, &motor_tx_message, motor_can_send_data, &send_mail_box);
 }
 
-//¹ã²¥Ä£Ê½
+//å¹¿æ’­æ¨¡å¼
 //void CAN_cmd_joint(int16_t send_data1,int16_t send_data2,int16_t send_data3,int16_t send_data4)
 //{
 //		if(send_data1 > MAX_SEND_CURRENT)  send_data1 = MAX_SEND_CURRENT;
@@ -334,7 +334,7 @@ void CAN_cmd_chassis(int16_t motor1, int16_t motor2)
 //		motor_tx_message.DLC = 0x08;
 //		motor_tx_message.IDE = CAN_ID_STD;
 //		motor_tx_message.RTR = CAN_RTR_DATA;
-//		motor_tx_message.StdId = 0x3FE;	//0x3FE¶ÔÓ¦id£º1-4£»0x4FE¶ÔÓ¦id£º5-8
+//		motor_tx_message.StdId = 0x3FE;	//0x3FEå¯¹åº”idï¼š1-4ï¼›0x4FEå¯¹åº”idï¼š5-8
 //		motor_tx_message.ExtId = 0x00;
 //	
 //		motor_can_send_data[0] = send_data1;
@@ -349,7 +349,7 @@ void CAN_cmd_chassis(int16_t motor1, int16_t motor2)
 //		HAL_CAN_AddTxMessage(&hcan2, &motor_tx_message, motor_can_send_data, &send_mail_box);
 //}
 
-//µ¥µç»ú
+//å•ç”µæœº
 void CAN_cmd_joint(int16_t send_data1,int16_t send_data2,int16_t send_data3,int16_t send_data4)
 {
 	MIT_CtrlMotor(&hcan2,0x01,0,0,0,0,send_data1);

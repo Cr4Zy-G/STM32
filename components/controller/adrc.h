@@ -2,8 +2,8 @@
 #define __ADRC_H_
 #include "arm_math.h"
 /*****	 fhan	 ******
-@parameters: r ¡ª¡ª ËÙ¶ÈÒò×Ó£¬Ò»°ãÎªÆÚÍûÊäÈëµÄ±¶Êı
-			 c ¡ª¡ª ÂË²¨Òò×Ó
+@parameters: r â€”â€” é€Ÿåº¦å› å­ï¼Œä¸€èˆ¬ä¸ºæœŸæœ›è¾“å…¥çš„å€æ•°
+			 c â€”â€” æ»¤æ³¢å› å­
 */
 typedef struct 
 {
@@ -14,8 +14,8 @@ typedef struct
 typedef struct 
 {
 	float T;
-	float x1;//¸ú×ÙµÄÁ¿
-	float x2;//¸ú×ÙµÄÎ¢·ÖÁ¿
+	float x1;//è·Ÿè¸ªçš„é‡
+	float x2;//è·Ÿè¸ªçš„å¾®åˆ†é‡
 }TDState_t;
 
 static float fhan(float x1, float x2, Fhan_t *para);

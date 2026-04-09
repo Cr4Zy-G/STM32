@@ -1,6 +1,6 @@
 #include "bsp_buzzer.h"
 #include "main.h"
-//µÍÒô
+//ä½éŸ³
 //1 - do - 262Hz
 //2 - re - 294Hz
 //3 - mi - 330Hz
@@ -8,7 +8,7 @@
 //5 - so - 392Hz
 //6 - la - 440Hz
 //7 - si - 494Hz
-//ÖĞÒô
+//ä¸­éŸ³
 //1 - do - 523Hz
 //2 - re - 587Hz
 //3 - mi - 659Hz
@@ -16,7 +16,7 @@
 //5 - so - 784Hz
 //6 - la - 880Hz
 //7 - si - 988Hz
-//¸ßÒô
+//é«˜éŸ³
 //1 - do - 1046Hz
 //2 - re - 1175Hz
 //3 - mi - 1318Hz
@@ -24,15 +24,15 @@
 //5 - so - 1568Hz
 //6 - la - 1760Hz
 //7 - si - 1976Hz
-//¸ßÖĞµÍÒôµÄÊµ¼ÊÆµÂÊ Hz
+//é«˜ä¸­ä½éŸ³çš„å®é™…é¢‘ç‡ Hz
 const uint16_t music_steps[3][7] = {{262, 294, 330, 349, 392, 440, 494},
     {523, 587, 659, 698, 784, 880, 988},
     {1046, 1175, 1318, 1397, 1568, 1760, 1976}
 };
-static uint16_t bzply_n = 0; //ÀÖÆ×²¥·ÅÎ»ÖÃ¼ÆÊı
-static uint8_t bzply_count = 1; //µ¥¸öÒôµÄ½ÚÅÄÑÓÊ±¼ÆÊı
+static uint16_t bzply_n = 0; //ä¹è°±æ’­æ”¾ä½ç½®è®¡æ•°
+static uint8_t bzply_count = 1; //å•ä¸ªéŸ³çš„èŠ‚æ‹å»¶æ—¶è®¡æ•°
 extern TIM_HandleTypeDef htim4;
-uint8_t buzzer_state = 1; //µ±Ç°·äÃùÆ÷²¥·Å×´Ì¬
+uint8_t buzzer_state = 1; //å½“å‰èœ‚é¸£å™¨æ’­æ”¾çŠ¶æ€
 
 void buzzer_on(uint16_t psc, uint16_t pwm)
 {
@@ -49,7 +49,7 @@ void buzzer_off(void)
 void SetBuzzerFrequence(uint16_t freq)
 {
     //buzzer --> tim4.channel3
-    //·ÖÆµºóÎª1000000Hz
+    //åˆ†é¢‘åä¸º1000000Hz
     uint16_t period = 1000000 / freq - 1;
 
     __HAL_TIM_SET_AUTORELOAD(&htim4, period);

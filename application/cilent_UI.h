@@ -3,14 +3,14 @@
 
 #include "main.h"
 #include "protocol.h"
-/****************************ÄÚÈİ ID********************/
+/****************************å†…å®¹ ID********************/
 #define UI_Data_ID_Del 0x0100
 #define UI_Data_ID_Draw1 0x0101
 #define UI_Data_ID_Draw2 0x0102
 #define UI_Data_ID_Draw5 0x0103
 #define UI_Data_ID_Draw7 0x0104
 #define UI_Data_ID_DrawChar 0x110
-/****************************ºì·½»úÆ÷ÈËID********************/
+/****************************çº¢æ–¹æœºå™¨äººID********************/
 #define UI_Data_RobotID_RHero 1
 #define UI_Data_RobotID_REngineer 2
 #define UI_Data_RobotID_RInfantry3 3
@@ -19,7 +19,7 @@
 #define UI_Data_RobotID_RAerial 6
 #define UI_Data_RobotID_RSentry 7
 #define UI_Data_RobotID_RRadar 9
-/****************************À¶·½»úÆ÷ÈËID********************/
+/****************************è“æ–¹æœºå™¨äººID********************/
 #define UI_Data_RobotID_BHero 101
 #define UI_Data_RobotID_BEngineer 102
 #define UI_Data_RobotID_BInfantry3 103
@@ -28,49 +28,49 @@
 #define UI_Data_RobotID_BAerial 106
 #define UI_Data_RobotID_BSentry 107
 #define UI_Data_RobotID_BRadar 109
-/**************************ºì·½¿Í»§¶ËID************************/
+/**************************çº¢æ–¹å®¢æˆ·ç«¯ID************************/
 #define UI_Data_CilentID_RHero 0x0101
 #define UI_Data_CilentID_REngineer 0x0102
 #define UI_Data_CilentID_RInfantry3 0x0103
 #define UI_Data_CilentID_RInfantry4 0x0104
 #define UI_Data_CilentID_RInfantry5 0x0105
 #define UI_Data_CilentID_RAerial 0x0106
-/***************************À¶·½¿Í»§¶ËID***********************/
+/***************************è“æ–¹å®¢æˆ·ç«¯ID***********************/
 #define UI_Data_CilentID_BHero 0x0165
 #define UI_Data_CilentID_BEngineer 0x0166
 #define UI_Data_CilentID_BInfantry3 0x0167
 #define UI_Data_CilentID_BInfantry4 0x0168
 #define UI_Data_CilentID_BInfantry5 0x0169
 #define UI_Data_CilentID_BAerial 0x016A
-/***************************É¾³ı²Ù×÷***************************/
+/***************************åˆ é™¤æ“ä½œ***************************/
 #define UI_Data_Del_NoOperate 0
 #define UI_Data_Del_Layer 1
 #define UI_Data_Del_ALL 2
-/***************************Í¼ĞÎ²Ù×÷********************/
+/***************************å›¾å½¢æ“ä½œ********************/
 #define UI_Graph_ADD 1
 #define UI_Graph_Change 2
 #define UI_Graph_Del 3
-/***************************Í¼ĞÎÀàĞÍ********************/
-#define UI_Graph_Line 0         //Ö±Ïß
-#define UI_Graph_Rectangle 1    //¾ØĞÎ
-#define UI_Graph_Circle 2       //ÕûÔ²
-#define UI_Graph_Ellipse 3      //ÍÖÔ²
-#define UI_Graph_Arc 4          //Ô²»¡
-#define UI_Graph_Float 5        //¸¡µãÊı
-#define UI_Graph_Int 6          //ÕûĞÍÊı
-#define UI_Graph_Char 7         //×Ö·û
-/***************************ÑÕÉ«********************/
-#define UI_Color_Main 0         //ºìÀ¶Ö÷É«
+/***************************å›¾å½¢ç±»å‹********************/
+#define UI_Graph_Line 0         //ç›´çº¿
+#define UI_Graph_Rectangle 1    //çŸ©å½¢
+#define UI_Graph_Circle 2       //æ•´åœ†
+#define UI_Graph_Ellipse 3      //æ¤­åœ†
+#define UI_Graph_Arc 4          //åœ†å¼§
+#define UI_Graph_Float 5        //æµ®ç‚¹æ•°
+#define UI_Graph_Int 6          //æ•´å‹æ•°
+#define UI_Graph_Char 7         //å­—ç¬¦
+/***************************é¢œè‰²********************/
+#define UI_Color_Main 0         //çº¢è“ä¸»è‰²
 #define UI_Color_Yellow 1
 #define UI_Color_Green 2
 #define UI_Color_Orange 3
-#define UI_Color_Purplish_red 4 //×ÏºìÉ«
+#define UI_Color_Purplish_red 4 //ç´«çº¢è‰²
 #define UI_Color_Pink 5
-#define UI_Color_Cyan 6         //ÇàÉ«
+#define UI_Color_Cyan 6         //é’è‰²
 #define UI_Color_Black 7
 #define UI_Color_White 8
 
-//×Ô¶¨ÒåUIÏà¹Ø½á¹¹Ìå
+//è‡ªå®šä¹‰UIç›¸å…³ç»“æ„ä½“
 typedef __packed struct
 {
     uint16_t data_cmd_id;

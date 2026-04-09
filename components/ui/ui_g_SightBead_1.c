@@ -15,7 +15,7 @@ ui_interface_line_t *ui_g_SightBead_sight_2 = (ui_interface_line_t *)&(ui_g_Sigh
 ui_interface_line_t *ui_g_SightBead_sight_3 = (ui_interface_line_t *)&(ui_g_SightBead_1.data[1]);
 ui_interface_line_t *ui_g_SightBead_sight_4 = (ui_interface_line_t *)&(ui_g_SightBead_1.data[2]);
 
-uint16_t sightbead_offset_1 = 0;//Éä»÷×¼ĞÇÆ«²î
+uint16_t sightbead_offset_1 = 0;//å°„å‡»å‡†æ˜Ÿåå·®
 
 void _ui_init_g_SightBead_1() {
     for (int i = 0; i < OBJ_NUM; i++) {

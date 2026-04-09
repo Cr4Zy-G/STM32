@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file    referee.c
-  * @author  Ê¥ÁéÁÁĞÀ
+  * @author  åœ£çµäº®æ¬£
   * @version V1.7.0
   * @date    2025/01/08
   * @brief   
@@ -23,7 +23,7 @@
 /* Private define ------------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
-/* protocol°üÍ·½á¹¹Ìå */
+/* protocolåŒ…å¤´ç»“æ„ä½“ */
 frame_header_struct_t Referee_Receive_Header;
 
 /* 0x00XX */
@@ -67,11 +67,11 @@ ext_robot_custom_data_t						Robot_Custom_Data;
 
 /* Functions -----------------------------------------------------------------*/
 /*==============================================================================
-              ##### ²ÃÅĞÏµÍ³³õÊ¼»¯º¯Êı #####
+              ##### è£åˆ¤ç³»ç»Ÿåˆå§‹åŒ–å‡½æ•° #####
   ==============================================================================
-    [..]  ¸Ã²¿·ÖÌá¹©ÈçÏÂº¯Êı:
-		  (+) ²ÃÅĞÏµÍ³½á¹¹Ìå³õÊ¼»¯º¯Êı Referee_StructInit
-			(+)²ÃÅĞÏµÍ³´®¿Ú³õÊ¼»¯º¯Êı Referee_UARTInit
+    [..]  è¯¥éƒ¨åˆ†æä¾›å¦‚ä¸‹å‡½æ•°:
+		  (+) è£åˆ¤ç³»ç»Ÿç»“æ„ä½“åˆå§‹åŒ–å‡½æ•° Referee_StructInit
+			(+)è£åˆ¤ç³»ç»Ÿä¸²å£åˆå§‹åŒ–å‡½æ•° Referee_UARTInit
 */
 void Referee_StructInit(void)
 {
@@ -119,37 +119,37 @@ void Referee_StructInit(void)
 
 void Referee_UARTInit(uint8_t *Buffer0, uint8_t *Buffer1, uint16_t BufferLength)
 {
-	/* Ê¹ÄÜ´®¿ÚDMA */
+	/* ä½¿èƒ½ä¸²å£DMA */
 	SET_BIT(Referee_UART.Instance->CR3, USART_CR3_DMAR);
 	SET_BIT(Referee_UART.Instance->CR3, USART_CR3_DMAT);
 	
-	/* Ê¹ÄÜ´®¿Ú¿ÕÏĞÖĞ¶Ï */
+	/* ä½¿èƒ½ä¸²å£ç©ºé—²ä¸­æ–­ */
 	__HAL_UART_ENABLE_IT(&Referee_UART, UART_IT_IDLE);
 	
-	/* È·±£DMA RXÊ§ÄÜ */
+	/* ç¡®ä¿DMA RXå¤±èƒ½ */
 	while(Referee_UART.hdmarx->Instance->CR & DMA_SxCR_EN)
 	{
 		__HAL_DMA_DISABLE(Referee_UART.hdmarx);
 	}
 	
-	/* Çå¿Õ±êÖ¾Î» */
+	/* æ¸…ç©ºæ ‡å¿—ä½ */
 	__HAL_DMA_CLEAR_FLAG(Referee_UART.hdmarx, DMA_LISR_TCIF1);
 
-	/* ÉèÖÃ½ÓÊÕË«»º³åÇø */
+	/* è®¾ç½®æ¥æ”¶åŒç¼“å†²åŒº */
 	Referee_UART.hdmarx->Instance->PAR  = (uint32_t) & (Referee_UART.Instance->DR);
 	Referee_UART.hdmarx->Instance->M0AR = (uint32_t)(Buffer0);
 	Referee_UART.hdmarx->Instance->M1AR = (uint32_t)(Buffer1);
 	
-	/* ÉèÖÃÊı¾İ³¤¶È */
+	/* è®¾ç½®æ•°æ®é•¿åº¦ */
 	__HAL_DMA_SET_COUNTER(Referee_UART.hdmarx, BufferLength);
 	
-	/* Ê¹ÄÜË«»º³åÇø */
+	/* ä½¿èƒ½åŒç¼“å†²åŒº */
 	SET_BIT(Referee_UART.hdmarx->Instance->CR, DMA_SxCR_DBM);
 	
-	/* Ê¹ÄÜDMA RX */
+	/* ä½¿èƒ½DMA RX */
 	__HAL_DMA_ENABLE(Referee_UART.hdmarx);
 	
-	/* È·±£DMA TXÊ§ÄÜ */
+	/* ç¡®ä¿DMA TXå¤±èƒ½ */
 	while(Referee_UART.hdmatx->Instance->CR & DMA_SxCR_EN)
 	{
 		__HAL_DMA_DISABLE(Referee_UART.hdmatx);
@@ -159,11 +159,11 @@ void Referee_UARTInit(uint8_t *Buffer0, uint8_t *Buffer1, uint16_t BufferLength)
 }
 
 /*==============================================================================
-              ##### ²ÃÅĞÏµÍ³Êı¾İ½âÎöº¯Êı #####
+              ##### è£åˆ¤ç³»ç»Ÿæ•°æ®è§£æå‡½æ•° #####
   ==============================================================================
-    [..]  ¸Ã²¿·ÖÌá¹©ÈçÏÂº¯Êı:
-		  (+) ²ÃÅĞÏµÍ³¶ÓÁĞÊı¾İ½âÑ¹º¯Êı Referee_UnpackFifoData
-      (+) ²ÃÅĞÏµÍ³¶ÓÁĞÊı¾İ´¦Àíº¯Êı Referee_SolveFifoData
+    [..]  è¯¥éƒ¨åˆ†æä¾›å¦‚ä¸‹å‡½æ•°:
+		  (+) è£åˆ¤ç³»ç»Ÿé˜Ÿåˆ—æ•°æ®è§£å‹å‡½æ•° Referee_UnpackFifoData
+      (+) è£åˆ¤ç³»ç»Ÿé˜Ÿåˆ—æ•°æ®å¤„ç†å‡½æ•° Referee_SolveFifoData
 */
 void Referee_UnpackFifoData(unpack_data_t *referee_unpack_obj, fifo_s_t *referee_fifo)
 {
@@ -269,7 +269,7 @@ void Referee_SolveFifoData(uint8_t *frame)
 	memcpy(&cmd_id, frame + index, sizeof(uint16_t));
 	index += sizeof(uint16_t);
 	
-/* ´Ë´¦¸ù¾İ¸÷±øÖÖËùÄÜ½ÓÊÕµÄÃüÁîÂëºÍÊı¾İÒÔ¼°³ÌĞòÔËĞĞĞèÒª¾ö¶¨ÄÄĞ©¿ÉÒÔ±»×¢ÊÍ */
+/* æ­¤å¤„æ ¹æ®å„å…µç§æ‰€èƒ½æ¥æ”¶çš„å‘½ä»¤ç å’Œæ•°æ®ä»¥åŠç¨‹åºè¿è¡Œéœ€è¦å†³å®šå“ªäº›å¯ä»¥è¢«æ³¨é‡Š */
 	switch(cmd_id)
 	{
 /* 0x00XX */

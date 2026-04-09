@@ -61,7 +61,7 @@ void UI_task(void const* argument)
 		{
 
 			cap_target_angle = 125.0f - cap.capacitance * 70.0f;
-			// --- –¬‘ˆ£∫ª∫∂Ø◊∑÷ ---
+			// --- Êñ∞Â¢ûÔºöÁºìÂä®ËøΩÈÄê ---
 			cap_angle += (cap_target_angle - cap_angle) * 0.5f;
 			_ui_update_g_update_0(cap_angle, motor_measure_gimbal[0].ecd, nuc_ui.gimbal_6020_INS_angle, Projectile_Allowance.projectile_allowance_17mm, nuc_ui.CHASSIS_V_KEY_SEN, nuc_ui.autoaim_mode, nuc_ui.auto_aim, chassis_move.chassis_KF.xhat.pData[1]);
 			
@@ -111,7 +111,7 @@ void UI_task(void const* argument)
 		}
 		enemy_hp_last = enemy_hp;
 		
-		if(Robot_Status.robot_id > 100)//¿∂∑Ω
+		if(Robot_Status.robot_id > 100)//ËìùÊñπ
 		{
 			enemy_hp.enemy_1_robot_hp = Game_Robot_HP.red_1_robot_HP;
 			enemy_hp.enemy_3_robot_hp = Game_Robot_HP.red_3_robot_HP;

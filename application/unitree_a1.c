@@ -4,16 +4,16 @@
 
 
 /**
-  * @brief  ÐÞ¸Äµç»ú²ÎÊý
-  * @param  ÐÞ¸Ä¶ÔÏó½á¹¹ÌåÖ¸Õë
+  * @brief  ä¿®æ”¹ç”µæœºå‚æ•°
+  * @param  ä¿®æ”¹å¯¹è±¡ç»“æž„ä½“æŒ‡é’ˆ
   */
 void ModifyData(MOTOR_send* motor_s,uint8_t ID,uint8_t MODE,float Torque, float W, float POS, float KP, float KW)
 {
     motor_s->id=ID;
 		motor_s->mode=MODE;
 		motor_s->T = Torque;
-		motor_s->W = W * 9.1f; //¼õËÙ±È
-		motor_s->Pos = POS* 9.1f; //¼õËÙ±È;
+		motor_s->W = W * 9.1f; //å‡é€Ÿæ¯”
+		motor_s->Pos = POS* 9.1f; //å‡é€Ÿæ¯”;
 		motor_s->K_P = KP;
     motor_s->K_W = KW;
     motor_s->motor_send_data.head.start[0] = 0xFE;
@@ -39,8 +39,8 @@ void ModifyData(MOTOR_send* motor_s,uint8_t ID,uint8_t MODE,float Torque, float 
 
 
 /**
-  * @brief  ·¢ËÍµç»ú¿ØÖÆÃüÁî
-  * @param  ·¢ËÍ¶ÔÏó½á¹¹ÌåÖ¸Õë
+  * @brief  å‘é€ç”µæœºæŽ§åˆ¶å‘½ä»¤
+  * @param  å‘é€å¯¹è±¡ç»“æž„ä½“æŒ‡é’ˆ
   */
 void UnitreeSend(MOTOR_send* motor_left, MOTOR_send* motor_right)
 {
@@ -50,8 +50,8 @@ void UnitreeSend(MOTOR_send* motor_left, MOTOR_send* motor_right)
 
 
 /**
-  * @brief  ½â°üµç»ú·µ»ØÊý¾Ý
-  * @param  ½ÓÊÕ¶ÔÏó½á¹¹ÌåÖ¸Õë£¬½ÓÊÕÊý¾Ý°ü
+  * @brief  è§£åŒ…ç”µæœºè¿”å›žæ•°æ®
+  * @param  æŽ¥æ”¶å¯¹è±¡ç»“æž„ä½“æŒ‡é’ˆï¼ŒæŽ¥æ”¶æ•°æ®åŒ…
   */
 void ExtractData(MOTOR_recv* motor_r, ServoComdDataV3* data_rx)
 {
@@ -84,8 +84,8 @@ void ExtractData(MOTOR_recv* motor_r, ServoComdDataV3* data_rx)
 
 
 /**
-  * @brief  Ð£ÑéÊý¾Ý²¢¸´ÖÆ½ÓÊÕÊý¾Ýµ½Êý¾Ý°ü
-  * @param  ´®¿Ú½ÓÊÕÊý¾ÝÖ¸Õë
+  * @brief  æ ¡éªŒæ•°æ®å¹¶å¤åˆ¶æŽ¥æ”¶æ•°æ®åˆ°æ•°æ®åŒ…
+  * @param  ä¸²å£æŽ¥æ”¶æ•°æ®æŒ‡é’ˆ
   */
 void data_rx_copy(ServoComdDataV3*motor_data_rx, uint8_t* data)
 {
@@ -99,7 +99,7 @@ void data_rx_copy(ServoComdDataV3*motor_data_rx, uint8_t* data)
 
 
 /**
-  * @brief  CRCÐ£Ñé
+  * @brief  CRCæ ¡éªŒ
   */
 uint32_t crc32_core(uint32_t* ptr, uint32_t len)
 {
@@ -135,15 +135,15 @@ uint32_t crc32_core(uint32_t* ptr, uint32_t len)
 
 
 /**
-  * @brief  µç»ú´®¿Ú³õÊ¼»¯
+  * @brief  ç”µæœºä¸²å£åˆå§‹åŒ–
   */
 void Unitree_Usart6_Init(uint8_t *rx1_buf, uint8_t *rx2_buf, uint16_t dma_buf_num)
 {
-    //Ê¹ÄÜDMA´®¿Ú½ÓÊÕ
+    //ä½¿èƒ½DMAä¸²å£æŽ¥æ”¶
     SET_BIT(huart6.Instance->CR3, USART_CR3_DMAR);
-    //Ê¹ÄÜ¿ÕÏÐÖÐ¶Ï
+    //ä½¿èƒ½ç©ºé—²ä¸­æ–­
     __HAL_UART_ENABLE_IT(&huart6, UART_IT_IDLE);
-    //Ê§Ð§DMA
+    //å¤±æ•ˆDMA
     __HAL_DMA_DISABLE(&hdma_usart6_rx);
 
     while(hdma_usart6_rx.Instance->CR & DMA_SxCR_EN)
@@ -152,28 +152,28 @@ void Unitree_Usart6_Init(uint8_t *rx1_buf, uint8_t *rx2_buf, uint16_t dma_buf_nu
     }
 
     hdma_usart6_rx.Instance->PAR = (uint32_t) & (USART6->DR);
-    //ÄÚ´æ»º³åÇø1
+    //å†…å­˜ç¼“å†²åŒº1
     hdma_usart6_rx.Instance->M0AR = (uint32_t)(rx1_buf);
-    //ÄÚ´æ»º³åÇø2
+    //å†…å­˜ç¼“å†²åŒº2
     hdma_usart6_rx.Instance->M1AR = (uint32_t)(rx2_buf);
-    //Êý¾Ý³¤¶È
+    //æ•°æ®é•¿åº¦
     hdma_usart6_rx.Instance->NDTR = 2 * dma_buf_num;
-    //Ê¹ÄÜË«»º³åÇø
+    //ä½¿èƒ½åŒç¼“å†²åŒº
     SET_BIT(hdma_usart6_rx.Instance->CR, DMA_SxCR_DBM);
-    //Ê¹ÄÜDMA
+    //ä½¿èƒ½DMA
     __HAL_DMA_ENABLE(&hdma_usart6_rx);
 }
 
 /**
-  * @brief  µç»ú´®¿Ú³õÊ¼»¯
+  * @brief  ç”µæœºä¸²å£åˆå§‹åŒ–
   */
 void Unitree_Usart1_Init(uint8_t *rx1_buf, uint8_t *rx2_buf, uint16_t dma_buf_num)
 {
-    //Ê¹ÄÜDMA´®¿Ú½ÓÊÕ
+    //ä½¿èƒ½DMAä¸²å£æŽ¥æ”¶
     SET_BIT(huart1.Instance->CR3, USART_CR3_DMAR);
-    //Ê¹ÄÜ¿ÕÏÐÖÐ¶Ï
+    //ä½¿èƒ½ç©ºé—²ä¸­æ–­
     __HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
-    //Ê§Ð§DMA
+    //å¤±æ•ˆDMA
     __HAL_DMA_DISABLE(&hdma_usart1_rx);
 
     while(hdma_usart1_rx.Instance->CR & DMA_SxCR_EN)
@@ -182,24 +182,24 @@ void Unitree_Usart1_Init(uint8_t *rx1_buf, uint8_t *rx2_buf, uint16_t dma_buf_nu
     }
 
     hdma_usart1_rx.Instance->PAR = (uint32_t) & (USART1->DR);
-    //ÄÚ´æ»º³åÇø1
+    //å†…å­˜ç¼“å†²åŒº1
     hdma_usart1_rx.Instance->M0AR = (uint32_t)(rx1_buf);
-    //ÄÚ´æ»º³åÇø2
+    //å†…å­˜ç¼“å†²åŒº2
     hdma_usart1_rx.Instance->M1AR = (uint32_t)(rx2_buf);
-    //Êý¾Ý³¤¶È
+    //æ•°æ®é•¿åº¦
     hdma_usart1_rx.Instance->NDTR = 2 * dma_buf_num;
-    //Ê¹ÄÜË«»º³åÇø
+    //ä½¿èƒ½åŒç¼“å†²åŒº
     SET_BIT(hdma_usart1_rx.Instance->CR, DMA_SxCR_DBM);
-    //Ê¹ÄÜDMA
+    //ä½¿èƒ½DMA
     __HAL_DMA_ENABLE(&hdma_usart1_rx);
 }
 
 /**
-  * @brief  ÖÐ¶Ï´¦Àí
+  * @brief  ä¸­æ–­å¤„ç†
   */
 void USART6_IRQHandler_1(void)
 {
-    if(huart6.Instance->SR & UART_FLAG_RXNE)//½ÓÊÕµ½Êý¾Ý
+    if(huart6.Instance->SR & UART_FLAG_RXNE)//æŽ¥æ”¶åˆ°æ•°æ®
     {
         __HAL_UART_CLEAR_PEFLAG(&huart6);
     }
@@ -211,15 +211,15 @@ void USART6_IRQHandler_1(void)
 
         if ((hdma_usart6_rx.Instance->CR & DMA_SxCR_CT) == RESET)
         {
-            //Ê§Ð§DMA
+            //å¤±æ•ˆDMA
             __HAL_DMA_DISABLE(&hdma_usart6_rx);
-            //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
+            //èŽ·å–æŽ¥æ”¶æ•°æ®é•¿åº¦,é•¿åº¦ = è®¾å®šé•¿åº¦ - å‰©ä½™é•¿åº¦
             this_time_rx_len = 2 * Unitree_RX_BUF_NUM - hdma_usart6_rx.Instance->NDTR;
-            //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+            //é‡æ–°è®¾å®šæ•°æ®é•¿åº¦
             hdma_usart6_rx.Instance->NDTR = 2 * Unitree_RX_BUF_NUM;
-            //Éè¶¨»º³åÇø1
+            //è®¾å®šç¼“å†²åŒº1
             hdma_usart6_rx.Instance->CR |= DMA_SxCR_CT;
-            //Ê¹ÄÜDMA
+            //ä½¿èƒ½DMA
             __HAL_DMA_ENABLE(&hdma_usart6_rx);
 
             if(this_time_rx_len == Unitree_RX_BUF_NUM)
@@ -229,15 +229,15 @@ void USART6_IRQHandler_1(void)
         }
         else
         {
-            //Ê§Ð§DMA
+            //å¤±æ•ˆDMA
             __HAL_DMA_DISABLE(&hdma_usart6_rx);
-            //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
+            //èŽ·å–æŽ¥æ”¶æ•°æ®é•¿åº¦,é•¿åº¦ = è®¾å®šé•¿åº¦ - å‰©ä½™é•¿åº¦
             this_time_rx_len = 2 * Unitree_RX_BUF_NUM - hdma_usart6_rx.Instance->NDTR;
-            //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+            //é‡æ–°è®¾å®šæ•°æ®é•¿åº¦
             hdma_usart6_rx.Instance->NDTR = 2 * Unitree_RX_BUF_NUM;
-            //Éè¶¨»º³åÇø0
+            //è®¾å®šç¼“å†²åŒº0
             DMA2_Stream1->CR &= ~(DMA_SxCR_CT);//////////////////
-            //Ê¹ÄÜDMA
+            //ä½¿èƒ½DMA
             __HAL_DMA_ENABLE(&hdma_usart6_rx);
 
             if(this_time_rx_len == Unitree_RX_BUF_NUM)
@@ -249,11 +249,11 @@ void USART6_IRQHandler_1(void)
 }
 
 /**
-  * @brief  ÖÐ¶Ï´¦Àí
+  * @brief  ä¸­æ–­å¤„ç†
   */
 void USART1_IRQHandler_1(void)
 {
-    if(huart1.Instance->SR & UART_FLAG_RXNE)//½ÓÊÕµ½Êý¾Ý
+    if(huart1.Instance->SR & UART_FLAG_RXNE)//æŽ¥æ”¶åˆ°æ•°æ®
     {
         __HAL_UART_CLEAR_PEFLAG(&huart1);
     }
@@ -265,15 +265,15 @@ void USART1_IRQHandler_1(void)
 
         if ((hdma_usart1_rx.Instance->CR & DMA_SxCR_CT) == RESET)
         {
-            //Ê§Ð§DMA
+            //å¤±æ•ˆDMA
             __HAL_DMA_DISABLE(&hdma_usart1_rx);
-            //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
+            //èŽ·å–æŽ¥æ”¶æ•°æ®é•¿åº¦,é•¿åº¦ = è®¾å®šé•¿åº¦ - å‰©ä½™é•¿åº¦
             this_time_rx_len = 2 * Unitree_RX_BUF_NUM - hdma_usart1_rx.Instance->NDTR;
-            //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+            //é‡æ–°è®¾å®šæ•°æ®é•¿åº¦
             hdma_usart1_rx.Instance->NDTR = 2 * Unitree_RX_BUF_NUM;
-            //Éè¶¨»º³åÇø1
+            //è®¾å®šç¼“å†²åŒº1
             hdma_usart1_rx.Instance->CR |= DMA_SxCR_CT;
-            //Ê¹ÄÜDMA
+            //ä½¿èƒ½DMA
             __HAL_DMA_ENABLE(&hdma_usart1_rx);
 
             if(this_time_rx_len == Unitree_RX_BUF_NUM)
@@ -284,15 +284,15 @@ void USART1_IRQHandler_1(void)
         }
         else
         {
-            //Ê§Ð§DMA
+            //å¤±æ•ˆDMA
             __HAL_DMA_DISABLE(&hdma_usart1_rx);
-            //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
+            //èŽ·å–æŽ¥æ”¶æ•°æ®é•¿åº¦,é•¿åº¦ = è®¾å®šé•¿åº¦ - å‰©ä½™é•¿åº¦
             this_time_rx_len = 2 * Unitree_RX_BUF_NUM - hdma_usart1_rx.Instance->NDTR;
-            //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+            //é‡æ–°è®¾å®šæ•°æ®é•¿åº¦
             hdma_usart1_rx.Instance->NDTR = 2 * Unitree_RX_BUF_NUM;
-            //Éè¶¨»º³åÇø0
+            //è®¾å®šç¼“å†²åŒº0
             DMA2_Stream1->CR &= ~(DMA_SxCR_CT);//////////////////
-            //Ê¹ÄÜDMA
+            //ä½¿èƒ½DMA
             __HAL_DMA_ENABLE(&hdma_usart1_rx);
 
             if(this_time_rx_len == Unitree_RX_BUF_NUM)
